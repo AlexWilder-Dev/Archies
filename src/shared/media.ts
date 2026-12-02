@@ -1,0 +1,53 @@
+import manifest from './media-manifest.json'
+
+export type PhotoName = keyof typeof manifest
+
+export const ALT: Record<PhotoName, string> = {
+  'shopfront-railton-road': 'Archie’s on Railton Road at dusk: olive-green shopfront, orange awnings and warm light in the windows',
+  'brunch-eggs-bloody-mary': 'Fried eggs over salsa and tortilla chips in a cast-iron pan, with a Bloody Mary behind',
+  'banquette-candlelight': 'Candlelit tables against an olive-green banquette, with plants on the shelves above',
+  'fried-calamari-charred-lemon': 'Crisp fried seafood with a charred lemon half, spring onion and chilli',
+  'cocktail-tajin-pineapple': 'A Tajín-rimmed tequila cocktail with grilled pineapple and coriander',
+  'choclitos-corn-ribs': 'Choclitos: fried corn ribs dusted with Tajín',
+  'tacos-pickled-onion': 'Two tacos piled with slow-cooked meat, salsa and pickled red onion',
+  'sharing-plates-spread': 'A table of sharing plates: corn ribs, tacos, fish and crisp fried bites',
+  'steak-over-flames': 'A steak on the grill with flames rising through the bars',
+  'eggs-green-red-salsa': 'Eggs in green and red salsa with black beans and crumbled cheese, on a woven mat',
+  'party-table-dahlias': 'A long party table set with dahlias in glass bottles and wine glasses',
+  'private-dining-room-mural': 'The first-floor private dining room: a colourful mural, fabric blinds and long tables laid for a party',
+  'arched-roof-dining-room': 'The ground-floor room under the arched terracotta roof, with wicker lamps and the open kitchen',
+  'fascia-awning': 'The Archie’s sign above the orange awning reading 319–321 Railton Rd',
+  'aw-shopfront-yellow-columns': 'Archie’s Archway on the corner of Highgate Hill and Waterlow Road: yellow columns, green awnings and tables outside',
+  'aw-dining-room-hanging-plants': 'The dining room at Archway: trailing plants in yellow pots hang over tables, with framed prints on white walls above a green dado',
+  'aw-bar-chalkboards-plants': 'The counter at Archway, with chalkboard menus, cakes under glass domes and plants for sale in front of the green tiled bar',
+  'aw-spritzes-on-the-bar': 'A row of Aperol spritzes on the bar under copper lamps',
+  'aw-window-at-night': 'Looking in through the window at night: diners under the hanging plants',
+  'aw-brunch-spread-overhead': 'A table of brunch from above: avocado toast, granola and berries, eggs and salads',
+  'aw-burger-yellow-wall': 'A burger held up against a yellow wall',
+  'aw-espresso-martini-yellow': 'A cocktail in a coupe held against a yellow wall',
+  'aw-pink-drink-green-sill': 'A pink drink with ice on a green-painted window sill',
+  'aw-salad-crispy-shallots': 'A salad topped with crispy shallots being dressed at the table',
+  'aw-toast-avocado-poached-egg': 'Thick toast with avocado, sliced chilli and a poached egg',
+  'aw-basque-cheesecake': 'A slice of burnt Basque cheesecake with strawberries and red coulis',
+  'aw-sliced-steak': 'Sliced steak with crumbs and herbs',
+  'aw-brunch-table-bloody-mary': 'Brunch for the table, with a Bloody Mary, eggs in a pan and avocado toast',
+  'aw-dog-on-the-sofa': 'A black Scottish terrier on the sofa beside a mimosa',
+  'aw-brunch-for-two-tea': 'Brunch for two from above, with a pot of tea, orange juice and a plant',
+  'aw-dog-tea-outside': 'A black Scottish terrier at an outside table with tea and cakes',
+  'aw-taco-night-candles': 'Tacos and a margarita by candlelight',
+}
+
+export const media = manifest as Record<PhotoName, { w: number; h: number; tone: string }>
+
+const BASE = import.meta.env.BASE_URL
+
+export function src(name: PhotoName, w: 720 | 1440 = 1440) {
+  return `${BASE}media/${name}-${w}.webp`
+}
+
+export function srcSet(name: PhotoName) {
+  const m = media[name]
+  const small = Math.min(720, m.w)
+  const big = Math.min(1440, m.w)
+  return `${src(name, 720)} ${small}w, ${src(name, 1440)} ${big}w`
+}

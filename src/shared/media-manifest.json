@@ -1,0 +1,162 @@
+{
+  "shopfront-railton-road": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(200,200,200)"
+  },
+  "brunch-eggs-bloody-mary": {
+    "w": 5362,
+    "h": 6702,
+    "tone": "rgb(40,40,24)"
+  },
+  "banquette-candlelight": {
+    "w": 960,
+    "h": 1200,
+    "tone": "rgb(56,40,8)"
+  },
+  "fried-calamari-charred-lemon": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(232,232,232)"
+  },
+  "cocktail-tajin-pineapple": {
+    "w": 1280,
+    "h": 960,
+    "tone": "rgb(72,56,40)"
+  },
+  "choclitos-corn-ribs": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(56,56,40)"
+  },
+  "tacos-pickled-onion": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(56,56,40)"
+  },
+  "sharing-plates-spread": {
+    "w": 1280,
+    "h": 960,
+    "tone": "rgb(104,88,56)"
+  },
+  "steak-over-flames": {
+    "w": 960,
+    "h": 1200,
+    "tone": "rgb(72,56,40)"
+  },
+  "eggs-green-red-salsa": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,8)"
+  },
+  "party-table-dahlias": {
+    "w": 960,
+    "h": 800,
+    "tone": "rgb(104,104,120)"
+  },
+  "private-dining-room-mural": {
+    "w": 961,
+    "h": 1209,
+    "tone": "rgb(8,8,8)"
+  },
+  "arched-roof-dining-room": {
+    "w": 960,
+    "h": 1280,
+    "tone": "rgb(8,8,8)"
+  },
+  "fascia-awning": {
+    "w": 1600,
+    "h": 900,
+    "tone": "rgb(248,184,136)"
+  },
+  "aw-shopfront-yellow-columns": {
+    "w": 1920,
+    "h": 2560,
+    "tone": "rgb(8,8,8)"
+  },
+  "aw-dining-room-hanging-plants": {
+    "w": 2560,
+    "h": 1707,
+    "tone": "rgb(8,8,8)"
+  },
+  "aw-bar-chalkboards-plants": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,8)"
+  },
+  "aw-spritzes-on-the-bar": {
+    "w": 1708,
+    "h": 2131,
+    "tone": "rgb(24,24,8)"
+  },
+  "aw-window-at-night": {
+    "w": 2560,
+    "h": 1707,
+    "tone": "rgb(8,8,8)"
+  },
+  "aw-brunch-spread-overhead": {
+    "w": 2560,
+    "h": 1707,
+    "tone": "rgb(248,248,248)"
+  },
+  "aw-burger-yellow-wall": {
+    "w": 1707,
+    "h": 2560,
+    "tone": "rgb(184,136,8)"
+  },
+  "aw-espresso-martini-yellow": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(232,184,8)"
+  },
+  "aw-pink-drink-green-sill": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(56,56,24)"
+  },
+  "aw-salad-crispy-shallots": {
+    "w": 2048,
+    "h": 2560,
+    "tone": "rgb(216,168,72)"
+  },
+  "aw-toast-avocado-poached-egg": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(72,40,24)"
+  },
+  "aw-basque-cheesecake": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(168,120,8)"
+  },
+  "aw-sliced-steak": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(216,216,216)"
+  },
+  "aw-brunch-table-bloody-mary": {
+    "w": 2048,
+    "h": 2560,
+    "tone": "rgb(40,40,24)"
+  },
+  "aw-dog-on-the-sofa": {
+    "w": 2000,
+    "h": 1500,
+    "tone": "rgb(248,184,88)"
+  },
+  "aw-brunch-for-two-tea": {
+    "w": 1920,
+    "h": 2560,
+    "tone": "rgb(168,152,120)"
+  },
+  "aw-dog-tea-outside": {
+    "w": 1920,
+    "h": 2560,
+    "tone": "rgb(8,8,40)"
+  },
+  "aw-taco-night-candles": {
+    "w": 1707,
+    "h": 2560,
+    "tone": "rgb(8,8,8)"
+  }
+}

@@ -4,3 +4,4 @@ intake
 *.log
 .DS_Store
 *.tsbuildinfo
+dist-ssr

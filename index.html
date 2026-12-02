@@ -1,60 +1,48 @@
 <!doctype html>
-<html lang="en-GB" data-mode="day">
+<html lang="en-GB" data-site="hub">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Archie's Herne Hill · All-day Latin American dining</title>
-    <meta name="description" content="Brunch, lunch, dinner and cocktails on Railton Road, a minute from Herne Hill station, overlooking Brockwell Park." />
-    <link rel="canonical" href="https://alexwilder-dev.github.io/archies-herne-hill/" />
-    <meta name="theme-color" content="#3b4229" />
-
+    <!--meta-->
+    <title>Archie's · Herne Hill and Archway, London</title>
+    <meta name="description" content="Two Archie's in London: all-day Latin American dining and cocktails in Herne Hill, and brunch, coffee and plants on Highgate Hill in Archway." />
+    <link rel="canonical" href="https://alexwilder-dev.github.io/Archies/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Archie's Herne Hill" />
-    <meta property="og:title" content="Archie's Herne Hill · All-day Latin American dining" />
-    <meta property="og:description" content="Brunch, lunch, dinner and cocktails on Railton Road, a minute from Herne Hill station, overlooking Brockwell Park." />
-    <meta property="og:url" content="https://alexwilder-dev.github.io/archies-herne-hill/" />
-    <meta property="og:image" content="https://alexwilder-dev.github.io/archies-herne-hill/og.jpg" />
-    <meta property="og:image:secure_url" content="https://alexwilder-dev.github.io/archies-herne-hill/og.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sharing plates of corn ribs and tacos at Archie's Herne Hill, with the Archie's logo" />
-    <meta property="og:locale" content="en_GB" />
-
+    <meta property="og:title" content="Archie's · Herne Hill and Archway, London" />
+    <meta property="og:description" content="Two Archie's in London: all-day Latin American dining and cocktails in Herne Hill, and brunch, coffee and plants on Highgate Hill in Archway." />
+    <meta property="og:url" content="https://alexwilder-dev.github.io/Archies/" />
+    <meta property="og:image" content="https://alexwilder-dev.github.io/Archies/og/archies.jpg" />
+    <meta property="og:image:alt" content="Archie's in Herne Hill and Archway" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Archie's Herne Hill · All-day Latin American dining" />
-    <meta name="twitter:description" content="Brunch, lunch, dinner and cocktails on Railton Road, a minute from Herne Hill station, overlooking Brockwell Park." />
-    <meta name="twitter:image" content="https://alexwilder-dev.github.io/archies-herne-hill/og.jpg" />
-    <meta name="twitter:image:alt" content="Sharing plates of corn ribs and tacos at Archie's Herne Hill, with the Archie's logo" />
-
-    <link rel="icon" type="image/png" sizes="32x32" href="https://alexwilder-dev.github.io/archies-herne-hill/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://alexwilder-dev.github.io/archies-herne-hill/icon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://alexwilder-dev.github.io/archies-herne-hill/apple-touch-icon.png" />
-    <link rel="manifest" href="https://alexwilder-dev.github.io/archies-herne-hill/site.webmanifest" />
-
+    <!--/meta-->
+    <meta name="theme-color" content="#15100b" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://alexwilder-dev.github.io/Archies/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://alexwilder-dev.github.io/Archies/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://alexwilder-dev.github.io/Archies/apple-touch-icon.png" />
+    <link rel="manifest" href="https://alexwilder-dev.github.io/Archies/site.webmanifest" />
     <script>
+      // Links from the earlier one-site demo (#/menu, #/book, …) go to Herne Hill.
       (function () {
-        try {
-          var s = sessionStorage.getItem('archies-mode')
-          if (s === 'day' || s === 'evening') { document.documentElement.dataset.mode = s; return }
-        } catch (e) {}
-        try {
-          var p = {}
-          new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-            .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value })
-          var late = ['Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday) > -1
-          var mins = Number(p.hour) * 60 + Number(p.minute)
-          document.documentElement.dataset.mode = late && mins >= 1050 ? 'evening' : 'day'
-        } catch (e) {}
+        var h = location.hash
+        if (!/^#\/./.test(h)) return
+        var parts = h.slice(2).split('?')
+        var path = parts[0].replace(/\/$/, '')
+        var q = new URLSearchParams(parts[1] || '')
+        var tab = q.get('tab')
+        q.delete('tab')
+        q.delete('time')
+        var to = path === 'menu' ? 'menu/' + (tab ? tab + '/' : '') : /^(book|private-hire)$/.test(path) ? path + '/' : ''
+        var qs = q.toString()
+        location.replace(location.pathname.replace(/\/?$/, '/') + 'herne-hill/' + to + (qs ? '?' + qs : ''))
       })()
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <noscript>
-      <p style="padding:24px;font-family:sans-serif">Archie's Herne Hill · 319–321 Railton Road, London SE24 0JN · hello@archieslondon.co.uk</p>
+      <p style="padding:24px;font-family:sans-serif">Archie's · Herne Hill: 319–321 Railton Road, London SE24 0JN · Archway: 36 Highgate Hill, London N19 5NL · hello@archieslondon.co.uk</p>
     </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/hub/main.tsx"></script>
     <script>
     (() => {
       try {

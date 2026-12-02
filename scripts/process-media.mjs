@@ -1,4 +1,4 @@
-// One-off media pipeline: renames the downloaded photos by what they show,
+// One-off media pipeline for Herne Hill: renames the downloaded photos by what they show,
 // resizes them for the web, traces the logo to SVG, and builds the icons and
 // the social preview image. Originals live in intake/originals (gitignored).
 //
@@ -40,7 +40,9 @@ const photos = [
 ]
 
 const WIDTHS = [720, 1440]
-const manifest = {}
+const MANIFEST = 'src/shared/media-manifest.json'
+// keep the other sites' photos already in the shared manifest
+const manifest = existsSync(MANIFEST) ? JSON.parse(await readFile(MANIFEST, 'utf8')) : {}
 
 for (const [file, name, crop] of photos) {
   const src = path.join(SRC, file)
@@ -61,7 +63,7 @@ for (const [file, name, crop] of photos) {
   manifest[name].tone = `rgb(${dominant.r},${dominant.g},${dominant.b})`
   console.log('photo', name, meta.width, 'x', meta.height)
 }
-await writeFile('src/data/media-manifest.json', JSON.stringify(manifest, null, 2) + '\n')
+await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
 
 // ---- logo → SVG path -------------------------------------------------------
 const logoFlat = await sharp(path.join(SRC, 'logo.png'))
@@ -73,7 +75,7 @@ const svgRaw = await trace(logoFlat, { threshold: 200, turdSize: 20, optToleranc
 const d = svgRaw.match(/ d="([^"]+)"/)[1]
 const logoMeta = await sharp(path.join(SRC, 'logo.png')).metadata()
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${logoMeta.width} ${logoMeta.height}"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>\n`
-await writeFile('src/assets/logo-path.json', JSON.stringify({ w: logoMeta.width, h: logoMeta.height, d }) + '\n')
+await writeFile('src/shared/logo-path.json', JSON.stringify({ w: logoMeta.width, h: logoMeta.height, d }) + '\n')
 await writeFile(path.join(OUT, 'archies-logo.svg'), logoSvg.replace('currentColor', ORANGE))
 console.log('logo traced, path length', d.length)
 
@@ -146,6 +148,6 @@ const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="63
 await sharp(ogPhoto)
   .composite([{ input: Buffer.from(overlay) }])
   .jpeg({ quality: 80, mozjpeg: true })
-  .toFile(path.join(PUB, 'og.jpg'))
-const ogMeta = await sharp(path.join(PUB, 'og.jpg')).metadata()
+  .toFile(path.join(PUB, 'og/herne-hill.jpg'))
+const ogMeta = await sharp(path.join(PUB, 'og/herne-hill.jpg')).metadata()
 console.log('og.jpg', ogMeta.width, 'x', ogMeta.height, ogMeta.size ?? '')

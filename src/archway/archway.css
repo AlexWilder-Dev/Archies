@@ -1,0 +1,550 @@
+/* ------------------------------------------------------------------
+   Archie's Archway
+   Colours sampled from the shopfront and the room on Highgate Hill:
+   the yellow columns and hanging planters, the green dado and tiled bar,
+   the lime awnings, the chalkboards and the white plaster.
+   ------------------------------------------------------------------ */
+:root[data-site='archway'] {
+  --orange: #edb62a; /* the yellow of the columns: Archway's accent */
+  --aw-yellow: #edb62a;
+  --aw-green: #2e4a35; /* the dado and the tiled bar */
+  --aw-green-2: #3f6146;
+  --aw-leaf: #94a84a; /* the awnings */
+  --aw-chalk: #1f2420;
+  --aw-plaster: #f7f3ea;
+  --brand-w: 236px;
+
+  --bg: var(--aw-plaster);
+  --ink: var(--ink-0);
+  --soft: #5a5446;
+  --faint: #8b8473;
+  --line: rgba(33, 28, 18, 0.13);
+  --line-2: rgba(33, 28, 18, 0.3);
+}
+
+.g-plaster,
+.g-green,
+.g-chalk,
+.g-yellow {
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    background-color 700ms var(--ease),
+    color 700ms var(--ease);
+}
+.g-plaster {
+  --bg: var(--aw-plaster);
+  --ink: var(--ink-0);
+  --soft: #5a5446;
+  --faint: #8b8473;
+  --line: rgba(33, 28, 18, 0.13);
+  --line-2: rgba(33, 28, 18, 0.3);
+}
+.g-green {
+  --bg: var(--aw-green);
+  --ink: #f4f1e4;
+  --soft: #c9d3bb;
+  --faint: #98a68d;
+  --line: rgba(244, 241, 228, 0.16);
+  --line-2: rgba(244, 241, 228, 0.36);
+}
+/* the chalkboard: Archway's board, phone menu, booking page and footer */
+.g-chalk,
+:root[data-site='archway'] .g-board,
+:root[data-site='archway'] .g-night {
+  --bg: var(--aw-chalk);
+  --ink: #f1efe6;
+  --soft: #c6c8ba;
+  --faint: #8f9387;
+  --line: rgba(241, 239, 230, 0.15);
+  --line-2: rgba(241, 239, 230, 0.34);
+}
+.g-yellow {
+  --bg: var(--aw-yellow);
+  --ink: var(--ink-0);
+  --soft: #573f0c;
+  --faint: #7d6320;
+  --line: rgba(33, 28, 18, 0.16);
+  --line-2: rgba(33, 28, 18, 0.34);
+}
+:root[data-site='archway'] .mobile-bar {
+  background: var(--aw-chalk);
+}
+:root[data-site='archway'] .btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* the bar: the sign with ARCHWAY beside it, and the phone number */
+.aw-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.aw-brand__place {
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  white-space: nowrap;
+}
+.top.is-over-hero .top__nav {
+  margin-left: calc(-1 * var(--brand-w, 150px) - 34px);
+}
+.top__phone {
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0.86;
+}
+.top__phone:hover {
+  opacity: 1;
+}
+.sheet__phone {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 10px 14px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (max-width: 1240px) {
+  .top__phone {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  :root[data-site='archway'] {
+    --brand-w: 190px;
+  }
+  .aw-brand {
+    gap: 8px;
+  }
+  .aw-brand__place {
+    font-size: 8.5px;
+    letter-spacing: 0.24em;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Hero: the corner, with what people come in for
+   ------------------------------------------------------------------ */
+.aw-hero .hero__shade {
+  background: linear-gradient(180deg, rgba(20, 24, 20, 0.55) 0, rgba(20, 24, 20, 0) 18%, rgba(20, 24, 20, 0) 40%, rgba(20, 24, 20, 0.88) 100%);
+}
+.aw-hero__lines {
+  display: grid;
+  gap: 10px;
+}
+.aw-doing {
+  height: 1.2em;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sign);
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 50px);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  color: #fffaf0;
+}
+.aw-doing__word {
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------------
+   The chalkboard, with the yellow zigzag border of the boards behind
+   the counter
+   ------------------------------------------------------------------ */
+.aw-board .board__panel {
+  align-items: center;
+}
+.chalk {
+  width: 100%;
+  max-width: 640px;
+  padding: clamp(22px, 3vw, 44px);
+  border: 14px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Cg fill='none' stroke='%23edb62a' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M0 11L3.5 3L7 11L10.5 3L14 11L17.5 3L21 11L24.5 3L28 11L31.5 3L35 11L38.5 3L42 11'/%3E%3Cpath d='M0 31L3.5 39L7 31L10.5 39L14 31L17.5 39L21 31L24.5 39L28 31L31.5 39L35 31L38.5 39L42 31'/%3E%3Cpath d='M11 0L3 3.5L11 7L3 10.5L11 14L3 17.5L11 21L3 24.5L11 28L3 31.5L11 35L3 38.5L11 42'/%3E%3Cpath d='M31 0L39 3.5L31 7L39 10.5L31 14L39 17.5L31 21L39 24.5L31 28L39 31.5L31 35L39 38.5L31 42'/%3E%3C/g%3E%3C/svg%3E")
+    14 round;
+  background:
+    radial-gradient(120% 80% at 30% 20%, rgba(255, 255, 255, 0.045), transparent 60%),
+    var(--aw-chalk);
+}
+.chalk__tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 8px;
+}
+.chalk__tab {
+  position: relative;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  transition: color 200ms;
+}
+.chalk__tab.is-on,
+.chalk__tab:hover {
+  color: var(--ink);
+}
+.chalk__tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0.24em;
+  bottom: 0;
+  height: 2px;
+  background: var(--aw-yellow);
+}
+.chalk__title {
+  margin: 14px 0 18px;
+  font-family: var(--font-sign);
+  font-weight: 300;
+  font-size: clamp(20px, 1.8vw, 26px);
+  color: var(--aw-yellow);
+}
+.chalk__rows {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.chalk__row {
+  display: grid;
+  grid-template-columns: auto minmax(20px, 1fr) auto;
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 9px 0;
+  text-decoration: none;
+}
+.chalk__name,
+.chalk__price {
+  font-family: var(--font-sign);
+  font-weight: 300;
+  font-size: clamp(21px, 2vw, 30px);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  transition: color 250ms;
+}
+.chalk__price {
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+.chalk__dots {
+  height: 1px;
+  border-bottom: 2px dotted rgba(241, 239, 230, 0.28);
+  transform: translateY(-5px);
+}
+.chalk__desc {
+  grid-column: 1 / -1;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--soft);
+  transition:
+    max-height 500ms var(--ease),
+    opacity 400ms var(--ease),
+    margin 500ms var(--ease);
+}
+.chalk__row:hover .chalk__name,
+.chalk__row.is-on .chalk__name {
+  color: var(--aw-yellow);
+}
+.chalk__row.is-on .chalk__desc {
+  max-height: 4.5em;
+  margin-top: 6px;
+  opacity: 1;
+}
+.chalk__note {
+  margin: 0 0 26px;
+  font-size: 16px;
+  color: var(--soft);
+}
+
+/* ------------------------------------------------------------------
+   The gallery wall: white plaster over the green dado, framed pictures
+   with yellow price tags, and planters hanging from the ceiling
+   ------------------------------------------------------------------ */
+.aw-wall,
+.aw-hire-hero {
+  --dado: clamp(110px, 12vw, 170px);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(to top, var(--aw-green) 0 var(--dado), #4a6b50 var(--dado) calc(var(--dado) + 5px), transparent calc(var(--dado) + 5px)),
+    var(--aw-plaster);
+}
+/* everything hangs on the plaster, above the dado rail */
+.aw-wall .wall__inner {
+  padding-bottom: calc(var(--dado) + clamp(40px, 5vw, 72px));
+}
+.aw-hire-hero .hire-hero__inner {
+  padding-bottom: calc(var(--dado) + clamp(32px, 4vw, 56px));
+}
+.aw-wall .wall__inner,
+.aw-hire-hero .hire-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+.aw-wall .wall__walkin {
+  border-color: var(--line-2);
+}
+.aw-wall__plant {
+  position: absolute;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.aw-wall__plant--a {
+  left: 44%;
+  width: clamp(80px, 8vw, 128px);
+}
+.aw-wall__plant--b {
+  right: 3%;
+  width: clamp(64px, 6vw, 96px);
+}
+.aw-wall__plant--c {
+  left: 40%;
+  width: clamp(80px, 8vw, 120px);
+}
+.aw-doings {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.aw-doings li {
+  font-family: var(--font-sign);
+  font-weight: 300;
+  font-size: clamp(19px, 1.6vw, 24px);
+  text-transform: lowercase;
+}
+.aw-doings li::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--aw-yellow);
+  vertical-align: 2px;
+}
+
+.print-photo.is-framed {
+  padding: 12px;
+  background: #fff;
+  border: 7px solid #2b251c;
+  color: var(--ink-0);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 18px 26px -16px rgba(30, 20, 10, 0.6);
+}
+.print-photo.is-framed:nth-of-type(3n) {
+  border-color: #b48a45; /* a gilt frame among the black ones */
+}
+.print-photo.is-framed figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: -15px;
+  margin: 0;
+  padding: 5px 10px 5px 18px;
+  background: var(--aw-yellow);
+  font-family: var(--font-sign);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  box-shadow: 0 3px 6px -3px rgba(0, 0, 0, 0.35);
+}
+/* the punched hole of a price tag */
+.print-photo.is-framed figcaption::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: rgba(33, 28, 18, 0.55);
+}
+.aw-gallery {
+  aspect-ratio: 1 / 0.9;
+}
+
+/* ------------------------------------------------------------------
+   The room for hire, in the arch
+   ------------------------------------------------------------------ */
+.aw-room {
+  overflow: hidden;
+  padding-top: clamp(64px, 8vw, 120px);
+}
+.aw-room__arch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(920px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding: clamp(60px, 7vw, 100px) clamp(18px, 4vw, 56px) clamp(48px, 5vw, 80px);
+  text-align: center;
+}
+.aw-room__arch .amono {
+  margin-bottom: 16px;
+}
+.aw-room__title {
+  margin: 0 0 30px;
+  font-size: clamp(30px, 3.6vw, 50px);
+}
+.aw-room__window {
+  width: min(560px, 100%);
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  margin-bottom: 34px;
+}
+.aw-room__window .photo {
+  width: 100%;
+  height: 100%;
+}
+.aw-room__specs {
+  max-width: 560px;
+}
+.aw-room__for {
+  margin-bottom: 14px;
+}
+.aw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+  list-style: none;
+  margin: 0 0 34px;
+  padding: 0;
+}
+.aw-tag {
+  position: relative;
+  padding: 7px 12px 7px 20px;
+  background: var(--aw-yellow);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+}
+.aw-tag:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+.aw-tag:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+.aw-tag::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: rgba(33, 28, 18, 0.55);
+}
+.aw-room__note {
+  max-width: 44ch;
+  margin: 20px 0 0;
+}
+
+/* supper clubs, on the chalkboard */
+.aw-clubs {
+  padding-block: clamp(80px, 9vw, 136px);
+  scroll-margin-top: 0;
+}
+.aw-clubs__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+}
+.aw-clubs__text .display {
+  margin-bottom: 24px;
+}
+.aw-clubs__text .lede {
+  margin-bottom: 32px;
+}
+.aw-clubs__photo {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.aw-clubs__photo .photo {
+  width: 100%;
+  height: 100%;
+}
+
+/* find us, on the green */
+.aw-home .findus__pin {
+  right: auto;
+  left: -4%;
+}
+.map__station-ring {
+  fill: #fffaf2;
+  stroke: var(--ink-0);
+  stroke-width: 1.4;
+}
+
+@media (max-width: 1100px) {
+  .aw-gallery {
+    aspect-ratio: 1 / 0.92;
+  }
+}
+@media (max-width: 900px) {
+  .aw-clubs__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aw-clubs__photo {
+    max-width: 460px;
+  }
+  .chalk__desc {
+    max-height: none;
+    margin-top: 4px;
+    opacity: 1;
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .aw-wall,
+  .aw-hire-hero {
+    --dado: 90px;
+  }
+  .aw-gallery {
+    aspect-ratio: auto;
+  }
+  .aw-wall .wall__board .pin:nth-of-type(1),
+  .aw-hire-hero .hire-hero__wall .pin:nth-of-type(1) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .aw-wall .wall__board .pin:nth-of-type(4) {
+    grid-column: 1 / -1;
+    width: 82%;
+    justify-self: center;
+  }
+  .aw-wall__plant--a {
+    left: auto;
+    right: 6%;
+    width: 70px;
+  }
+  .aw-wall__plant--b,
+  .aw-wall__plant--c {
+    display: none;
+  }
+  .chalk {
+    border-width: 12px;
+  }
+}
+@media (max-width: 700px) {
+  /* room for the planter to hang above the words */
+  .aw-wall .wall__inner {
+    padding-top: 190px;
+  }
+  .aw-wall__plant--a {
+    right: 10%;
+    width: 64px;
+  }
+}

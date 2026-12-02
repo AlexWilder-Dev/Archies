@@ -1,0 +1,48 @@
+import { Logo } from '../../shared/Logo'
+import { SiteHeader } from '../../shared/SiteHeader'
+import { sitePath } from '../../shared/sites'
+import { HOURS_ROWS, openStatus } from '../data/hours'
+import { site } from '../data/site'
+import { useMode, type Mode } from '../lib/mode'
+import { ModeToggle } from './ModeToggle'
+
+const NAV = [
+  { to: '/menu/', label: 'Menus', hint: 'Brunch · lunch & dinner · feasting · drinks' },
+  { to: '/private-hire/', label: 'Private hire', hint: 'Up to 20 upstairs · 100 in the building' },
+  { to: '/', label: 'Find us', hint: 'A minute from Herne Hill station', scrollTo: 'find-us' },
+]
+
+/* The bar takes the colour of whatever the page opens on. */
+function groundFor(mode: Mode) {
+  return (path: string, overHero: boolean) => {
+    if (path === '/') return overHero ? 'photo' : mode === 'evening' ? 'night' : 'cream'
+    if (path.startsWith('/menu')) return mode === 'evening' ? 'night' : 'feast'
+    if (path.startsWith('/private-hire')) return 'wall'
+    if (path.startsWith('/book')) return 'board'
+    return 'cream'
+  }
+}
+
+export function Header() {
+  const { mode, now } = useMode()
+  return (
+    <SiteHeader
+      brand={<Logo className="top__logo" />}
+      brandLabel={site.name}
+      nav={NAV}
+      outbound={[{ href: site.giftCards, label: 'Gift cards', hint: 'Bought online' }]}
+      ground={groundFor(mode)}
+      heroHome
+      status={openStatus(now)}
+      right={<ModeToggle className="top__mode" />}
+      sheetExtra={<ModeToggle />}
+      hours={HOURS_ROWS}
+      address={site.address.oneLine}
+      book={{ to: '/book/', label: 'Book a table', hint: 'Brunch, lunch or dinner' }}
+      others={[
+        { href: sitePath('archway'), label: 'Archie’s Archway', hint: 'Brunch, coffee and plants on Highgate Hill' },
+        { href: sitePath('hub'), label: 'All Archie’s', hint: 'Herne Hill and Archway' },
+      ]}
+    />
+  )
+}
