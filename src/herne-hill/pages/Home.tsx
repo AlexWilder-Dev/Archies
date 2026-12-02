@@ -9,6 +9,7 @@ import { HOURS_ROWS, openStatus } from '../data/hours'
 import type { PhotoName } from '../../shared/media'
 import { findItem } from '../data/menu'
 import { site } from '../data/site'
+import { useLive } from '../../shared/clock'
 import { useMode, type Mode } from '../lib/mode'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -35,7 +36,9 @@ const HERO: Record<Mode, { photo: PhotoName; position: string; line: string }> =
 function Hero() {
   const { mode, now } = useMode()
   const h = HERO[mode]
-  const status = openStatus(now)
+  const live = useLive()
+  // the prerendered page gives the hours; the visitor's browser says whether it's open now
+  const status = live ? openStatus(now) : { open: false, label: 'Open every day', detail: 'from 9am' }
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__media">
@@ -59,7 +62,7 @@ function Hero() {
             <span className={`dot ${status.open ? 'is-open' : ''}`} aria-hidden="true" />
             <span>
               {status.label}
-              {/^(until|at) /.test(status.detail) ? ' ' : ' · '}
+              {/^(until|at|from) /.test(status.detail) ? ' ' : ' · '}
               {status.detail}
               <AnimatePresence mode="wait" initial={false}>
                 {status.open && (
@@ -100,36 +103,36 @@ const BOARD: Record<Mode, { label: string; photo: PhotoName; caption: string; ro
     photo: 'cocktail-tajin-pineapple',
     caption: 'From the bar',
     rows: [
-      { id: 'choclitos', name: 'Choclitos', price: '5', photo: 'choclitos-corn-ribs', caption: 'Choclitos: fried corn ribs, lime, tajín' },
+      { id: 'choclitos', name: 'Choclitos', price: '8.5', photo: 'choclitos-corn-ribs', caption: 'Choclitos: fried corn ribs, Tajín, lime' },
       { id: 'pork-belly-tacos', name: 'Pork belly tacos', price: '12', photo: 'tacos-pickled-onion', caption: 'Tacos, from the lunch and dinner menu' },
-      { id: 'oaxaca-ceviche', name: 'Oaxaca ceviche', price: '11' },
+      { id: 'tuna-ceviche', name: 'Tuna ceviche', price: '11' },
       { id: 'pollo-a-la-brasa', name: 'Pollo a la brasa', price: '19 | 35' },
       { id: 'grilled-picanha', name: 'Picanha, 600g', price: '49', photo: 'steak-over-flames', caption: 'From the grill' },
-      { id: 'picante', name: 'Picante', price: '12', photo: 'cocktail-tajin-pineapple', caption: 'From the bar' },
+      { id: 'picante', name: 'Picante', price: '13', photo: 'cocktail-tajin-pineapple', caption: 'From the bar' },
     ],
     book: '/book/?service=dinner',
     bookLabel: 'Book dinner',
-    menu: '/menu/lunch-dinner/',
-    menuLabel: 'Full menu',
-    note: 'Wednesday to Saturday, until 11pm',
+    menu: '/menu/dinner/',
+    menuLabel: 'Dinner menu',
+    note: 'Dinner Wednesday to Saturday, 5:30–9:30pm. Open until 10pm.',
   },
   day: {
-    label: 'Brunch · from 9am, every day',
+    label: 'Brunch · from 9am, 10am on Sundays',
     photo: 'eggs-green-red-salsa',
     caption: 'Eggs in green and red salsa, black beans, crumbled cheese',
     rows: [
       { id: 'huevos-rancheros', name: 'Huevos rancheros', price: '13', photo: 'eggs-green-red-salsa', caption: 'Eggs in green and red salsa, black beans, crumbled cheese' },
       { id: 'breakfast-burrito', name: 'Breakfast burrito', price: '14' },
       { id: 'avocado-toast', name: 'Avocado toast', price: '11' },
-      { id: 'breakfast-bun', name: 'Breakfast bun', price: '10' },
+      { id: 'breakfast-bun', name: 'Archie’s breakfast bun', price: '10' },
       { id: 'bloody-mary', name: 'Bloody Maria', price: '12', photo: 'brunch-eggs-bloody-mary', caption: 'Eggs in the pan, and a Bloody Maria' },
-      { id: 'flat-white', name: 'Flat white', price: '3.6' },
+      { id: 'flat-white', name: 'Flat white', price: '4' },
     ],
     book: '/book/?service=brunch',
     bookLabel: 'Book brunch',
     menu: '/menu/brunch/',
     menuLabel: 'Brunch menu',
-    note: 'Lunch from 12pm · dinner from 5:30pm, Wednesday to Saturday',
+    note: 'Lunch from 12pm · dinner Wednesday to Saturday, 5:30–9:30pm',
   },
 }
 
@@ -217,7 +220,7 @@ function Wall() {
         <div className="wall__board" ref={wall}>
           <Pinned wall={wall} name="private-dining-room-mural" caption="Upstairs, the mural room" r={-4} x="14%" y="0%" w="37%" z={2} />
           <Pinned wall={wall} name="banquette-candlelight" caption="The banquette, after dark" r={4} x="55%" y="3%" w="30%" z={3} delay={0.08} />
-          <Pinned wall={wall} name="choclitos-corn-ribs" caption="Choclitos 5" r={-6} x="73%" y="49%" w="26%" z={5} ar="1 / 1.05" delay={0.16} />
+          <Pinned wall={wall} name="choclitos-corn-ribs" caption="Choclitos, fried corn ribs" r={-6} x="73%" y="49%" w="26%" z={5} ar="1 / 1.05" delay={0.16} />
           <Pinned wall={wall} name="arched-roof-dining-room" caption="Downstairs, under the arched roof" r={2.5} x="37%" y="55%" w="33%" z={4} ar="4 / 4" delay={0.24} />
           <Pinned wall={wall} name="fascia-awning" r={-2} x="1%" y="60%" w="33%" z={3} ar="16 / 10" position="50% 40%" delay={0.3} />
           <motion.figure
@@ -258,7 +261,7 @@ function Wall() {
 
 const WINDOWS = [
   { photo: 'private-dining-room-mural' as PhotoName, title: 'Private Dining Room', meta: 'Up to 20 seated · Tuesday to Sunday', to: '/private-hire/', scrollTo: 'pdr' },
-  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: '£45pp and £55pp, for the middle of the table', to: '/menu/feasting/', tall: true },
+  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: '£55pp and £65pp, for private hire', to: '/menu/feasting/', tall: true },
   { photo: 'arched-roof-dining-room' as PhotoName, title: 'The whole building', meta: '35 seated or 100 standing, with DJ and sound system', to: '/private-hire/', scrollTo: 'exclusive' },
 ]
 
@@ -267,11 +270,11 @@ function FeastHire() {
     <section className="feasthire g-feast" aria-labelledby="feasthire-title">
       <motion.div className="arch feasthire__arch g-paper" initial={{ y: 80, opacity: 0.6 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: '0px 0px -5% 0px' }} transition={{ duration: 1.1, ease }}>
         <AMono />
-        <p className="label feasthire__kicker">For the whole table, or the whole building</p>
+        <p className="label feasthire__kicker">For parties upstairs, or the whole building</p>
         <h2 id="feasthire-title" className="print feasthire__title">
           Feasting &amp; private hire
         </h2>
-        <p className="feasthire__intro">Two sharing menus, brought to the middle of the table. Take the private dining room upstairs for up to 20, or the whole building for 35 seated and 100 standing.</p>
+        <p className="feasthire__intro">Two autumn feasting menus, brought to the middle of the table, for private hire: the dining room upstairs for up to 20, or the whole building for 35 seated and 100 standing.</p>
         <div className="windows">
           {WINDOWS.map((w, i) => (
             <motion.div key={w.title} className={`window ${w.tall ? 'window--tall' : ''}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease }}>
@@ -294,7 +297,7 @@ function FeastHire() {
           </Link>
         </div>
         <p className="feasthire__email">
-          Every enquiry goes to Emma: <a className="text-link" href={`mailto:${site.hireEmail}`}>{site.hireEmail}</a>
+          Every enquiry goes to Josh: <a className="text-link" href={`mailto:${site.hireEmail}?subject=${encodeURIComponent('Hire Enquiry - Herne Hill')}`}>{site.hireEmail}</a>
         </p>
       </motion.div>
     </section>
@@ -337,7 +340,7 @@ function FindUs() {
               </li>
             ))}
           </ul>
-          <p className="small muted">Brunch from 9am, lunch from 12pm, dinner from 5:30pm Wednesday to Saturday.</p>
+          <p className="small muted">Brunch from 9am (10am on Sundays), lunch from 12pm, dinner Wednesday to Saturday 5:30–9:30pm.</p>
           <div className="actions">
             <a className="btn btn--ink" href={site.maps} target="_blank" rel="noreferrer">
               Directions

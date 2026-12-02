@@ -7,7 +7,7 @@ import { useMode, type Mode } from '../lib/mode'
 import { ModeToggle } from './ModeToggle'
 
 const NAV = [
-  { to: '/menu/', label: 'Menus', hint: 'Brunch · lunch & dinner · feasting · drinks' },
+  { to: '/menu/', label: 'Menus', hint: 'Brunch · lunch · dinner · drinks · kids' },
   { to: '/private-hire/', label: 'Private hire', hint: 'Up to 20 upstairs · 100 in the building' },
   { to: '/', label: 'Find us', hint: 'A minute from Herne Hill station', scrollTo: 'find-us' },
 ]

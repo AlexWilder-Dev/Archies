@@ -13,7 +13,8 @@ export const site = {
     oneLine: '319–321 Railton Road, London SE24 0JN',
   },
   email: 'hello@archieslondon.co.uk',
-  hireEmail: 'emma@archieslondon.co.uk',
+  // the hire page asks you to say it's Herne Hill you're interested in
+  hireEmail: 'josh@archieslondon.co.uk',
   instagram: 'https://instagram.com/archies_hernehill',
   instagramHandle: '@archies_hernehill',
   facebook: 'https://facebook.com/profile.php?id=61570097670322',

@@ -1,13 +1,14 @@
-// Single source of truth for Herne Hill's opening hours and service times.
-// Times are minutes after midnight, London time.
+// Single source of truth for Herne Hill's opening hours and service times,
+// as archieshernehill.co.uk lists them. Times are minutes after midnight,
+// London time.
 
 import { openStatusFor, t, type DayHours, type LondonNow, type Milestone, type WeekHours } from '../../shared/time'
 
 export { DAY_NAMES, DAY_SHORT, fmtTime } from '../../shared/time'
 export type { Weekday, DayHours } from '../../shared/time'
 
-const EARLY: DayHours = { open: t(9), close: t(17), late: false }
-const LATE: DayHours = { open: t(9), close: t(23), late: true }
+const EARLY: DayHours = { open: t(9), close: t(16), late: false }
+const LATE: DayHours = { open: t(9), close: t(22), late: true }
 
 export const HOURS: WeekHours = {
   0: EARLY, // Sun
@@ -20,9 +21,9 @@ export const HOURS: WeekHours = {
 }
 
 export const SERVICE = {
-  brunchFrom: t(9),
+  brunchFrom: t(9), // 10am on Sundays
   lunchFrom: t(12),
-  dinnerFrom: t(17, 30),
+  dinnerFrom: t(17, 30), // dinner Wed–Sat 5:30–9:30pm
   // the room switches to its evening state when dinner starts on late nights
   eveningFrom: t(17, 30),
 } as const
@@ -36,15 +37,10 @@ export const BOOKING = {
 
 // Display rows, in the order people read them
 export const HOURS_ROWS = [
-  { days: 'Wednesday – Saturday', short: 'Wed–Sat', hours: '9am – 11pm', late: true },
-  { days: 'Sunday, Monday & Tuesday', short: 'Sun–Tue', hours: '9am – 5pm', late: false },
+  { days: 'Wednesday – Saturday', short: 'Wed–Sat', hours: '9am – 10pm', late: true },
+  { days: 'Sunday, Monday & Tuesday', short: 'Sun–Tue', hours: '9am – 4pm', late: false },
 ] as const
 
-export const SERVICE_ROWS = [
-  { label: 'Brunch', from: 'from 9am' },
-  { label: 'Lunch', from: 'from 12pm' },
-  { label: 'Dinner', from: 'from 5:30pm, Wed–Sat' },
-] as const
 
 const MILESTONES: Milestone[] = [
   { at: SERVICE.lunchFrom, text: 'lunch' },

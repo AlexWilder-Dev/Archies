@@ -13,6 +13,12 @@ export function ClockProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={now}>{children}</Ctx.Provider>
 }
 
+/** False while the page is prerendered at build time: anything that depends on
+    the visitor's clock (open now, day or evening) waits for the browser. */
+export function useLive() {
+  return typeof window !== 'undefined'
+}
+
 export function useNow() {
   const v = useContext(Ctx)
   if (!v) throw new Error('useNow outside ClockProvider')

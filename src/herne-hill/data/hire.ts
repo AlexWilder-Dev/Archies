@@ -65,8 +65,8 @@ export const OCCASIONS = [
 ] as const
 
 export const MENU_INTEREST = [
-  { id: 'feast-1', label: 'Feasting Menu 1', detail: '£45pp', pp: 45 },
-  { id: 'feast-2', label: 'Feasting Menu 2', detail: '£55pp · with dessert', pp: 55 },
+  { id: 'feast-1', label: 'Feasting Menu 1', detail: '£55pp', pp: 55 },
+  { id: 'feast-2', label: 'Feasting Menu 2', detail: '£65pp · with dessert', pp: 65 },
   { id: 'brunch', label: 'Brunch', detail: 'From the brunch menu', pp: 0 },
   { id: 'drinks', label: 'Drinks & a party', detail: 'Standing, cocktails, DJ', pp: 0 },
   { id: 'unsure', label: 'Not sure yet', detail: 'Talk me through it', pp: 0 },
@@ -83,8 +83,8 @@ export const ENQUIRY: EnquiryConfig = {
     return true
   },
   hireEmail: site.hireEmail,
-  contact: 'Emma',
-  spaceHint: 'Both come with our feasting menus.',
+  contact: 'Josh',
+  spaceHint: 'Both can have our autumn feasting menus.',
   menuTitle: 'What would you like to eat?',
   menuHint: 'Our feasting menus are made for groups. You can change your mind later.',
   menusLink: { href: '/menu/feasting/', text: 'See both feasting menus' },

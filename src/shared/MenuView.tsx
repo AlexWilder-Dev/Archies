@@ -147,7 +147,7 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
                 <div className="feasts">
                   <div className="feasts__head">
                     <h2 className="print feasts__title">{active.title}</h2>
-                    <p>{served[active.id]}</p>
+                    {served[active.id] && <p>{served[active.id]}</p>}
                     {filters.length > 0 && (
                       <p className="menu-count" role="status">
                         Dishes that don’t match are faded.{' '}
@@ -171,8 +171,8 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
                 <article className={`arch menu-arch g-paper ${active.food ? '' : 'menu-arch--drinks'}`}>
                   <AMono />
                   <h2 className="print menu-arch__title">{active.title}</h2>
-                  <p className="menu-arch__served">{served[active.id]}</p>
-                  {visible && filters.length > 0 && (
+                  {served[active.id] && <p className="menu-arch__served">{served[active.id]}</p>}
+                  {visible && active.food && filters.length > 0 && (
                     <p className="menu-count" role="status">
                       Showing {visible.shown} of {visible.total} · {filters.map((f) => FILTERS.find((x) => x.id === f)!.label.toLowerCase()).join(', ')}
                       {filters.includes('gf') ? ', including gluten-free options (gf*)' : ''}{' '}
@@ -309,11 +309,13 @@ function Section({ s, order }: { s: MenuSection; order?: number }) {
                 <div className="mitem__row">
                   <div className="mitem__main">
                     <p className="mitem__name">{i.name}</p>
+                    {i.note && <p className="mitem__note">{i.note}</p>}
                     {i.desc && <p className={`mitem__desc ${i.descItalic ? 'is-italic' : ''}`}>{i.desc}</p>}
                   </div>
                   <p className="mitem__cols">
                     {i.prices.map((p, k) => (
-                      <span key={k} aria-label={p.price ? `${cols[k]} ${p.price}` : undefined}>
+                      <span key={k}>
+                        {p.price && <span className="sr-only">{cols[k]} </span>}
                         {p.price || ''}
                       </span>
                     ))}
@@ -322,9 +324,12 @@ function Section({ s, order }: { s: MenuSection; order?: number }) {
               ) : (
                 <>
                   <p className="mitem__name">
-                    <strong>{i.name}</strong> <span className="mitem__price">{price(i)}</span>
+                    <strong>{i.name}</strong>
+                    {/* with no description, the dietary marks sit beside the name */}
+                    {!i.desc && <DietTag diet={i.diet} />} <span className="mitem__price">{price(i)}</span>
                   </p>
-                  {(i.desc || i.diet) && (
+                  {i.note && <p className="mitem__note">{i.note}</p>}
+                  {i.desc && (
                     <p className={`mitem__desc ${i.descItalic ? 'is-italic' : ''}`}>
                       {i.desc}
                       <DietTag diet={i.diet} />
@@ -358,6 +363,7 @@ export function FeastCard({ f, filters = [] }: { f: FeastMenu; filters?: Filter[
   return (
     <article className="feast arch g-paper" aria-labelledby={`${f.id}-title`}>
       <AMono />
+      {f.kicker && <p className="feast__kicker">{f.kicker}</p>}
       <h3 id={`${f.id}-title`} className="feast__title print">
         {f.title}
         <span className="feast__price">{f.price}</span>
@@ -379,7 +385,7 @@ export function FeastCard({ f, filters = [] }: { f: FeastMenu; filters?: Filter[
           {gi === 1 && (
             <p className="feast__sides">
               <em>{f.sidesLead}</em>
-              <span>{f.id === 'feast-1' ? f.sides.join(' · ') : f.sides.join(' | ')}</span>
+              <span>{f.sides.join(' | ')}</span>
             </p>
           )}
         </div>

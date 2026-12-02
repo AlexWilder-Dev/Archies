@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { Link } from 'react-router-dom'
 import { Calendar } from './Calendar'
 import { useNow } from './clock'
+import { arrowKeys } from './a11y'
 import { AMono } from './Marks'
 import type { PhotoName } from './media'
 import { Photo } from './Photo'
@@ -106,7 +107,8 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
     date: !!s.sitting && !!s.date,
     guests: s.guests >= 1 && s.guests <= maxGuests,
     occasion: !!s.occasion && (s.occasion !== 'Something else' || s.occasionOther.trim().length > 1),
-    menu: !!s.menu,
+    // a choice made for another sitting may no longer be on offer
+    menu: menuOptions.some((m) => m.id === s.menu),
     contact: s.name.trim().length > 1 && EMAIL.test(s.email.trim()),
     summary: true,
   }
@@ -125,6 +127,13 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
       return
     }
     if (step === 'summary') {
+      // never send an enquiry with an earlier answer missing
+      const gap = STEPS.find((x) => x.id !== 'summary' && !valid[x.id])
+      if (gap) {
+        go(gap.id)
+        setTouched(true)
+        return
+      }
       setDone(true)
       top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
@@ -201,7 +210,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
           >
             {step === 'space' && (
               <StepWrap n={idx + 1} title="Which space?" hint={c.spaceHint}>
-                <div className="enq__spaces" role="radiogroup" aria-label="Space">
+                <div className="enq__spaces" role="radiogroup" onKeyDown={arrowKeys} aria-label="Space">
                   {c.spaces.map((x) => (
                     <button
                       key={x.id}
@@ -227,7 +236,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
 
             {step === 'date' && space && (
               <StepWrap n={idx + 1} title="When are you thinking?" hint={space.availability}>
-                <div className="chips" role="radiogroup" aria-label="Sitting">
+                <div className="chips" role="radiogroup" onKeyDown={arrowKeys} aria-label="Sitting">
                   {space.sittings.map((x) => (
                     <button
                       key={x.id}
@@ -253,7 +262,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             {step === 'guests' && space && (
               <StepWrap n={idx + 1} title="How many guests?" hint={space.capacity}>
                 {space.limits.standing && (
-                  <div className="chips" role="radiogroup" aria-label="Format">
+                  <div className="chips" role="radiogroup" onKeyDown={arrowKeys} aria-label="Format">
                     {(['seated', 'standing'] as const).map((f) => (
                       <button
                         key={f}
@@ -295,7 +304,15 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
                 {c.bigger && space.id === c.bigger.from && s.guests >= c.bigger.at && (
                   <p className="enq__nudge">
                     Bigger crowd?{' '}
-                    <button type="button" className="linkish" onClick={() => setS((st) => ({ ...st, space: c.bigger!.to, sitting: undefined, date: undefined }))}>
+                    <button
+                      type="button"
+                      className="linkish"
+                      onClick={() => {
+                        setS((st) => ({ ...st, space: c.bigger!.to, sitting: undefined, date: undefined, menu: undefined }))
+                        // the bigger space has its own days, so choose again
+                        go('date')
+                      }}
+                    >
                       Switch to {c.spaces.find((x) => x.id === c.bigger!.to)?.name.toLowerCase()}
                     </button>{' '}
                     {c.bigger.text}
@@ -306,7 +323,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
 
             {step === 'occasion' && (
               <StepWrap n={idx + 1} title="What’s the occasion?">
-                <div className="chips" role="radiogroup" aria-label="Occasion">
+                <div className="chips" role="radiogroup" onKeyDown={arrowKeys} aria-label="Occasion">
                   {c.occasions.map((o) => (
                     <button key={o} type="button" role="radio" aria-checked={s.occasion === o} className="chip chip--lg" onClick={() => set('occasion', o)}>
                       {o}
@@ -324,7 +341,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
 
             {step === 'menu' && (
               <StepWrap n={idx + 1} title={c.menuTitle} hint={c.menuHint}>
-                <div className="enq__menus" role="radiogroup" aria-label="Food">
+                <div className="enq__menus" role="radiogroup" onKeyDown={arrowKeys} aria-label="Food">
                   {menuOptions.map((m) => (
                     <button key={m.id} type="button" role="radio" aria-checked={s.menu === m.id} className={`menu-opt ${s.menu === m.id ? 'is-on' : ''} ${m.pp ? 'menu-opt--feast' : ''}`} onClick={() => set('menu', m.id)}>
                       <span className="menu-opt__title">{m.label}</span>

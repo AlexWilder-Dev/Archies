@@ -36,7 +36,7 @@
   --bg: #fbf5ec;
   --ink: var(--ink-0);
   --soft: #5d5442;
-  --faint: #8c826f;
+  --faint: #6f6656;
   --line: rgba(33, 28, 18, 0.14);
   --line-2: rgba(33, 28, 18, 0.32);
   color-scheme: light;
@@ -71,7 +71,7 @@
   --bg: #fbf5ec;
   --ink: var(--ink-0);
   --soft: #5d5442;
-  --faint: #8c826f;
+  --faint: #6f6656;
   --line: rgba(33, 28, 18, 0.14);
   --line-2: rgba(33, 28, 18, 0.32);
 }
@@ -97,7 +97,7 @@
   --bg: var(--olive-deep);
   --ink: #f4ecdc;
   --soft: #cdc6a6;
-  --faint: #a29c7f;
+  --faint: #bdb698;
   --line: rgba(244, 236, 220, 0.16);
   --line-2: rgba(244, 236, 220, 0.36);
 }
@@ -105,7 +105,7 @@
   --bg: #ecd3c5;
   --ink: var(--ink-0);
   --soft: #6a4d3b;
-  --faint: #93725f;
+  --faint: #6f5343;
   --line: rgba(33, 28, 18, 0.14);
   --line-2: rgba(33, 28, 18, 0.3);
   background: radial-gradient(120% 90% at 62% 38%, #f3ddd0 0, #e7c8b8 68%, #dbb7a5 100%) var(--bg);
@@ -124,7 +124,7 @@
   --bg: var(--feast);
   --ink: var(--ink-0);
   --soft: #5b4318;
-  --faint: #86652a;
+  --faint: #5e4516;
   --line: rgba(33, 28, 18, 0.16);
   --line-2: rgba(33, 28, 18, 0.34);
 }
@@ -132,7 +132,7 @@
   --bg: var(--paper);
   --ink: var(--ink-0);
   --soft: #5d5442;
-  --faint: #8c826f;
+  --faint: #6f6656;
   --line: rgba(160, 110, 30, 0.22);
   --line-2: rgba(33, 28, 18, 0.3);
 }
@@ -196,6 +196,10 @@ abbr[title] {
 :focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 3px;
+}
+/* focus moves to the page after navigation; it needs no ring */
+#main:focus {
+  outline: none;
 }
 ::selection {
   background: var(--orange);

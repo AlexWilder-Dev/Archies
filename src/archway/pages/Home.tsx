@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useNow } from '../../shared/clock'
+import { useLive, useNow } from '../../shared/clock'
 import { Logo } from '../../shared/Logo'
 import { AMono, Pinned } from '../../shared/Marks'
 import type { PhotoName } from '../../shared/media'
 import { Photo } from '../../shared/Photo'
 import { statusText } from '../../shared/time'
+import { arrowKeys } from '../../shared/a11y'
 import { HangingPlant } from '../components/HangingPlant'
 import { HillMap } from '../components/HillMap'
 import { HOURS_ROWS, openStatus, partOfDay } from '../data/hours'
@@ -31,7 +32,8 @@ export function Home() {
 
 function Hero() {
   const now = useNow()
-  const status = openStatus(now)
+  const live = useLive()
+  const status = live ? openStatus(now) : { open: false, label: 'Open seven days a week', detail: 'from 8am on weekdays' }
   const [i, setI] = useState(0)
   useEffect(() => {
     const id = window.setInterval(() => setI((n) => (n + 1) % site.doings.length), 2600)
@@ -138,7 +140,8 @@ const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: P
 
 function Chalkboard() {
   const now = useNow()
-  const [board, setBoard] = useState<Board>(() => partOfDay(now))
+  const live = useLive()
+  const [board, setBoard] = useState<Board>(() => (live ? partOfDay(now) : 'morning'))
   const [hover, setHover] = useState<Row | null>(null)
   const b = BOARDS[board]
   const shown = hover?.photo ? { photo: hover.photo, caption: hover.caption ?? '' } : { photo: b.photo, caption: b.caption }
@@ -157,15 +160,25 @@ function Chalkboard() {
           <h2 id="board-title" className="sr-only">
             On the chalkboard
           </h2>
-          <div className="chalk__tabs" role="tablist" aria-label="Chalkboard">
+          <div className="chalk__tabs" role="tablist" aria-label="Chalkboard" onKeyDown={arrowKeys}>
             {(Object.keys(BOARDS) as Board[]).map((k) => (
-              <button key={k} type="button" role="tab" aria-selected={k === board} className={`chalk__tab sign ${k === board ? 'is-on' : ''}`} onClick={() => setBoard(k)}>
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                id={`chalk-tab-${k}`}
+                aria-selected={k === board}
+                aria-controls="chalk-panel"
+                tabIndex={k === board ? 0 : -1}
+                className={`chalk__tab sign ${k === board ? 'is-on' : ''}`}
+                onClick={() => setBoard(k)}
+              >
                 {BOARDS[k].tab}
               </button>
             ))}
           </div>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={board} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <motion.div key={board} id="chalk-panel" role="tabpanel" aria-labelledby={`chalk-tab-${board}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
               <p className="chalk__title">{b.title}</p>
               <ul className="chalk__rows" onMouseLeave={() => setHover(null)}>
                 {b.rows.map((r, i) => {

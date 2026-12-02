@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 export interface PageMeta {
@@ -10,6 +10,8 @@ export interface PageMeta {
   imageAlt?: string
   /** leave out of the sitemap */
   hidden?: boolean
+  /** an old address: the page points search engines and browsers here instead */
+  redirect?: string
 }
 
 export function normalise(path: string) {
@@ -40,12 +42,16 @@ export function usePageMeta(pages: PageMeta[], siteUrl: (sub: string) => string)
   }, [pathname, pages, siteUrl])
 }
 
-/** Back to the top on a new page; or to a section when a link asks for one. */
+/** Back to the top on a new page; or to a section when a link asks for one.
+    Focus follows, so keyboard and screen reader users start on the new page. */
 export function useScrollManagement() {
   const loc = useLocation()
+  const first = useRef(true)
   useEffect(() => {
     const st = loc.state as { scrollTo?: string; keepScroll?: boolean } | null
     if (st?.keepScroll) return
+    if (!first.current) document.getElementById('main')?.focus({ preventScroll: true })
+    first.current = false
     if (st?.scrollTo) {
       const id = st.scrollTo
       const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 380)

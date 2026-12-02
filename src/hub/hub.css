@@ -13,7 +13,7 @@
   --bg: #2e4a35;
   --ink: #f4f1e4;
   --soft: #c9d3bb;
-  --faint: #98a68d;
+  --faint: #b6c2aa;
   --line: rgba(244, 241, 228, 0.16);
   --line-2: rgba(244, 241, 228, 0.36);
   background: var(--bg);
@@ -383,7 +383,7 @@
     bottom: 24px;
   }
   .split__mark {
-    top: calc(62svh - 34px);
+    top: calc(max(62svh, 420px) - 34px);
     bottom: auto;
   }
   .split__half:first-child .split__body {

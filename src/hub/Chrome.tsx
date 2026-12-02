@@ -112,12 +112,7 @@ export function Footer() {
                 {aw.phone}
               </a>
             </p>
-            <p className="footer__soft">Private hire</p>
-            <p>
-              <a className="text-link" href={`mailto:${hh.hireEmail}`}>
-                {hh.hireEmail}
-              </a>
-            </p>
+            <p className="footer__soft">Private hire, both restaurants</p>
             <p>
               <a className="text-link" href={`mailto:${aw.hireEmail}`}>
                 {aw.hireEmail}

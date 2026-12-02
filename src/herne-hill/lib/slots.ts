@@ -15,8 +15,11 @@ export const SLOT_RULES: SlotRules = {
   step: BOOKING.step,
   lastSeatingBeforeClose: BOOKING.lastSeatingBeforeClose,
   serviceAt: (mins, h) => (mins >= SERVICE.dinnerFrom && h.late ? 'dinner' : mins >= SERVICE.lunchFrom ? 'lunch' : 'brunch'),
-  // the kitchen turns over between lunch and dinner on late nights
-  skip: (mins, h) => !!h.late && mins > SERVICE.dinnerFrom - 60 && mins < SERVICE.dinnerFrom,
+  skip: (mins, h, weekday) =>
+    // brunch starts at 10am on Sundays
+    (weekday === 0 && mins < 600) ||
+    // the kitchen turns over between lunch and dinner on late nights
+    (!!h.late && mins > SERVICE.dinnerFrom - 60 && mins < SERVICE.dinnerFrom),
 }
 
 export function slotsFor(key: string, now: LondonNow) {

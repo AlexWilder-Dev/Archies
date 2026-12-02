@@ -8,6 +8,8 @@ export interface HeadInput {
   image: string
   imageAlt: string
   jsonLd?: object[]
+  /** a moved page: send browsers on and keep it out of search results */
+  redirectTo?: string
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -36,6 +38,7 @@ export function headTags(h: HeadInput) {
     `<meta name="twitter:description" content="${d}" />`,
     `<meta name="twitter:image" content="${h.image}" />`,
     `<meta name="twitter:image:alt" content="${esc(h.imageAlt)}" />`,
+    ...(h.redirectTo ? [`<meta name="robots" content="noindex" />`, `<meta http-equiv="refresh" content="0; url=${h.redirectTo}" />`] : []),
     ...(h.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
   ]
   return lines.join('\n    ')

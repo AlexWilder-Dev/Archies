@@ -1,14 +1,11 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { useLive } from '../../shared/clock'
 import { MenuView, type Pin } from '../../shared/MenuView'
-import { FEASTS, MENUS, SERVICE_NOTE } from '../data/menu'
+import { SERVICE } from '../data/hours'
+import { DIET_LINE, FEASTS, MENUS, SERVICE_NOTE } from '../data/menu'
 import { useMode } from '../lib/mode'
 
-const SERVED: Record<string, string> = {
-  brunch: 'Served from 9am, every day',
-  'lunch-dinner': 'Served from 12pm & 5:30pm',
-  feasting: 'Two sharing menus · £45pp and £55pp',
-  drinks: 'Cocktails, wine, beer and coffee, all day',
-}
+const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.served]))
 
 /* prints pinned either side of the menu on wide screens */
 const PINS: Record<string, [Pin, Pin]> = {
@@ -16,9 +13,13 @@ const PINS: Record<string, [Pin, Pin]> = {
     { name: 'eggs-green-red-salsa', caption: 'Eggs, green and red salsa' },
     { name: 'brunch-eggs-bloody-mary', caption: 'Eggs in the pan, and a Bloody Mary' },
   ],
-  'lunch-dinner': [
-    { name: 'choclitos-corn-ribs', caption: 'Choclitos 5' },
+  lunch: [
+    { name: 'choclitos-corn-ribs', caption: 'Choclitos, fried corn ribs' },
     { name: 'tacos-pickled-onion', caption: 'Tacos, with pickled onion' },
+  ],
+  dinner: [
+    { name: 'steak-over-flames', caption: 'From the grill' },
+    { name: 'banquette-candlelight', caption: 'After dark' },
   ],
   feasting: [
     { name: 'sharing-plates-spread', caption: 'For the middle of the table' },
@@ -28,12 +29,23 @@ const PINS: Record<string, [Pin, Pin]> = {
     { name: 'cocktail-tajin-pineapple', caption: 'From the bar' },
     { name: 'banquette-candlelight', caption: 'After dark' },
   ],
+  dessert: [
+    { name: 'arched-roof-dining-room', caption: 'Downstairs, under the arched roof' },
+    { name: 'banquette-candlelight', caption: 'After dark' },
+  ],
+  kids: [
+    { name: 'fascia-awning', caption: '319–321 Railton Rd' },
+    { name: 'eggs-green-red-salsa', caption: 'Morning' },
+  ],
 }
 
 export function Menu() {
   const { tab } = useParams()
-  const { mode } = useMode()
-  const fallback = mode === 'evening' ? 'lunch-dinner' : 'brunch'
+  const { mode, now } = useMode()
+  // the lunch and dinner menu used to be one page
+  if (tab === 'lunch-dinner') return <Navigate to="/menu/dinner/" replace />
+  const live = useLive()
+  const fallback = mode === 'evening' ? 'dinner' : live && now.mins >= SERVICE.lunchFrom ? 'lunch' : 'brunch'
   const active = MENUS.find((m) => m.id === tab) ?? MENUS.find((m) => m.id === fallback)!
   return (
     <MenuView
@@ -45,15 +57,15 @@ export function Menu() {
       served={SERVED}
       pins={PINS}
       serviceNote={SERVICE_NOTE}
-      dietKey="v = vegetarian, vg = vegan, gf = gluten free, gf* = gluten free option available"
-      bookHref={(id) => (id === 'brunch' ? '/book/?service=brunch' : id === 'lunch-dinner' ? '/book/?service=dinner' : '/book/')}
+      dietKey={DIET_LINE}
+      bookHref={(id) => (id === 'brunch' ? '/book/?service=brunch' : id === 'lunch' ? '/book/?service=lunch' : id === 'dinner' ? '/book/?service=dinner' : '/book/')}
       hireHref="/private-hire/"
       feasts={{
         tab: 'feasting',
         menus: FEASTS,
         note: (
           <>
-            <p>Both feasting menus are served in the private dining room upstairs and for hire of the whole building.</p>
+            <p>Both feasting menus are available in the private dining room upstairs and for hire of the whole building.</p>
             <div className="actions">
               <Link to="/private-hire/" state={{ scrollTo: 'enquire' }} className="btn btn--ink">
                 Plan a party

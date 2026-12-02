@@ -119,5 +119,5 @@ export function openStatusFor(hours: WeekHours, now: LondonNow, milestones: Mile
 
 /** "Open now until 11pm", "Open now · lunch from 12pm", "Opens today at 9am" */
 export function statusText(s: OpenStatus) {
-  return `${s.label}${/^(until|at) /.test(s.detail) ? ' ' : ' · '}${s.detail}`
+  return `${s.label}${/^(until|at|from) /.test(s.detail) ? ' ' : ' · '}${s.detail}`
 }

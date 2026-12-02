@@ -49,7 +49,9 @@ export function head(id: SiteId, path: string) {
   return headTags({
     title: m.title,
     description: m.description,
-    url: siteUrl(id, path),
+    url: siteUrl(id, m.redirect ?? path),
+    // same host, so the move works wherever the build is served
+    redirectTo: m.redirect ? sitePath(id, m.redirect) : undefined,
     siteName: SITES[id].name.replace(/’/g, "'"),
     image: m.image ? siteUrl('hub', m.image) : s.seo.IMAGE,
     imageAlt: m.imageAlt ?? s.seo.IMAGE_ALT,

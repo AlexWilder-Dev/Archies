@@ -30,6 +30,10 @@
 .top.is-hidden {
   transform: translateY(-100%);
 }
+/* keyboard users never tab into a bar they can't see */
+.top.is-hidden:focus-within {
+  transform: none;
+}
 .top__inner {
   display: flex;
   align-items: center;
@@ -102,7 +106,7 @@
   font-size: 10.5px;
 }
 .mode span {
-  opacity: 0.5;
+  opacity: 0.74;
   transition: opacity 300ms;
 }
 .mode span.is-on {

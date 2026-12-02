@@ -12,6 +12,8 @@ export interface MenuItem {
   name: string
   price?: string
   prices?: Price[]
+  /** an italic line printed before the description, e.g. a cocktail's tasting note */
+  note?: string
   desc?: string
   descItalic?: boolean
   diet?: Diet[]
@@ -40,6 +42,8 @@ export interface Menu {
 
 export interface FeastMenu {
   id: string
+  /** printed above the title, e.g. the season */
+  kicker?: string
   title: string
   price: string
   pp: number

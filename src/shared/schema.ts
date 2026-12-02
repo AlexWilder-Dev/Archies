@@ -60,7 +60,9 @@ export function restaurant(r: RestaurantInput) {
   }
 }
 
-const prices = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).map((p) => (p.includes('.') ? p : `${p}.00`))
+/** The prices in a printed price, ignoring weights and sizes such as 200g, 125ml or 5%. */
+export const prices = (s: string) =>
+  (s.replace(/\d+(?:\.\d+)?\s*(?:g|ml|%)/gi, '').match(/\d+(?:\.\d+)?/g) ?? []).map((p) => (p.includes('.') ? p.replace(/\.(\d)$/, '.$10') : `${p}.00`))
 
 /** A printed menu as schema.org Menu, sections and items with their prices. */
 export function menuSchema(site: SiteId, m: Menu, path: string) {
@@ -80,7 +82,7 @@ export function menuSchema(site: SiteId, m: Menu, path: string) {
           return {
             '@type': 'MenuItem',
             name: i.name,
-            ...(i.desc ? { description: i.desc } : {}),
+            ...(i.desc || i.note ? { description: [i.note, i.desc].filter(Boolean).join(' ') } : {}),
             ...(ps.length ? { offers: ps.map((price) => ({ '@type': 'Offer', price, priceCurrency: 'GBP' })) } : {}),
           }
         }),

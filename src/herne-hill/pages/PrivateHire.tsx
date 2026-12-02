@@ -15,7 +15,7 @@ const SPECS: Record<SpaceId, [string, string][]> = {
     ['Where', 'First floor'],
     ['Guests', 'Up to 20 seated'],
     ['When', 'Tuesday to Sunday · brunch, lunch or dinner'],
-    ['Menus', 'Feasting menus from £45pp, or brunch'],
+    ['Menus', 'Autumn feasting menus from £55pp, or brunch'],
   ],
   exclusive: [
     ['Where', 'The whole building, both floors'],
@@ -42,7 +42,7 @@ export function PrivateHire() {
             <h1 id="hire-title" className="display d-xl">
               Parties at Archie’s
             </h1>
-            <p className="lede">Birthdays, weddings and work dos, in the mural room upstairs or across the whole building, with feasting menus from £45pp.</p>
+            <p className="lede">Birthdays, weddings and work dos, in the mural room upstairs or across the whole building, with set feasting menus from £55pp.</p>
             <dl className="hire-facts">
               <div>
                 <dt>Private Dining Room</dt>
@@ -57,7 +57,7 @@ export function PrivateHire() {
               <button type="button" className="btn" onClick={() => enquire()}>
                 Make an enquiry
               </button>
-              <a className="link" href={`mailto:${site.hireEmail}`}>
+              <a className="link" href={`mailto:${site.hireEmail}?subject=${encodeURIComponent('Hire Enquiry - Herne Hill')}`}>
                 {site.hireEmail}
               </a>
             </div>
@@ -76,7 +76,7 @@ export function PrivateHire() {
             <Pinned wall={wall} name="party-table-dahlias" caption="Set for a party" r={-3} x="2%" y="5%" w="50%" ar="6 / 5" z={2} sizes="(max-width: 900px) 70vw, 30vw" />
             <Pinned wall={wall} name="private-dining-room-mural" caption="Upstairs, up to 20" r={5} x="57%" y="0%" w="36%" z={3} delay={0.08} />
             <Pinned wall={wall} name="arched-roof-dining-room" caption="Downstairs, under the arched roof" r={-2} x="9%" y="58%" w="35%" ar="4 / 3.4" z={4} delay={0.16} />
-            <Pinned wall={wall} name="sharing-plates-spread" caption="Feasting, £45pp and £55pp" r={4} x="51%" y="56%" w="42%" ar="4 / 3" z={5} delay={0.24} />
+            <Pinned wall={wall} name="sharing-plates-spread" caption="Feasting, £55pp and £65pp" r={4} x="51%" y="56%" w="42%" ar="4 / 3" z={5} delay={0.24} />
           </div>
         </div>
       </section>
@@ -150,8 +150,8 @@ export function PrivateHire() {
             <h2 id="enquire-title" className="display d-l">
               Tell us about your party
             </h2>
-            <p className="enquire__intro">Seven short questions, and Emma will come back to you about menus, timings and the details.</p>
-            <a className="link" href={`mailto:${site.hireEmail}`}>
+            <p className="enquire__intro">Seven short questions, and Josh will come back to you about menus, pricing and the details.</p>
+            <a className="link" href={`mailto:${site.hireEmail}?subject=${encodeURIComponent('Hire Enquiry - Herne Hill')}`}>
               {site.hireEmail}
             </a>
           </div>

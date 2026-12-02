@@ -4,7 +4,7 @@ import { HOURS_ROWS as AW_HOURS, openStatus as awStatus } from '../archway/data/
 import { site as aw } from '../archway/data/site'
 import { HOURS_ROWS as HH_HOURS, openStatus as hhStatus } from '../herne-hill/data/hours'
 import { site as hh } from '../herne-hill/data/site'
-import { useNow } from '../shared/clock'
+import { useLive, useNow } from '../shared/clock'
 import { Logo } from '../shared/Logo'
 import { AMono, Pinned } from '../shared/Marks'
 import type { PhotoName } from '../shared/media'
@@ -27,6 +27,8 @@ interface Venue {
   nearby: string
   hours: readonly { days: string; hours: string }[]
   status: (now: LondonNow) => OpenStatus
+  /** what the prerendered page says before the visitor's clock is known */
+  usually: OpenStatus
   ground: string
   contact: string
 }
@@ -45,6 +47,7 @@ const VENUES: Venue[] = [
     nearby: 'A minute from Herne Hill station',
     hours: HH_HOURS,
     status: hhStatus,
+    usually: { open: false, label: 'Open every day', detail: 'from 9am' },
     ground: 'g-feast',
     contact: hh.email,
   },
@@ -61,6 +64,7 @@ const VENUES: Venue[] = [
     nearby: 'A few minutes from Archway station',
     hours: AW_HOURS,
     status: awStatus,
+    usually: { open: false, label: 'Open seven days a week', detail: 'from 8am on weekdays' },
     ground: 'g-awgreen',
     contact: aw.phone,
   },
@@ -81,11 +85,12 @@ export function Home() {
 
 function Split() {
   const now = useNow()
+  const live = useLive()
   return (
     <section className="split" aria-labelledby="hub-title">
       <div className="split__halves">
         {VENUES.map((v, i) => {
-          const s = v.status(now)
+          const s = live ? v.status(now) : v.usually
           return (
             <motion.a key={v.site} href={sitePath(v.site)} className={`split__half split__half--${v.site}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: i * 0.15 }}>
               <span className="split__photo">
@@ -123,9 +128,9 @@ function Split() {
 /* ---- which one: the board ------------------------------------------- */
 
 const CHOICES: [string, SiteId, string][] = [
-  ['Dinner and cocktails until 11pm, Wednesday to Saturday', 'herne-hill', ''],
+  ['Dinner and cocktails, Wednesday to Saturday evenings', 'herne-hill', 'menu/dinner/'],
   ['Breakfast from 8am on a weekday', 'archway', ''],
-  ['Feasting menus for the whole table, £45pp and £55pp', 'herne-hill', 'menu/feasting/'],
+  ['A feasting menu for a party, £55pp or £65pp', 'herne-hill', 'menu/feasting/'],
   ['A plant for the windowsill with your coffee', 'archway', ''],
   ['Sunday brunch by Brockwell Park', 'herne-hill', 'menu/brunch/'],
   ['Coffee and a laptop on a weekday', 'archway', 'menu/drinks/'],
@@ -142,7 +147,7 @@ function Choose() {
           <h2 id="choose-title" className="display d-l">
             Which one?
           </h2>
-          <p className="lede">Herne Hill stays up late with cocktails and feasting. Archway is a daytime room of coffee, brunch and plants, with supper clubs after hours.</p>
+          <p className="lede">Herne Hill stays open into the evening for dinner and cocktails, Wednesday to Saturday. Archway is a daytime room of coffee, brunch and plants, with supper clubs after hours.</p>
         </div>
         <ul className="choose__rows">
           {CHOICES.map(([what, where, sub], i) => (
@@ -163,6 +168,7 @@ function Choose() {
 
 function Venues() {
   const now = useNow()
+  const live = useLive()
   return (
     <section className="venues g-cream" id="venues" aria-labelledby="venues-title">
       <div className="wrap">
@@ -174,7 +180,7 @@ function Venues() {
         </div>
         <div className="venues__grid">
           {VENUES.map((v, i) => {
-            const s = v.status(now)
+            const s = live ? v.status(now) : v.usually
             return (
               <motion.article key={v.site} className={`venue ${v.ground}`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: i * 0.12, ease }} aria-labelledby={`${v.site}-name`}>
                 <div className="venue__arch arch g-paper">
@@ -241,7 +247,7 @@ function Parties() {
           <h2 id="parties-title" className="display d-l">
             Three rooms for a party
           </h2>
-          <p className="lede">Birthdays, weddings, work dos and supper clubs, in Herne Hill or Archway. Each restaurant looks after its own parties.</p>
+          <p className="lede">Birthdays, weddings, work dos and supper clubs, in Herne Hill or Archway.</p>
         </div>
         <div className="parties__wall" ref={wall}>
           {ROOMS.map((r, i) => (
@@ -260,10 +266,7 @@ function Parties() {
         </ul>
         <div className="parties__contacts">
           <p>
-            Herne Hill: <a className="text-link" href={`mailto:${hh.hireEmail}`}>{hh.hireEmail}</a>
-          </p>
-          <p>
-            Archway: <a className="text-link" href={`mailto:${aw.hireEmail}`}>{aw.hireEmail}</a>
+            Every enquiry goes to Josh, at <a className="text-link" href={`mailto:${aw.hireEmail}`}>{aw.hireEmail}</a>: say which restaurant you’d like.
           </p>
         </div>
       </div>

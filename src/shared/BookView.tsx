@@ -3,8 +3,9 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { buildSlots, groupSlots, type SlotRules } from './booking'
 import { useNow } from './clock'
+import { arrowKeys } from './a11y'
 import { AMono } from './Marks'
-import { DAY_SHORT, addDays, fmtTime, formatKey, monthShort, parseKey, type DayHours } from './time'
+import { DAY_SHORT, addDays, fmtTime, formatKey, londonNow, monthShort, parseKey, type DayHours } from './time'
 
 const DAYS_AHEAD = 28
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -55,6 +56,7 @@ export function BookView({ c }: { c: BookingConfig }) {
   const [stage, setStage] = useState<'pick' | 'details' | 'done'>('pick')
   const [d, setD] = useState<Details>({ name: '', email: '', phone: '', notes: '' })
   const [touched, setTouched] = useState(false)
+  const [gone, setGone] = useState(false)
   const top = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
 
@@ -62,14 +64,25 @@ export function BookView({ c }: { c: BookingConfig }) {
   const groups = groupSlots(slots)
   const available = slots.some((s) => !s.past)
 
-  // keep the selected day in view on the strip
+  // keep the selected day in view on the strip (sideways only, never the page)
   useEffect(() => {
-    strip.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+    const el = strip.current
+    const on = el?.querySelector<HTMLElement>('[aria-checked="true"]')
+    if (el && on) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' })
   }, [date])
 
+  // left open past midnight: move on from a day that has gone
   useEffect(() => {
-    if (time !== null && !slots.some((s) => s.mins === time && !s.past)) setTime(null)
-  }, [slots, time])
+    if (date < now.key) setDate(firstDateFor(want))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now.key])
+
+  // while choosing, a time that has just passed is dropped
+  useEffect(() => {
+    if (stage === 'pick' && time !== null && !slots.some((s) => s.mins === time && !s.past)) setTime(null)
+  }, [slots, time, stage])
+
+  const stillFree = time !== null && slots.some((s) => s.mins === time && !s.past)
 
   const ready = typeof size === 'number' && time !== null
   const detailsOk = d.name.trim().length > 1 && EMAIL.test(d.email.trim())
@@ -85,6 +98,14 @@ export function BookView({ c }: { c: BookingConfig }) {
       setTouched(true)
       return
     }
+    // the time can pass while the form is being filled in
+    if (!stillFree) {
+      setTime(null)
+      setGone(true)
+      toStage('pick')
+      return
+    }
+    setGone(false)
     toStage('done')
   }
 
@@ -118,7 +139,7 @@ export function BookView({ c }: { c: BookingConfig }) {
                   <legend className="book-step__legend">
                     <span className="enq__n">01</span> How many of you?
                   </legend>
-                  <div className="sizes" role="radiogroup" aria-label="Party size">
+                  <div className="sizes" role="radiogroup" onKeyDown={arrowKeys} aria-label="Party size">
                     {Array.from({ length: c.maxOnlineParty }, (_, i) => i + 1).map((n) => (
                       <button key={n} type="button" role="radio" aria-checked={size === n} className="size" onClick={() => setSize(n)}>
                         {n}
@@ -149,13 +170,13 @@ export function BookView({ c }: { c: BookingConfig }) {
                   <legend className="book-step__legend">
                     <span className="enq__n">02</span> Which day?
                   </legend>
-                  <div className="days" ref={strip} role="radiogroup" aria-label="Date">
+                  <div className="days" ref={strip} role="radiogroup" onKeyDown={arrowKeys} aria-label="Date">
                     {days.map((k, i) => {
                       const p = parseKey(k)
                       const h = c.rules.hours[p.weekday]
                       const none = !slotsFor(k).some((s) => !s.past)
                       return (
-                        <button key={k} type="button" role="radio" aria-checked={k === date} aria-pressed={k === date} className={`day ${h.late ? 'day--late' : ''}`} disabled={none} onClick={() => setDate(k)} aria-label={`${formatKey(k)}, open until ${fmtTime(h.close)}${none ? ', fully past' : ''}`}>
+                        <button key={k} type="button" role="radio" aria-checked={k === date} className={`day ${h.late ? 'day--late' : ''}`} disabled={none} onClick={() => setDate(k)} aria-label={`${formatKey(k)}, open until ${fmtTime(h.close)}${none ? ', fully past' : ''}`}>
                           <span className="day__dow">{i === 0 ? 'Today' : i === 1 ? 'Tmrw' : DAY_SHORT[p.weekday]}</span>
                           <span className="day__num">{p.d}</span>
                           <span className="day__mon">{monthShort(k)}</span>
@@ -176,14 +197,22 @@ export function BookView({ c }: { c: BookingConfig }) {
                     <span className="enq__n">03</span> What time?
                   </legend>
                   <p className="book-step__date">{formatKey(date)}</p>
+                  {gone && (
+                    <p className="enq__nudge" role="alert">
+                      That time has just gone. Please choose another.
+                    </p>
+                  )}
                   {available ? (
                     <div className="slot-groups">
                       {groups.map((g) => (
                         <div key={g.service} className={`slot-group slot-group--${g.service}`}>
                           <p className="slot-group__label sign">{c.serviceLabel[g.service]}</p>
-                          <div className="slots" role="radiogroup" aria-label={`${c.serviceLabel[g.service]} times`}>
+                          <div className="slots" role="radiogroup" onKeyDown={arrowKeys} aria-label={`${c.serviceLabel[g.service]} times`}>
                             {g.slots.map((s) => (
-                              <button key={s.mins} type="button" role="radio" aria-checked={time === s.mins} className="slot" disabled={s.past} onClick={() => setTime(s.mins)}>
+                              <button key={s.mins} type="button" role="radio" aria-checked={time === s.mins} className="slot" disabled={s.past} onClick={() => {
+                                  setTime(s.mins)
+                                  setGone(false)
+                                }}>
                                 {s.label}
                               </button>
                             ))}
@@ -293,31 +322,39 @@ export function BookView({ c }: { c: BookingConfig }) {
   )
 }
 
-function icsDate(key: string, mins: number) {
+/** London wall-clock time on a date, as a UTC iCalendar stamp (20261203T193000Z). */
+function icsUtc(key: string, mins: number) {
   const { y, m, d } = parseKey(key)
-  const hh = String(Math.floor(mins / 60)).padStart(2, '0')
-  const mm = String(mins % 60).padStart(2, '0')
-  return `${y}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}T${hh}${mm}00`
+  const wall = Date.UTC(y, m - 1, d, Math.floor(mins / 60), mins % 60)
+  // how far London is ahead of UTC at that moment (0 in winter, 60 in summer)
+  const seen = londonNow(new Date(wall))
+  const ahead = (Date.UTC(seen.y, seen.m - 1, seen.d) - Date.UTC(y, m - 1, d)) / 60000 + seen.mins - mins
+  return stamp(new Date(wall - ahead * 60000))
 }
 
+const stamp = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+
 function Confirmation({ c, size, date, time, service, name, email, bookingRef, onAgain }: { c: BookingConfig; size: number; date: string; time: number; service?: string; name: string; email: string; bookingRef: string; onAgain: () => void }) {
-  const ics = useMemo(() => {
+  const [ics, setIcs] = useState<string>()
+  useEffect(() => {
     const body = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       `PRODID:-//${c.uid}//Booking//EN`,
       'BEGIN:VEVENT',
       `UID:${bookingRef}@${c.uid}`,
-      `DTSTART;TZID=Europe/London:${icsDate(date, time)}`,
-      `DTEND;TZID=Europe/London:${icsDate(date, time + 90)}`,
+      `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${icsUtc(date, time)}`,
+      `DTEND:${icsUtc(date, time + 90)}`,
       `SUMMARY:${c.venue.replace(/’/g, "'")} · table for ${size}`,
       `LOCATION:${c.address.replace(/,/g, '\\,')}`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n')
-    return URL.createObjectURL(new Blob([body], { type: 'text/calendar' }))
+    const href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }))
+    setIcs(href)
+    return () => URL.revokeObjectURL(href)
   }, [bookingRef, date, time, size, c])
-  useEffect(() => () => URL.revokeObjectURL(ics), [ics])
 
   return (
     <motion.div className="confirm" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45 }}>
@@ -332,7 +369,7 @@ function Confirmation({ c, size, date, time, service, name, email, bookingRef, o
         </p>
         <p className="small muted">This is a demo: no booking has been made and nothing has been sent.</p>
         <div className="confirm__ctas">
-          <a className="btn btn--ink" href={ics} download={`${c.uid}.ics`}>
+          <a className="btn btn--ink" href={ics} download={`${c.uid}.ics`} aria-disabled={!ics}>
             Add to calendar
           </a>
           <a className="link" href={c.maps} target="_blank" rel="noreferrer">

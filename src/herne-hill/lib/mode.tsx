@@ -31,7 +31,8 @@ export function ModeProvider({ children }: { children: ReactNode }) {
   const now = useNow()
   const [override, setOverride] = useState<Mode | null>(readStored)
 
-  const auto: Mode = isEvening(now) ? 'evening' : 'day'
+  // prerendered pages are written in the daytime state
+  const auto: Mode = typeof window !== 'undefined' && isEvening(now) ? 'evening' : 'day'
   const mode = override ?? auto
 
   useEffect(() => {

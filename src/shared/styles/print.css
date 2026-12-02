@@ -211,6 +211,13 @@
 .mitem__desc.is-italic {
   font-style: italic;
 }
+.mitem__note {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--soft);
+}
 .mitem__extras {
   margin: 3px 0 0;
   font-size: 15.5px;
@@ -272,9 +279,13 @@
   font-size: 16px;
 }
 .msec__cols span,
-.mitem__cols span {
+.mitem__cols > span {
   width: 60px;
   text-align: right;
+}
+/* keeps each price's hidden column label inside its cell */
+.mitem__cols > span {
+  position: relative;
 }
 .menu-arch--drinks .mitem {
   margin-bottom: 14px;
@@ -366,6 +377,11 @@
 }
 .feast .amono {
   margin-bottom: 16px;
+}
+.feast__kicker {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 18px;
 }
 .feast__title {
   display: grid;
@@ -484,7 +500,7 @@
     grid-template-columns: 1fr;
   }
   .msec__cols span,
-  .mitem__cols span {
+  .mitem__cols > span {
     width: 50px;
   }
 }

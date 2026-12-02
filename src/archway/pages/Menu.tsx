@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { useNow } from '../../shared/clock'
+import { useLive, useNow } from '../../shared/clock'
 import { MenuView, type Pin } from '../../shared/MenuView'
 import { partOfDay } from '../data/hours'
 import { DIET_LINE, MENUS } from '../data/menu'
@@ -28,7 +28,7 @@ const PINS: Record<string, [Pin, Pin]> = {
 export function Menu() {
   const { tab } = useParams()
   const now = useNow()
-  const fallback = partOfDay(now) === 'lunch' ? 'lunch' : 'breakfast'
+  const fallback = useLive() && partOfDay(now) === 'lunch' ? 'lunch' : 'breakfast'
   const active = MENUS.find((m) => m.id === tab) ?? MENUS.find((m) => m.id === fallback)!
   return (
     <MenuView

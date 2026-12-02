@@ -17,10 +17,10 @@ const CONFIG: BookingConfig = {
   hireEmail: site.hireEmail,
   hireHref: '/private-hire/',
   bigParty: `For ${BOOKING.maxOnlineParty + 1} or more, let us look after you properly. Our private dining room seats up to 20, and the feasting menus are made for groups.`,
-  dayTill: (h) => (h.late ? 'till 11' : 'till 5'),
-  lateLegend: 'Late nights: open till 11pm, Wednesday to Saturday',
+  dayTill: (h) => (h.late ? 'till 10' : 'till 4'),
+  lateLegend: 'Late nights: open till 10pm, Wednesday to Saturday, with dinner from 5:30pm',
   chargeNote: 'A discretionary 12.5% service charge is added to the bill.',
-  menuHref: (s) => (s === 'brunch' ? '/menu/brunch/' : '/menu/lunch-dinner/'),
+  menuHref: (s) => (s === 'brunch' ? '/menu/brunch/' : s === 'lunch' ? '/menu/lunch/' : '/menu/dinner/'),
   refPrefix: 'AHH',
   uid: 'archies-herne-hill',
 }

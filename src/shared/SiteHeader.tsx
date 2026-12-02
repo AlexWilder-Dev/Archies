@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { statusText, type OpenStatus } from './time'
 
@@ -41,6 +41,8 @@ export function SiteHeader(p: SiteHeaderProps) {
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const loc = useLocation()
+  const sheet = useRef<HTMLDivElement>(null)
+  const burger = useRef<HTMLButtonElement>(null)
 
   useMotionValueEvent(scrollY, 'change', (v) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -55,7 +57,25 @@ export function SiteHeader(p: SiteHeaderProps) {
   useEffect(() => setOpen(false), [loc.pathname, loc.key])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    // while the phone menu is open, the page behind it can't be reached
+    for (const el of document.querySelectorAll('#main, footer, .mobile-bar')) (el as HTMLElement).inert = open
+    if (!open) return
+    sheet.current?.querySelector<HTMLElement>('a, button')?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    const wide = window.matchMedia('(min-width: 901px)')
+    const onWide = () => wide.matches && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+    }
   }, [open])
+
+  const close = () => {
+    setOpen(false)
+    burger.current?.focus()
+  }
 
   const home = loc.pathname === '/'
   const overHero = !!p.heroHome && home && y < (typeof window === 'undefined' ? 800 : window.innerHeight * 0.86)
@@ -105,7 +125,7 @@ export function SiteHeader(p: SiteHeaderProps) {
           <Link to={p.book.to} state={p.book.scrollTo ? { scrollTo: p.book.scrollTo } : undefined} className="btn btn--sm top__book">
             {p.book.label}
           </Link>
-          <button type="button" className={`burger ${open ? 'is-open' : ''}`} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
+          <button ref={burger} type="button" className={`burger ${open ? 'is-open' : ''}`} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             <span aria-hidden="true" />
             <span aria-hidden="true" />
@@ -115,7 +135,7 @@ export function SiteHeader(p: SiteHeaderProps) {
 
       <AnimatePresence>
         {open && (
-          <motion.div id="site-menu" className="sheet g-board" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+          <motion.div ref={sheet} id="site-menu" className="sheet g-board" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
             {p.status && (
               <p className="sheet__status">
                 <span className={`dot ${p.status.open ? 'is-open' : ''}`} aria-hidden="true" /> {statusText(p.status)}
