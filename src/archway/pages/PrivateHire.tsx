@@ -6,6 +6,8 @@ import { Photo } from '../../shared/Photo'
 import { HangingPlant } from '../components/HangingPlant'
 import { SEATED, SEATS, STANDING } from '../data/facts'
 import { ENQUIRY, FACTS, OCCASIONS, ROOM_BLURB } from '../data/hire'
+import { Events } from '../../shared/Events'
+import { CONTENT } from '../data/content'
 import { hireMailto, site } from '../data/site'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -109,6 +111,8 @@ export function PrivateHire() {
           </motion.figure>
         </div>
       </section>
+
+      <Events events={CONTENT.events} ground="g-chalk" id="dates" title="The next supper clubs" />
 
       <section className="enquire g-board" id="enquire" aria-labelledby="enquire-title">
         <div className="wrap enquire__inner">

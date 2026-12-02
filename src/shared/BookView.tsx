@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { buildSlots, groupSlots, type SlotRules } from './booking'
-import { useNow } from './clock'
+import { useLive, useNow } from './clock'
 import { arrowKeys } from './a11y'
 import { AMono } from './Marks'
 import { DAY_SHORT, addDays, fmtTime, formatKey, londonNow, monthShort, parseKey, type DayHours } from './time'
@@ -23,6 +23,9 @@ export interface BookingConfig {
   nearby: string
   maps: string
   hireEmail: string
+  /** booking by email, for visitors without JavaScript */
+  email: string
+  hours: readonly { days: string; hours: string }[]
   hireHref: string
   bigParty: string
   /** "till 11" on the date strip */
@@ -43,6 +46,7 @@ interface Details {
 
 export function BookView({ c }: { c: BookingConfig }) {
   const now = useNow()
+  const live = useLive()
   const [params] = useSearchParams()
   const want = params.get('service')
   const slotsFor = (key: string) => buildSlots(c.rules, key, now)
@@ -132,6 +136,9 @@ export function BookView({ c }: { c: BookingConfig }) {
 
       <div className="wrap book__grid">
         <div className="book__main">
+          {!live ? (
+            <Waiting c={c} />
+          ) : (
           <AnimatePresence mode="wait">
             {stage === 'pick' && (
               <motion.div key="pick" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }}>
@@ -290,6 +297,7 @@ export function BookView({ c }: { c: BookingConfig }) {
               />
             )}
           </AnimatePresence>
+          )}
         </div>
 
         <aside className="book__aside" aria-label="Your table">
@@ -303,7 +311,7 @@ export function BookView({ c }: { c: BookingConfig }) {
               </div>
               <div>
                 <dt>Day</dt>
-                <dd>{formatKey(date)}</dd>
+                <dd>{live ? formatKey(date) : '—'}</dd>
               </div>
               <div>
                 <dt>Time</dt>
@@ -323,6 +331,32 @@ export function BookView({ c }: { c: BookingConfig }) {
 }
 
 /** London wall-clock time on a date, as a UTC iCalendar stamp (20261203T193000Z). */
+/** Before the page knows today's date: the hours, and a way to book without JavaScript. */
+function Waiting({ c }: { c: BookingConfig }) {
+  return (
+    <div className="book-step book-wait">
+      <p className="book-step__legend">Choose a day and a time</p>
+      <ul className="findus__rows findus__rows--hours">
+        {c.hours.map((r) => (
+          <li key={r.days}>
+            <span>{r.days}</span>
+            <span>{r.hours}</span>
+          </li>
+        ))}
+      </ul>
+      <noscript>
+        <p>
+          Booking online needs JavaScript. Email{' '}
+          <a className="text-link" href={`mailto:${c.email}`}>
+            {c.email}
+          </a>{' '}
+          and we’ll find you a table.
+        </p>
+      </noscript>
+    </div>
+  )
+}
+
 function icsUtc(key: string, mins: number) {
   const { y, m, d } = parseKey(key)
   const wall = Date.UTC(y, m - 1, d, Math.floor(mins / 60), mins % 60)

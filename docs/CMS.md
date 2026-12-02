@@ -1,0 +1,96 @@
+# Editing the sites with Sanity
+
+The three Archie's sites are set up for [Sanity](https://www.sanity.io), so the restaurant can change menus, opening hours, private hire details, events and page titles themselves, without touching code.
+
+Until a Sanity project is connected nothing changes: the sites build from the content files in `content/`. Connecting Sanity takes about twenty minutes, once.
+
+## What can be edited
+
+For **each restaurant** (Herne Hill and Archway):
+
+| In the Studio | What it changes on the site |
+|---|---|
+| **Details, hours & private hire** | Name, address, phone, email, social links, gift card link. Opening hours for each day (with a first-table time, e.g. 10am on Sundays), lunch and dinner times. Booking rules (party size, times between tables). Private hire spaces, capacities, times of day, details, occasions and food choices, and who enquiries go to. The service-charge note and dietary key. |
+| **Menus** | Every menu, section, dish, price, description, dietary mark (v, vg, gf, gf*) and add-on, in order. The home page boards and the dietary filters follow automatically. |
+| **Feasting menus** (Herne Hill) | Both feasting menus and their prices. The private hire enquiry's estimate uses the price per person. |
+| **Events** | Supper clubs, pop-ups and parties. They appear on the restaurant's home page (and Archway's private hire page) and on the main site, and are listed for Google's event search. Each one disappears after its date. |
+| **Page titles & descriptions** | What Google and link previews show for each page. |
+| **Announcement** (under *Details → More*) | A strip along the top of every page, e.g. Christmas hours, with optional dates to show it from and until. |
+
+For the **main Archie's site**: its announcement and page titles.
+
+Everything that repeats a fact is worked out from these. Change Herne Hill's closing time and the hours table, the open-now line, the booking times, the evening look, the footer and Google's listing all follow. The same goes for prices and capacities.
+
+Photos and the design stay in the code. To add a new photo, put it in `intake/` and add it to `scripts/process-media.mjs` or `scripts/process-archway-media.mjs`. It can then be picked for a hire space in the Studio.
+
+## Setting it up
+
+You'll need: a Sanity account (free), and admin access to this GitHub repository.
+
+### 1. Create the Sanity project
+
+1. Sign up at [sanity.io](https://www.sanity.io) and create a new project called **Archie's**. Use the dataset **production**, with **public** visibility. (Public means the published content can be read without a key. It's the same content that's on the live sites anyway.)
+2. Copy the **Project ID** from the project's page at [sanity.io/manage](https://www.sanity.io/manage).
+
+### 2. Start the Studio and load the current content
+
+```bash
+cd studio
+echo "SANITY_STUDIO_PROJECT_ID=your-project-id" > .env
+npm install
+npx sanity login
+npm run import       # loads everything currently on the sites into Sanity
+npm run deploy       # puts the Studio online at https://archies.sanity.studio
+```
+
+`npm run import` reads `studio/seed/content.ndjson`. To regenerate that file from `content/`, run `npm run cms:seed` at the repository root first. `npm run dev` runs the Studio on your own computer at http://localhost:3333 instead of deploying it.
+
+### 3. Tell the build where the content is
+
+In GitHub, go to the repository's **Settings → Secrets and variables → Actions → Variables** and add:
+
+| Name | Value |
+|---|---|
+| `SANITY_PROJECT_ID` | your project ID |
+| `SANITY_DATASET` | `production` |
+
+If you chose a **private** dataset, also create a read token in Sanity (**API → Tokens**, Viewer) and add it under **Secrets** as `SANITY_READ_TOKEN`.
+
+From the next build on, the sites are built from what's published in Sanity.
+
+### 4. Rebuild when something is published
+
+So that pressing *Publish* updates the sites by itself:
+
+1. In GitHub, create a fine-grained personal access token (**Settings → Developer settings → Personal access tokens**). Give it access to this repository only, with the **Contents: Read and write** permission.
+2. In Sanity, go to **API → Webhooks → Create webhook**:
+   - **URL:** `https://api.github.com/repos/AlexWilder-Dev/Archies/dispatches`
+   - **Dataset:** production. **Trigger on:** create, update, delete.
+   - **Filter:** `_type in ["venue", "settings", "menu", "feastMenu", "event", "page"]`
+   - **Projection:** `{"event_type": "sanity-publish"}`
+   - **HTTP method:** POST
+   - **HTTP headers:** `Authorization: Bearer <the GitHub token>` and `Accept: application/vnd.github+json`
+
+After a publish, the sites update in about two minutes. A rebuild also runs every morning, so announcements and events appear and disappear on their dates.
+
+### 5. Invite the team
+
+In [sanity.io/manage](https://www.sanity.io/manage), go to **Members → Invite** and add the people who'll edit. Give them the Editor role.
+
+## Safety
+
+- **Drafts stay private.** Only published content reaches the sites; drafts never do.
+- **Incomplete content stops the build.** If what's published is incomplete (a missing day in the opening hours, an empty menu), the build stops and the live sites stay as they were. GitHub's *Actions* tab says what's missing.
+- **Mistakes are caught early.** The Studio checks times (24-hour, like 17:30), required fields and the length of page titles and descriptions as you type.
+- **Nothing is lost.** Sanity keeps a history of every change, and any document can be restored from it.
+
+## For developers
+
+| Command | What it does |
+|---|---|
+| `npm run cms:pull` | Writes `content/*.json` from Sanity (needs `SANITY_PROJECT_ID`; does nothing without it). `npm run build` runs it first. |
+| `npm run cms:seed` | Writes `studio/seed/content.ndjson` from `content/*.json`, for `sanity dataset import`. |
+| `npm run cms:check` | Proves content → Sanity → content round-trips exactly, every field exists in the Studio's schemas, and values pass the Studio's rules. Runs in CI. |
+| `npm run studio` | Runs the Studio locally. |
+
+The mapping between the content files and Sanity documents is in `scripts/cms/map.mjs`, the schemas are in `studio/schemas/`, and the content types the sites use are in `src/shared/content.ts`.

@@ -2,7 +2,10 @@ import { RESTAURANT as ARCHWAY } from '../archway/seo'
 import { site as aw } from '../archway/data/site'
 import { RESTAURANT as HERNE_HILL } from '../herne-hill/seo'
 import { site as hh } from '../herne-hill/data/site'
-import { ORG_ID, restaurantId } from '../shared/schema'
+import { CONTENT as AW_CONTENT } from '../archway/data/content'
+import { CONTENT as HH_CONTENT } from '../herne-hill/data/content'
+import { BUILD_DAY, upcoming } from '../shared/content'
+import { ORG_ID, eventSchema, restaurantId } from '../shared/schema'
 import { siteUrl } from '../shared/sites'
 
 export const IMAGE = siteUrl('hub', 'og/archies.jpg')
@@ -31,5 +34,7 @@ export function jsonLdFor(_path: string): object[] {
     },
     HERNE_HILL(),
     ARCHWAY(),
+    ...upcoming(HH_CONTENT.events, BUILD_DAY).map((e) => eventSchema('herne-hill', { name: hh.name, street: hh.address.line1, postcode: hh.address.postcode }, e, IMAGE)),
+    ...upcoming(AW_CONTENT.events, BUILD_DAY).map((e) => eventSchema('archway', { name: aw.name, street: aw.address.line1, postcode: aw.address.postcode }, e, IMAGE)),
   ]
 }

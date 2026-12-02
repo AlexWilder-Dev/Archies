@@ -68,10 +68,10 @@
       "maxOnlineParty": 8
     },
     "hire": {
+      "spaceHint": "",
       "email": "josh@archieslondon.co.uk",
       "contact": "Josh",
       "subject": "Hire Enquiry - Archway",
-      "spaceHint": "",
       "foodTitle": "What sort of party?",
       "foodHint": "Josh will come back with menus, and the minimum spend for your day.",
       "occasions": [

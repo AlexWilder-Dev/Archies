@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { useYear } from './clock'
 import { Logo } from './Logo'
 import { Newsletter } from './Newsletter'
 import { sitePath, type SiteId } from './sites'
@@ -22,6 +23,7 @@ export interface FooterProps {
 }
 
 export function SiteFooter(p: FooterProps) {
+  const year = useYear()
   return (
     <footer className="footer g-night">
       <div className="wrap">
@@ -100,7 +102,7 @@ export function SiteFooter(p: FooterProps) {
 
       <div className="wrap footer__base">
         <span>
-          © {new Date().getFullYear()} {p.venue} · part of <a href={sitePath('hub')}>Archie’s</a>
+          © {year} {p.venue} · part of <a href={sitePath('hub')}>Archie’s</a>
         </span>
         <span>Site by AlexWilder-Dev</span>
       </div>

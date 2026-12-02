@@ -4,19 +4,25 @@ import { HOURS_ROWS as AW_HOURS, openStatus as awStatus } from '../archway/data/
 import { SEATS as AW_SEATS, USUALLY as AW_USUALLY } from '../archway/data/facts'
 import { ROOM as AW_ROOM } from '../archway/data/hire'
 import { WEEKDAY_OPEN as AW_WEEKDAY_OPEN } from '../archway/data/hours'
+import { CONTENT as AW_CONTENT } from '../archway/data/content'
 import { hireMailto as awHireMailto, site as aw } from '../archway/data/site'
 import { HOURS_ROWS as HH_HOURS, openStatus as hhStatus } from '../herne-hill/data/hours'
 import { DINNER_DAYS_TEXT as HH_DINNER_DAYS, FEAST_PRICES as HH_FEAST_PRICES, LARGE as HH_LARGE, SMALL as HH_SMALL, USUALLY as HH_USUALLY, seats as hhSeats } from '../herne-hill/data/facts'
+import { CONTENT as HH_CONTENT } from '../herne-hill/data/content'
 import { hireMailto as hhHireMailto, site as hh } from '../herne-hill/data/site'
 import { useLive, useNow } from '../shared/clock'
 import { Logo } from '../shared/Logo'
 import { AMono, Pinned } from '../shared/Marks'
 import type { PhotoName } from '../shared/media'
+import { Events } from '../shared/Events'
 import { Photo } from '../shared/Photo'
 import { sitePath, type SiteId } from '../shared/sites'
 import { statusText, type LondonNow, type OpenStatus } from '../shared/time'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+// both restaurants' events, each marked with where it is
+const ALL_EVENTS = [...HH_CONTENT.events.map((e) => ({ ...e, id: `herne-hill:${e.id}` })), ...AW_CONTENT.events.map((e) => ({ ...e, id: `archway:${e.id}` }))]
 
 interface Venue {
   site: SiteId
@@ -80,6 +86,12 @@ export function Home() {
       <Split />
       <Choose />
       <Venues />
+      <Events
+        events={ALL_EVENTS}
+        ground="g-night"
+        intro="Supper clubs, pop-ups and parties at both restaurants."
+        venueOf={(e) => (e.id.startsWith('archway:') ? { name: 'Archie’s Archway', href: sitePath('archway') } : { name: 'Archie’s Herne Hill', href: sitePath('herne-hill') })}
+      />
       <Parties />
     </div>
   )

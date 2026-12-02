@@ -1,0 +1,24 @@
+{
+  "name": "archies-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio for the Archie's sites: menus, opening hours, private hire, events and page titles",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import": "sanity dataset import seed/content.ndjson production --replace"
+  },
+  "dependencies": {
+    "@sanity/types": "6.24.0",
+    "@sanity/vision": "6.24.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "6.24.0",
+    "styled-components": "6.6.0"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

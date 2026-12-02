@@ -27,16 +27,23 @@ For production the structure works best as **folders of one domain** (for exampl
 - **Archway**: a daytime room, 8am–4pm on weekdays and 9am–4pm at weekends, so there is no evening state. The corner shopfront has yellow columns and green awnings. The chalkboard has the yellow zigzag border of the boards behind the counter, and switches itself from morning to lunch at twelve. The gallery wall over the green dado has yellow price-tag captions and hanging planters. Supper clubs and private hire sit in the arch. Menus are transcribed from archieslondon.co.uk. The enquiry for the whole restaurant goes to Josh. Booking runs to the kitchen's hours.
 - **Main site**: both shopfronts under one sign, a "which one?" board based on what each place really offers, both restaurants with live open/closed status, and the three rooms for hire.
 
+## Editing content
+
+Every fact on the sites (menus, prices, opening hours, contact details, private hire spaces and capacities, events, announcements, page titles) lives in `content/*.json`, and everything that repeats a fact is worked out from it.
+
+The sites are set up for **Sanity** as their CMS: a ready-made Studio is in `studio/`, the current content can be imported with one command, the build pulls published content from Sanity when a project is connected, and publishing triggers a rebuild. Until a project is connected, the sites build from `content/*.json` as they are. Set-up takes about twenty minutes: see [`docs/CMS.md`](docs/CMS.md).
+
 ## Where things live
 
 | | |
 |---|---|
+| Content: menus, hours, contacts, hire, events, page titles | `content/*.json` (or Sanity) |
+| What the content means, and the phrases built from it | `src/shared/content.ts`, `src/*/data/` |
+| Sanity Studio and its schemas | `studio/` |
+| Sanity ↔ content mapping, pull, seed and check | `scripts/cms/` |
 | Site paths and URLs | `src/shared/sites.ts` |
-| Herne Hill: hours, menus, hire, contact | `src/herne-hill/data/` |
-| Archway: hours, menus, hire, contact | `src/archway/data/` |
-| Page titles and descriptions | `src/*/pages.ts` |
 | Structured data | `src/*/seo.ts`, `src/shared/schema.ts` |
-| Shared parts (menus, booking, enquiry, header, footer) | `src/shared/` |
+| Shared parts (menus, booking, enquiry, header, footer, events) | `src/shared/` |
 | Palette and grounds | `src/shared/styles/base.css`, `src/archway/archway.css`, `src/hub/hub.css` |
 
 ## Develop
@@ -44,7 +51,8 @@ For production the structure works best as **folders of one domain** (for exampl
 ```bash
 npm install
 npm run dev       # dev server at /Archies/
-npm run build     # type-check, build, prerender every page, write the sitemap
+npm run build     # pull from Sanity (if set up), type-check, build, prerender every page, write the sitemap
+npm run cms:check # prove the content and the Sanity Studio agree
 npm run preview   # serve the build
 ```
 

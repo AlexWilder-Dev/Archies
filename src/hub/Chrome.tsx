@@ -3,9 +3,11 @@ import { HOURS_ROWS as AW_HOURS } from '../archway/data/hours'
 import { site as aw } from '../archway/data/site'
 import { HOURS_ROWS as HH_HOURS } from '../herne-hill/data/hours'
 import { site as hh } from '../herne-hill/data/site'
+import { useYear } from '../shared/clock'
 import { Logo } from '../shared/Logo'
 import { Newsletter } from '../shared/Newsletter'
 import { SiteHeader } from '../shared/SiteHeader'
+import { CONTENT } from './content'
 import { sitePath } from '../shared/sites'
 
 export function Header() {
@@ -24,6 +26,7 @@ export function Header() {
       hours={[...HH_HOURS.map((r) => ({ days: `Herne Hill · ${r.short}`, hours: r.hours })), ...AW_HOURS.map((r) => ({ days: `Archway · ${r.short}`, hours: r.hours }))]}
       address="Railton Road, SE24 · Highgate Hill, N19"
       book={{ to: '/', label: 'Book a table', hint: 'Herne Hill or Archway', scrollTo: 'venues' }}
+      notice={CONTENT.announcement}
     />
   )
 }
@@ -43,6 +46,7 @@ export function HubBar() {
 }
 
 export function Footer() {
+  const year = useYear()
   return (
     <footer className="footer g-night">
       <div className="wrap">
@@ -163,7 +167,7 @@ export function Footer() {
       </div>
 
       <div className="wrap footer__base">
-        <span>© {new Date().getFullYear()} Archie’s · Herne Hill and Archway</span>
+        <span>© {year} Archie’s · Herne Hill and Archway</span>
         <span>Site by AlexWilder-Dev</span>
       </div>
     </footer>

@@ -1,6 +1,8 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import type { Announcement } from './content'
+import { Notice } from './Notice'
 import { statusText, type OpenStatus } from './time'
 
 export interface NavItem {
@@ -30,6 +32,8 @@ export interface SiteHeaderProps {
   book: { to: string; label: string; hint?: string; scrollTo?: string }
   /** the other Archie's, in the phone menu */
   others?: { href: string; label: string; hint: string }[]
+  /** the announcement strip, from the CMS */
+  notice?: Announcement | null
 }
 
 /* The bar takes the colour of whatever the page opens on. Over a home page
@@ -93,6 +97,7 @@ export function SiteHeader(p: SiteHeaderProps) {
       >
         Skip to content
       </a>
+      <Notice notice={p.notice} />
       <div className="top__inner">
         <Link to="/" className="top__brand" aria-label={`${p.brandLabel}, home`}>
           {p.brand}

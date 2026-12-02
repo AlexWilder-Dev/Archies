@@ -1,7 +1,7 @@
 import { BookView, type BookingConfig } from '../../shared/BookView'
 import { fmtTime } from '../../shared/time'
 import { SEATS } from '../data/facts'
-import { BOOKING, SERVICE_LABEL, SLOT_RULES } from '../data/hours'
+import { BOOKING, HOURS_ROWS, SERVICE_LABEL, SLOT_RULES } from '../data/hours'
 import { site } from '../data/site'
 
 const CONFIG: BookingConfig = {
@@ -16,6 +16,8 @@ const CONFIG: BookingConfig = {
   nearby: site.nearby,
   maps: site.maps,
   hireEmail: site.hireEmail,
+  email: site.email,
+  hours: HOURS_ROWS,
   hireHref: '/private-hire/',
   bigParty: `For ${BOOKING.maxOnlineParty + 1} or more, talk to us about the room: ${site.hireContact} looks after groups and private hire, up to ${SEATS}.`,
   dayTill: (h) => `till ${fmtTime(h.close).replace(/(am|pm)$/, '')}`,

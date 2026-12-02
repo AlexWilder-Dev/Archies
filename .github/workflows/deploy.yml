@@ -3,6 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
   workflow_dispatch:
+  # Publishing in Sanity calls this (see docs/CMS.md), so the sites rebuild
+  # with the new content a minute or two later.
+  repository_dispatch:
+    types: [sanity-publish]
+  # Every morning, so announcements and events come and go on their dates.
+  # (Scheduled runs only happen on the repository's default branch.)
+  schedule:
+    - cron: '30 4 * * *'
   # While Pages is still set to "Deploy from a branch", GitHub also publishes
   # the raw branch on every push. Deploying again once that finishes keeps the
   # built site on top. Once Source is set to "GitHub Actions" this never fires.
@@ -27,7 +35,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Pulls the published content from Sanity first when SANITY_PROJECT_ID is
+      # set (Settings → Secrets and variables → Actions); otherwise builds from
+      # content/*.json. If Sanity's content is incomplete the build stops and
+      # the live sites stay as they were.
       - run: npm run build
+        env:
+          SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ vars.SANITY_DATASET }}
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
+      - run: npm run cms:check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

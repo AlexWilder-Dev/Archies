@@ -1,8 +1,10 @@
-import { breadcrumbs, menuSchema, restaurant } from '../shared/schema'
+import { BUILD_DAY, upcoming } from '../shared/content'
+import { breadcrumbs, eventSchema, menuSchema, restaurant } from '../shared/schema'
 import { siteUrl } from '../shared/sites'
 import { HOURS } from './data/hours'
 import { MENUS } from './data/menu'
 import { site } from './data/site'
+import { CONTENT } from './data/content'
 import { PAGES } from './pages'
 
 export const IMAGE = siteUrl('hub', 'og/archway.jpg')
@@ -21,6 +23,8 @@ export const RESTAURANT = () =>
     hours: HOURS,
     image: IMAGE,
     sameAs: [site.instagram, site.facebook],
+    map: site.maps,
+    menus: MENUS,
   })
 
 /** Structured data for an Archway page. */
@@ -36,6 +40,8 @@ export function jsonLdFor(path: string): object[] {
     trail.push({ name: meta.title.split(' · ')[0], url: siteUrl('archway', path) })
     out.push(breadcrumbs(trail))
   }
+  // upcoming events, for Google's event listings
+  if (path === '/' || path === '/private-hire/') for (const e of upcoming(CONTENT.events, BUILD_DAY)) out.push(eventSchema('archway', { name: site.name, street: site.address.line1, postcode: site.address.postcode }, e, IMAGE))
   const tab = path.match(/^\/menu\/([a-z-]+)\/$/)?.[1]
   const menus = tab ? MENUS.filter((m) => m.id === tab) : path === '/menu/' ? MENUS : []
   for (const m of menus) out.push(menuSchema('archway', m, `menu/${m.id}/`))

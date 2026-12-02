@@ -17,13 +17,15 @@
 
   --gutter: clamp(20px, 3.9vw, 56px);
   --max: 1440px;
-  --top-h: 76px;
+  /* the bar, plus the announcement strip when there is one */
+  --bar-h: 76px;
+  --top-h: calc(var(--bar-h) + var(--notice-h, 0px));
   --top-shown: var(--top-h);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (max-width: 900px) {
   :root {
-    --top-h: 62px;
+    --bar-h: 62px;
   }
 }
 :root[data-top-hidden='true'] {

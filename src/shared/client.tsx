@@ -12,18 +12,22 @@ import './styles/print.css'
 import './styles/hire.css'
 import './styles/book.css'
 import { StrictMode, type ComponentType } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { basename, type SiteId } from './sites'
 
-/* Each page is prerendered for search engines and first paint; the app then
-   renders over it with the visitor's own time of day. */
+/* Each page is prerendered for search engines and a fast first paint. React
+   takes that page over in place (hydration) rather than redrawing it, then
+   brings in the visitor's own time of day. */
 export function mount(site: SiteId, App: ComponentType) {
-  createRoot(document.getElementById('root')!).render(
+  const root = document.getElementById('root')!
+  const app = (
     <StrictMode>
       <BrowserRouter basename={basename(site)} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <App />
       </BrowserRouter>
-    </StrictMode>,
+    </StrictMode>
   )
+  if (root.hasChildNodes()) hydrateRoot(root, app)
+  else createRoot(root).render(app)
 }

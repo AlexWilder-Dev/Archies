@@ -44,9 +44,10 @@ const PINS: Record<string, [Pin, Pin]> = {
 export function Menu() {
   const { tab } = useParams()
   const { mode, now } = useMode()
-  // the lunch and dinner menu used to be one page
-  if (tab === 'lunch-dinner') return <Navigate to="/menu/dinner/" replace />
   const live = useLive()
+  // the lunch and dinner menu used to be one page: the prerendered page sends
+  // browsers on with a meta refresh; in the app, the router does it
+  if (tab === 'lunch-dinner') return live ? <Navigate to="/menu/dinner/" replace /> : null
   const fallback = mode === 'evening' ? 'dinner' : live && now.mins >= SERVICE.lunchFrom ? 'lunch' : 'brunch'
   const active = MENUS.find((m) => m.id === tab) ?? MENUS.find((m) => m.id === fallback)!
   return (

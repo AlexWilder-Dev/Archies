@@ -36,6 +36,18 @@ export interface RestaurantInput {
   hours: WeekHours
   image: string
   sameAs: string[]
+  /** Google Maps link */
+  map?: string
+  menus?: Menu[]
+}
+
+/** "£3–£49": the cheapest and dearest prices on the food and drink menus */
+export function priceRange(menus: Menu[]) {
+  const all = menus.flatMap((m) => m.sections.flatMap((s) => s.items.flatMap((i) => (i.price ? prices(i.price) : (i.prices ?? []).flatMap((p) => prices(p.price))))))
+  const nums = all.map(Number).filter((n) => n >= 1)
+  if (!nums.length) return undefined
+  const fmt = (n: number) => `£${Number.isInteger(n) ? n : n.toFixed(2)}`
+  return `${fmt(Math.min(...nums))}–${fmt(Math.max(...nums))}`
 }
 
 export function restaurant(r: RestaurantInput) {
@@ -52,6 +64,8 @@ export function restaurant(r: RestaurantInput) {
     email: r.email,
     address: { '@type': 'PostalAddress', streetAddress: r.street, addressLocality: 'London', postalCode: r.postcode, addressCountry: 'GB' },
     servesCuisine: r.cuisine,
+    ...(r.map ? { hasMap: r.map } : {}),
+    ...(r.menus && priceRange(r.menus) ? { priceRange: priceRange(r.menus) } : {}),
     openingHoursSpecification: openingHours(r.hours),
     hasMenu: siteUrl(r.site, 'menu/'),
     acceptsReservations: true,
@@ -95,5 +109,68 @@ export function breadcrumbs(trail: { name: string; url: string }[]) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })),
+  }
+}
+
+/** UTC offset for a London date, e.g. "+00:00" in winter and "+01:00" in summer */
+function londonOffset(date: string, hhmm = '12:00') {
+  const [y, m, d] = date.split('-').map(Number)
+  const [h, mi] = hhmm.split(':').map(Number)
+  const utc = Date.UTC(y, m - 1, d, h, mi)
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date(utc))
+      .map((p) => [p.type, p.value]),
+  )
+  const shown = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute))
+  const ahead = Math.round((shown - utc) / 60000)
+  return `${ahead < 0 ? '-' : '+'}${String(Math.floor(Math.abs(ahead) / 60)).padStart(2, '0')}:${String(Math.abs(ahead) % 60).padStart(2, '0')}`
+}
+
+const when = (date: string, hhmm?: string) => (hhmm ? `${date}T${hhmm}:00${londonOffset(date, hhmm)}` : date)
+
+export interface EventInput {
+  id: string
+  title: string
+  date: string
+  start?: string
+  end?: string
+  price?: string
+  description: string
+  link?: string
+  soldOut?: boolean
+}
+
+/** schema.org Event, so supper clubs can appear in Google's event listings */
+export function eventSchema(site: SiteId, venue: { name: string; street: string; postcode: string }, e: EventInput, image: string) {
+  const ps = e.price ? prices(e.price) : []
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    '@id': `${siteUrl(site)}#event-${e.id}`,
+    name: e.title,
+    description: e.description,
+    startDate: when(e.date, e.start),
+    ...(e.end ? { endDate: when(e.date, e.end) } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: [image],
+    location: {
+      '@type': 'Restaurant',
+      '@id': restaurantId(site),
+      name: venue.name,
+      address: { '@type': 'PostalAddress', streetAddress: venue.street, addressLocality: 'London', postalCode: venue.postcode, addressCountry: 'GB' },
+    },
+    organizer: { '@type': 'Organization', '@id': ORG_ID(), name: 'Archie’s', url: siteUrl('hub') },
+    ...(ps.length || e.link
+      ? {
+          offers: {
+            '@type': 'Offer',
+            ...(ps.length ? { price: ps[0], priceCurrency: 'GBP' } : {}),
+            url: e.link ?? siteUrl(site),
+            availability: e.soldOut ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+          },
+        }
+      : {}),
   }
 }

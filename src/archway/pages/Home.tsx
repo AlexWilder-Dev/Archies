@@ -15,7 +15,8 @@ import { ROOM } from '../data/hire'
 import { HOURS_NOTE, HOURS_ROWS, openStatus, partOfDay } from '../data/hours'
 import { findItem } from '../data/menu'
 import { itemPrice } from '../../shared/menu'
-import { VENUE } from '../data/content'
+import { Events } from '../../shared/Events'
+import { CONTENT, VENUE } from '../data/content'
 import { hireMailto, site } from '../data/site'
 
 const VENUE_AREA = VENUE.area
@@ -29,6 +30,7 @@ export function Home() {
       <Chalkboard />
       <Gallery />
       <AfterHours />
+      <Events events={CONTENT.events} ground="g-chalk" intro="Supper clubs, pop-ups and parties on Highgate Hill." />
       <FindUs />
     </div>
   )
@@ -148,7 +150,12 @@ const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: P
 function Chalkboard() {
   const now = useNow()
   const live = useLive()
-  const [board, setBoard] = useState<Board>(() => (live ? partOfDay(now) : 'morning'))
+  const [board, setBoard] = useState<Board>('morning')
+  // once the visitor's time is known, the board shows lunch after twelve
+  useEffect(() => {
+    if (live) setBoard(partOfDay(now))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live])
   const [hover, setHover] = useState<Row | null>(null)
   const b = BOARDS[board]
   const shown = hover?.photo ? { photo: hover.photo, caption: hover.caption ?? '' } : { photo: b.photo, caption: b.caption }

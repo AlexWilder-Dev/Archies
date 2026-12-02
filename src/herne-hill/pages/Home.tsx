@@ -12,17 +12,21 @@ import { DINNER_DAYS_TEXT, DINNER_FROM, DINNER_TIMES, FEAST_COUNT, FEAST_PRICES,
 import { hireMailto, site } from '../data/site'
 import { numberWord, weekday } from '../../shared/content'
 import { useLive } from '../../shared/clock'
+import { Events } from '../../shared/Events'
+import { CONTENT } from '../data/content'
 import { useMode, type Mode } from '../lib/mode'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 export function Home() {
+  const { mode } = useMode()
   return (
     <div className="home">
       <Hero />
       <Board />
       <Wall />
       <FeastHire />
+      <Events events={CONTENT.events} ground={mode === 'evening' ? 'g-night' : 'g-cream'} intro="Nights out, menus and parties at Archie’s Herne Hill." />
       <FindUs />
     </div>
   )

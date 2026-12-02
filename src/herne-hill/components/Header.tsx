@@ -3,6 +3,7 @@ import { SiteHeader } from '../../shared/SiteHeader'
 import { sitePath } from '../../shared/sites'
 import { LARGE, SMALL } from '../data/facts'
 import { HOURS_ROWS, openStatus } from '../data/hours'
+import { CONTENT } from '../data/content'
 import { site } from '../data/site'
 import { useMode, type Mode } from '../lib/mode'
 import { ModeToggle } from './ModeToggle'
@@ -40,6 +41,7 @@ export function Header() {
       hours={HOURS_ROWS}
       address={site.address.oneLine}
       book={{ to: '/book/', label: 'Book a table', hint: 'Brunch, lunch or dinner' }}
+      notice={CONTENT.announcement}
       others={[
         { href: sitePath('archway'), label: 'Archie’s Archway', hint: 'Brunch, coffee and plants on Highgate Hill' },
         { href: sitePath('hub'), label: 'All Archie’s', hint: 'Herne Hill and Archway' },

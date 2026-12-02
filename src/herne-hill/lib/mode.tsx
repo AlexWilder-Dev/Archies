@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useNow } from '../../shared/clock'
+import { useLive, useNow } from '../../shared/clock'
 import type { LondonNow } from '../../shared/time'
 import { isEvening } from '../data/hours'
 
@@ -29,10 +29,14 @@ function readStored(): Mode | null {
 /** Day or evening at Herne Hill: set by London time, overridable for the visit. */
 export function ModeProvider({ children }: { children: ReactNode }) {
   const now = useNow()
-  const [override, setOverride] = useState<Mode | null>(readStored)
+  const live = useLive()
+  const [override, setOverride] = useState<Mode | null>(null)
 
-  // prerendered pages are written in the daytime state
-  const auto: Mode = typeof window !== 'undefined' && isEvening(now) ? 'evening' : 'day'
+  // a choice made earlier in the visit, read once the page is live
+  useEffect(() => setOverride(readStored()), [])
+
+  // prerendered pages, and the first render over them, are in the daytime state
+  const auto: Mode = live && isEvening(now) ? 'evening' : 'day'
   const mode = override ?? auto
 
   useEffect(() => {

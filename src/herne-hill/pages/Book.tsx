@@ -1,7 +1,7 @@
 import { BookView, type BookingConfig } from '../../shared/BookView'
 import { fmtTime } from '../../shared/time'
 import { DINNER_DAYS_TEXT, DINNER_FROM, LATE_CLOSE, SMALL } from '../data/facts'
-import { BOOKING } from '../data/hours'
+import { BOOKING, HOURS_ROWS } from '../data/hours'
 import { SERVICE_NOTE } from '../data/menu'
 import { site } from '../data/site'
 import { SERVICE_LABEL, SLOT_RULES } from '../lib/slots'
@@ -18,6 +18,8 @@ const CONFIG: BookingConfig = {
   nearby: site.nearby,
   maps: site.maps,
   hireEmail: site.hireEmail,
+  email: site.email,
+  hours: HOURS_ROWS,
   hireHref: '/private-hire/',
   bigParty: `For ${BOOKING.maxOnlineParty + 1} or more, let us look after you properly. Our private dining room seats up to ${SMALL.limits.seated}, and the feasting menus are made for groups.`,
   // "till 10" on the date strip
