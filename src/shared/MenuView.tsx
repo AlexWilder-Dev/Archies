@@ -98,7 +98,8 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
   return (
     <div className={`menu-page page ${ground}`}>
       <h1 className="sr-only">
-        {active.title} menu at {venue}
+        {active.title}
+        {/menu/i.test(active.title) ? '' : ' menu'} at {venue}
       </h1>
 
       <div className="menu-bar">
