@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLive, useNow } from '../../shared/clock'
 import type { LondonNow } from '../../shared/time'
 import { isEvening } from '../data/hours'
@@ -39,12 +39,19 @@ export function ModeProvider({ children }: { children: ReactNode }) {
   const auto: Mode = live && isEvening(now) ? 'evening' : 'day'
   const mode = override ?? auto
 
+  // the page loads in the right state (set by a script in the page head), so
+  // nothing is written until the time is known here too
+  const shown = useRef<Mode | null>(null)
   useEffect(() => {
+    if (!live) return
     const root = document.documentElement
+    // the hero photographs crossfade on a change, not on load
+    if (shown.current && shown.current !== mode) root.classList.add('mode-fade')
+    shown.current = mode
     root.dataset.mode = mode
     const meta = document.querySelector('meta[name="theme-color"]')
     meta?.setAttribute('content', mode === 'evening' ? '#15100b' : '#3b4229')
-  }, [mode])
+  }, [mode, live])
 
   const toggle = useCallback(() => {
     const next: Mode = mode === 'day' ? 'evening' : 'day'

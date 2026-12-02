@@ -202,12 +202,16 @@
 }
 .day__mon {
   font-size: 13px;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 .day__till {
   margin-top: 4px;
   font-size: 11px;
-  opacity: 0.6;
+  opacity: 0.8;
+}
+.day[aria-checked='true'] .day__mon,
+.day[aria-checked='true'] .day__till {
+  opacity: 1;
 }
 .day--late .day__till {
   opacity: 1;

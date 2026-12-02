@@ -47,7 +47,7 @@
   --bg: var(--night);
   --ink: #f4e9d8;
   --soft: #c9b393;
-  --faint: #8f7d63;
+  --faint: #a08d72;
   --line: rgba(244, 233, 216, 0.14);
   --line-2: rgba(244, 233, 216, 0.32);
   color-scheme: dark;
@@ -81,7 +81,7 @@
   --bg: #1c150e;
   --ink: #f4e9d8;
   --soft: #c9b393;
-  --faint: #8f7d63;
+  --faint: #a08d72;
   --line: rgba(244, 233, 216, 0.14);
   --line-2: rgba(244, 233, 216, 0.32);
 }
@@ -90,7 +90,7 @@
   --bg: var(--night);
   --ink: #f4e9d8;
   --soft: #c9b393;
-  --faint: #8f7d63;
+  --faint: #a08d72;
   --line: rgba(244, 233, 216, 0.16);
   --line-2: rgba(244, 233, 216, 0.34);
 }
@@ -199,8 +199,12 @@ abbr[title] {
   outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
-/* focus moves to the page after navigation; it needs no ring */
-#main:focus {
+/* focus moves to the page after navigation, and to each new step of a
+   form; headings it lands on need no ring */
+#main:focus,
+legend[tabindex='-1']:focus,
+h2[tabindex='-1']:focus,
+h3[tabindex='-1']:focus {
   outline: none;
 }
 ::selection {
@@ -432,6 +436,9 @@ abbr[title] {
   overflow: hidden;
   background: var(--tone, rgba(0, 0, 0, 0.1));
 }
+.photo picture {
+  display: contents;
+}
 .photo img {
   width: 100%;
   height: 100%;
@@ -595,5 +602,71 @@ textarea.field__input {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Forced colours (Windows contrast themes): the thin outlines drawn
+   with shadows, and the filled "chosen" states, get real system colours
+   ------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .btn,
+  .field__input,
+  .chip,
+  .size,
+  .day,
+  .slot,
+  .enq,
+  .opt-card,
+  .opt-card__tick,
+  .cal__nav,
+  .stepper__btn,
+  .menu-opt,
+  .sheet__other,
+  .sheet__phone,
+  .filter__box,
+  .event__date,
+  .menu-tab,
+  .chalk__tab {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .btn {
+    outline-color: ButtonText;
+  }
+  .day:disabled,
+  .slot:disabled {
+    outline-color: GrayText;
+    color: GrayText;
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-checked='true'],
+  .size[aria-checked='true'],
+  .day[aria-checked='true'],
+  .slot[aria-checked='true'],
+  .opt-card.is-on,
+  .menu-opt.is-on,
+  .filter[aria-pressed='true'] .filter__box,
+  .menu-tab.is-active,
+  .chalk__tab.is-on,
+  [role='tab'][aria-selected='true'] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .field__input[aria-invalid='true'] {
+    outline: 2px solid Mark;
+  }
+  .top__link.is-active,
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+  /* the open/closed dot keeps its colour (the words beside it say the same) */
+  .dot {
+    forced-color-adjust: none;
   }
 }

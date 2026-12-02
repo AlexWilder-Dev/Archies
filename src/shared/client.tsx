@@ -28,6 +28,13 @@ export function mount(site: SiteId, App: ComponentType) {
       </BrowserRouter>
     </StrictMode>
   )
-  if (root.hasChildNodes()) hydrateRoot(root, app)
-  else createRoot(root).render(app)
+  const start = () => {
+    // the dev server sends an empty page; built pages arrive drawn
+    if (root.firstElementChild && !root.hasAttribute('data-fresh')) hydrateRoot(root, app)
+    else createRoot(root).render(app)
+  }
+  // the browser paints the prerendered page first, then React takes it over,
+  // so a slow phone shows the page without waiting for the script to run
+  if (document.visibilityState === 'visible') requestAnimationFrame(() => setTimeout(start, 0))
+  else start()
 }

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { buildSlots, groupSlots, type SlotRules } from './booking'
 import { useLive, useNow } from './clock'
-import { arrowKeys } from './a11y'
+import { arrowKeys, useRoving, useStepFocus } from './a11y'
 import { AMono } from './Marks'
 import { DAY_SHORT, addDays, fmtTime, formatKey, londonNow, monthShort, parseKey, type DayHours } from './time'
 
@@ -91,7 +91,11 @@ export function BookView({ c }: { c: BookingConfig }) {
   const ready = typeof size === 'number' && time !== null
   const detailsOk = d.name.trim().length > 1 && EMAIL.test(d.email.trim())
 
+  const focus = useStepFocus()
+  useRoving(top)
+
   const toStage = (st: typeof stage) => {
+    focus.arm()
     setStage(st)
     window.setTimeout(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40)
   }
@@ -143,7 +147,7 @@ export function BookView({ c }: { c: BookingConfig }) {
             {stage === 'pick' && (
               <motion.div key="pick" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }}>
                 <fieldset className="book-step">
-                  <legend className="book-step__legend">
+                  <legend className="book-step__legend" tabIndex={-1} ref={focus.ref}>
                     <span className="enq__n">01</span> How many of you?
                   </legend>
                   <div className="sizes" role="radiogroup" onKeyDown={arrowKeys} aria-label="Party size">
@@ -245,7 +249,7 @@ export function BookView({ c }: { c: BookingConfig }) {
                 <button type="button" className="linkish book-back" onClick={() => toStage('pick')}>
                   ← Change table
                 </button>
-                <h2 className="display d-m">
+                <h2 className="display d-m" tabIndex={-1} ref={focus.ref}>
                   {size} {size === 1 ? 'person' : 'people'} · {formatKey(date)} · {time !== null && fmtTime(time)}
                 </h2>
                 <div className="form-grid">
@@ -290,6 +294,7 @@ export function BookView({ c }: { c: BookingConfig }) {
                 name={d.name}
                 email={d.email}
                 bookingRef={ref}
+                headingRef={focus.ref}
                 onAgain={() => {
                   setTime(null)
                   toStage('pick')
@@ -368,7 +373,7 @@ function icsUtc(key: string, mins: number) {
 
 const stamp = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
 
-function Confirmation({ c, size, date, time, service, name, email, bookingRef, onAgain }: { c: BookingConfig; size: number; date: string; time: number; service?: string; name: string; email: string; bookingRef: string; onAgain: () => void }) {
+function Confirmation({ c, size, date, time, service, name, email, bookingRef, headingRef, onAgain }: { c: BookingConfig; size: number; date: string; time: number; service?: string; name: string; email: string; bookingRef: string; headingRef: (el: HTMLElement | null) => void; onAgain: () => void }) {
   const [ics, setIcs] = useState<string>()
   useEffect(() => {
     const body = [
@@ -395,7 +400,7 @@ function Confirmation({ c, size, date, time, service, name, email, bookingRef, o
       <div className="confirm__card arch g-paper">
         <AMono />
         <p className="label">See you soon{name ? `, ${name.split(' ')[0]}` : ''}</p>
-        <h2 className="print confirm__title">
+        <h2 className="print confirm__title" tabIndex={-1} ref={headingRef}>
           Table for {size}, {formatKey(date)} at {fmtTime(time)}.
         </h2>
         <p className="muted">

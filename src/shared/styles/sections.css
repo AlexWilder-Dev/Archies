@@ -21,6 +21,37 @@
   height: 100%;
   background: var(--night);
 }
+/* Herne Hill: both photographs are in the page and the time of day shows
+   one. The evening one stays unloaded until it is wanted, then fades in
+   over the day one when the switch is used. */
+.hero__layer--evening {
+  display: none;
+}
+:root[data-mode='evening'] .hero__layer--evening {
+  display: block;
+}
+:root.mode-fade .hero__layer--evening {
+  opacity: 0;
+  transition:
+    opacity 1s var(--ease),
+    display 1s allow-discrete;
+}
+:root.mode-fade[data-mode='evening'] .hero__layer--evening {
+  opacity: 1;
+}
+@starting-style {
+  :root.mode-fade[data-mode='evening'] .hero__layer--evening {
+    opacity: 0;
+  }
+}
+.hero__layer img {
+  animation: hero-settle 2.6s var(--ease) both;
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.04);
+  }
+}
 .hero__shade {
   position: absolute;
   inset: 0;

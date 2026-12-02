@@ -15,6 +15,7 @@ import { useLive } from '../../shared/clock'
 import { Events } from '../../shared/Events'
 import { CONTENT } from '../data/content'
 import { useMode, type Mode } from '../lib/mode'
+import { useFlicker } from '../../shared/a11y'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -47,19 +48,14 @@ function Hero() {
   const status = live ? openStatus(now) : USUALLY
   return (
     <section className="hero" aria-labelledby="hero-title">
+      {/* both photographs are in the page; the time of day (set before the
+          page paints) shows one, so evening visitors never see a swap */}
       <div className="hero__media">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={h.photo}
-            className="hero__layer"
-            initial={{ opacity: 0, scale: 1.04 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ opacity: { duration: 1 }, scale: { duration: 2.6, ease } }}
-          >
-            <Photo name={h.photo} shape="none" eager sizes="100vw" position={h.position} />
-          </motion.div>
-        </AnimatePresence>
+        {(['day', 'evening'] as Mode[]).map((m) => (
+          <div key={m} className={`hero__layer hero__layer--${m}`}>
+            <Photo name={HERO[m].photo} shape="none" eager={m === 'day'} sizes="100vw" position={HERO[m].position} />
+          </div>
+        ))}
       </div>
       <div className="hero__shade" aria-hidden="true" />
       <div className="hero__bottom">
@@ -213,6 +209,7 @@ function Board() {
 function Wall() {
   const { mode } = useMode()
   const wall = useRef<HTMLDivElement>(null)
+  const flicker = useFlicker()
   return (
     <section className="wall g-wall" aria-labelledby="wall-title" id="the-room">
       <div className="wall__inner">
@@ -261,10 +258,10 @@ function Wall() {
               className="neon wall__neon"
               aria-hidden="true"
               initial={{ opacity: 0 }}
-              whileInView={{ opacity: [0, 0.9, 0.2, 1, 0.5, 1] }}
+              whileInView={flicker.on}
               exit={{ opacity: 0 }}
               viewport={{ once: false, margin: '-20% 0px' }}
-              transition={{ duration: 1.4, times: [0, 0.1, 0.18, 0.3, 0.38, 1] }}
+              transition={flicker.transition}
             >
               {mode === 'evening' ? 'cocktails' : 'all day'}
             </motion.span>

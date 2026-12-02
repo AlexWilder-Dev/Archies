@@ -108,9 +108,9 @@ function Split() {
         {VENUES.map((v, i) => {
           const s = live ? v.status(now) : v.usually
           return (
-            <motion.a key={v.site} href={sitePath(v.site)} className={`split__half split__half--${v.site}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: i * 0.15 }}>
+            <a key={v.site} href={sitePath(v.site)} className={`split__half split__half--${v.site}`}>
               <span className="split__photo">
-                <Photo name={v.photo} shape="none" eager sizes="(max-width: 900px) 100vw, 50vw" position={v.position} />
+                <Photo name={v.photo} shape="none" eager priority={i === 0} sizes="(max-width: 900px) 100vw, 50vw" position={v.position} />
               </span>
               <span className="split__shade" aria-hidden="true" />
               <span className="split__top">
@@ -127,7 +127,7 @@ function Split() {
                 <span className="split__line">{v.line}</span>
                 <span className="split__go sign">Visit {v.name} →</span>
               </span>
-            </motion.a>
+            </a>
           )
         })}
       </div>

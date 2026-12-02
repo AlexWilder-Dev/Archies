@@ -39,15 +39,25 @@ export const ALT: Record<PhotoName, string> = {
 
 export const media = manifest as Record<PhotoName, { w: number; h: number; tone: string }>
 
-const BASE = import.meta.env.BASE_URL
+const BASE: string = (import.meta.env ?? {}).BASE_URL || '/Archies/'
 
-export function src(name: PhotoName, w: 720 | 1440 = 1440) {
-  return `${BASE}media/${name}-${w}.webp`
+export type Width = 720 | 960 | 1440
+const WIDTHS: Width[] = [720, 960, 1440]
+
+export type Format = 'avif' | 'webp'
+
+export function src(name: PhotoName, w: Width = 1440, format: Format = 'webp') {
+  return `${BASE}media/${name}-${w}.${format}`
 }
 
-export function srcSet(name: PhotoName) {
+/** 720, 960 and 1440 pixels wide; small originals have fewer distinct sizes */
+export function srcSet(name: PhotoName, format: Format = 'webp') {
   const m = media[name]
-  const small = Math.min(720, m.w)
-  const big = Math.min(1440, m.w)
-  return `${src(name, 720)} ${small}w, ${src(name, 1440)} ${big}w`
+  const seen = new Set<number>()
+  return WIDTHS.flatMap((w) => {
+    const actual = Math.min(w, m.w)
+    if (seen.has(actual)) return []
+    seen.add(actual)
+    return [`${src(name, w, format)} ${actual}w`]
+  }).join(', ')
 }

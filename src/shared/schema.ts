@@ -69,6 +69,12 @@ export function restaurant(r: RestaurantInput) {
     openingHoursSpecification: openingHours(r.hours),
     hasMenu: siteUrl(r.site, 'menu/'),
     acceptsReservations: true,
+    currenciesAccepted: 'GBP',
+    potentialAction: {
+      '@type': 'ReserveAction',
+      target: { '@type': 'EntryPoint', urlTemplate: siteUrl(r.site, 'book/'), inLanguage: 'en-GB', actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
+      result: { '@type': 'FoodEstablishmentReservation', name: `A table at ${r.name}` },
+    },
     sameAs: r.sameAs,
     parentOrganization: { '@id': ORG_ID() },
   }

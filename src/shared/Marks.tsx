@@ -44,17 +44,19 @@ interface PinnedProps {
   className?: string
   /** the wall the print can be dragged around on */
   wall?: RefObject<HTMLElement>
+  /** on the first screen: shown at once and fetched first, without the drop-in */
+  eager?: boolean
 }
 
 /** A photograph printed with a white border and pinned to the wall. On a desktop it can be moved around. */
-export function Pinned({ name, caption, r = 0, ar = '4 / 5', x, y, w, z = 1, sizes = '(max-width: 900px) 50vw, 24vw', position, delay = 0, className = '', wall }: PinnedProps) {
+export function Pinned({ name, caption, r = 0, ar = '4 / 5', x, y, w, z = 1, sizes = '(max-width: 900px) 50vw, 24vw', position, delay = 0, className = '', wall, eager }: PinnedProps) {
   const fine = useFinePointer()
   const [zi, setZi] = useState(z)
   return (
     <motion.figure
       className={`print-photo pin ${caption ? 'print-photo--captioned' : ''} ${fine && wall ? 'is-draggable' : ''} ${className}`}
       style={{ '--x': x, '--y': y, '--w': w, '--ar': ar, zIndex: zi } as CSSProperties}
-      initial={{ opacity: 0, y: -28, rotate: r - 5 }}
+      initial={eager ? { rotate: r } : { opacity: 0, y: -28, rotate: r - 5 }}
       whileInView={{ opacity: 1, y: 0, rotate: r }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
       transition={{ type: 'spring', stiffness: 110, damping: 15, delay }}
@@ -65,7 +67,7 @@ export function Pinned({ name, caption, r = 0, ar = '4 / 5', x, y, w, z = 1, siz
       onDragStart={() => setZi(++top)}
       whileDrag={{ scale: 1.04, rotate: r * 0.4 }}
     >
-      <Photo name={name} shape="none" sizes={sizes} position={position} />
+      <Photo name={name} shape="none" sizes={sizes} position={position} eager={eager} />
       {caption && <figcaption>{caption}</figcaption>}
     </motion.figure>
   )

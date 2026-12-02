@@ -148,6 +148,33 @@
 .aw-doing__word {
   display: inline-block;
 }
+.aw-doing-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aw-doing__pause {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(255, 250, 240, 0.55);
+  border-radius: 50%;
+  background: rgba(21, 16, 11, 0.25);
+  color: #fffaf0;
+  cursor: pointer;
+  opacity: 0.8;
+  transition:
+    opacity 150ms,
+    background-color 150ms;
+}
+.aw-doing__pause:hover,
+.aw-doing__pause:focus-visible {
+  opacity: 1;
+  background: rgba(21, 16, 11, 0.5);
+}
 
 /* ------------------------------------------------------------------
    The chalkboard, with the yellow zigzag border of the boards behind

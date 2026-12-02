@@ -8,7 +8,7 @@ Speculative demo sites for **Archie's**, two neighbourhood restaurants in London
 | **Archie's Herne Hill** | `/Archies/herne-hill/` | All-day Latin American restaurant and cocktail bar, 319–321 Railton Road, SE24. |
 | **Archie's Archway** | `/Archies/archway/` | Neighbourhood restaurant, plant shop and event space, 36 Highgate Hill, N19. |
 
-These are front-end demos: full visual design and interactions on static data. There is no CMS, database, payment or booking provider behind them, and the booking, private-hire enquiry and newsletter forms only show their success states.
+These are front-end demos: full visual design and interactions, with the content ready to be edited in Sanity (see below). There is no payment or booking provider behind them, and the booking, private-hire enquiry and newsletter forms only show their success states.
 
 ## One group, three sites, one domain
 
@@ -16,7 +16,8 @@ The main site links to both restaurants, and every page of each restaurant links
 
 - **Every page is a real page.** Each URL (for example `/herne-hill/menu/brunch/`) is prerendered to HTML at build time with its own title, description, canonical link and link-preview tags, then the app takes over in the browser.
 - **Structured data** (schema.org) on every page: each restaurant is a `Restaurant` with its address, opening hours and menus, and a `parentOrganization` pointing at the `Organization` on the main site, which lists both as `subOrganization`. Menu pages carry their menus as `Menu` data with prices, and sub-pages have breadcrumbs (Archie's › Herne Hill › Menus › Brunch).
-- **`sitemap.xml` and `robots.txt`** list all pages of all three sites.
+- **Restaurants as search results**: opening hours, price range, map link, menus and a "reserve" action are in each restaurant's data, and events (supper clubs, pop-ups) become `Event` data on their dates.
+- **`sitemap.xml` and `robots.txt`** list all pages of all three sites. Search engines are allowed large image previews. Moved pages redirect and are kept out of the index, and a missing page under a restaurant sends people to that restaurant's home page.
 - Links from the earlier one-site demo (`#/menu?tab=drinks`, `#/book`…) redirect to the matching Herne Hill page.
 
 For production the structure works best as **folders of one domain** (for example `archieslondon.co.uk/`, `/herne-hill/`, `/archway/`), so all three share one domain's authority. Set `SITE_BASE` (the path) and `VITE_ORIGIN` (the domain) when building. `robots.txt` only counts at a domain's root, so it takes effect there and not under the GitHub Pages project path.
@@ -26,6 +27,18 @@ For production the structure works best as **folders of one domain** (for exampl
 - **Herne Hill**: the day/evening site from the earlier round. London time decides the state (evening from 5:30pm, Wednesday to Saturday), and the Day / Evening switch overrides it. It has the photo hero, the price board, the wall of prints with neon, feasting and private hire in the arch, menus set inside the arch as printed, both hire spaces with a seven-step enquiry, and booking.
 - **Archway**: a daytime room, 8am–4pm on weekdays and 9am–4pm at weekends, so there is no evening state. The corner shopfront has yellow columns and green awnings. The chalkboard has the yellow zigzag border of the boards behind the counter, and switches itself from morning to lunch at twelve. The gallery wall over the green dado has yellow price-tag captions and hanging planters. Supper clubs and private hire sit in the arch. Menus are transcribed from archieslondon.co.uk. The enquiry for the whole restaurant goes to Josh. Booking runs to the kitchen's hours.
 - **Main site**: both shopfronts under one sign, a "which one?" board based on what each place really offers, both restaurants with live open/closed status, and the three rooms for hire.
+
+## Accessibility and speed
+
+Built to WCAG 2.2 AA, and checked with axe (WCAG 2.2 AA and best-practice rules) on every page at phone and desktop sizes, and in each step of the booking and enquiry forms:
+
+- Every control works from the keyboard. Groups of options (party size, dates, times, spaces) are one Tab stop each, with arrow keys inside. Moving to the next step of a form takes focus to that step's heading, so screen readers announce it.
+- Menus, sheets and the booking picker manage focus, close with Escape and keep the page behind out of reach while open.
+- Colours meet contrast in both the day and evening states. Windows contrast themes (forced colours) get real outlines and system colours for chosen options.
+- Motion follows the visitor's "reduce motion" setting: the neon switches on without flickering, photos and plants stay still, and Archway's changing words stop. The changing words also have a pause button, and everything else that moves by itself stops within five seconds.
+- Pages are prerendered, so they read and work without JavaScript as far as they can, and the first screen shows before the script has loaded.
+
+Speed: photos are AVIF with WebP for older browsers, in three widths. The photo that fills the first screen loads first, the three main typefaces are preloaded, and Herne Hill's day and evening photographs are both in the page so the right one shows straight away. Lighthouse (desktop) scores 100 in every category on every page tested; on its slow-phone setting the restaurant pages score 95–100 and the main site, with two large shopfront photos side by side, about 88.
 
 ## Editing content
 
@@ -60,6 +73,6 @@ npm run preview   # serve the build
 
 ### Media
 
-The Herne Hill photos came from the restaurant (`npm run media`). The Archway photos come from archieslondon.co.uk (`npm run media:archway`). Both scripts rename the photos by what they show, resize them to WebP at 720px and 1440px wide, and build the link-preview images in `public/og/`. Originals are kept out of the repo in `intake/`.
+The Herne Hill photos came from the restaurant (`npm run media`). The Archway photos come from archieslondon.co.uk (`npm run media:archway`). Both scripts rename the photos by what they show, resize them to 720, 960 and 1440px wide as AVIF and WebP, and build the link-preview images in `public/og/`. Originals are kept out of the repo in `intake/`.
 
 Site by AlexWilder-Dev

@@ -67,9 +67,11 @@ export function HangingPlant({ className = '', delay = 0 }: { className?: string
       aria-hidden="true"
       focusable="false"
       style={{ originX: '50%', originY: '0%' }}
+      // one slow swing as the plant comes into view, then still
       initial={{ rotate: -2 }}
-      animate={{ rotate: [-2, 1.6, -2] }}
-      transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay }}
+      whileInView={{ rotate: [-2, 1.6, -0.6, -2] }}
+      viewport={{ once: true }}
+      transition={{ duration: 4.8, ease: 'easeInOut', delay }}
     >
       {/* the strings */}
       <path d="M100 0 L56 112 M100 0 L144 112 M100 0 L100 112" stroke="#6b6254" strokeWidth="1.2" fill="none" />

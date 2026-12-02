@@ -4,12 +4,22 @@
 //
 //   vite build && vite build --ssr src/ssr.tsx --outDir dist-ssr && node scripts/prerender.mjs
 
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const DIST = 'dist'
 const ssr = await import(pathToFileURL(path.resolve('dist-ssr/ssr.js')).href)
+
+// The three faces every first screen uses, fetched alongside the stylesheet
+// rather than after it, so the text doesn't reflow when they arrive
+const assets = await readdir(path.join(DIST, 'assets'))
+const FACES = ['comfortaa-latin-700-normal', 'comfortaa-latin-300-normal', 'alegreya-sans-latin-400-normal']
+const fonts = FACES.map((face) => {
+  const file = assets.find((f) => f.startsWith(face + '-') && f.endsWith('.woff2'))
+  if (!file) throw new Error('font file missing: ' + face)
+  return `<link rel="preload" href="${ssr.BASE}assets/${file}" as="font" type="font/woff2" crossorigin />`
+}).join('\n    ')
 
 const all = []
 for (const site of ssr.sites) {
@@ -21,7 +31,7 @@ for (const site of ssr.sites) {
     const html = tpl
       .replace(/\/\*days\*\/.*?\/\*days\*\//, JSON.stringify(ssr.evening.days))
       .replace(/\/\*from\*\/.*?\/\*from\*\//, String(ssr.evening.from))
-      .replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, ssr.head(site.id, page.path)).replace('<!--app-->', app)
+      .replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, fonts + '\n    ' + ssr.head(site.id, page.path)).replace('<!--app-->', app)
     const out = path.join(DIST, site.folder, page.path, 'index.html')
     await mkdir(path.dirname(out), { recursive: true })
     await writeFile(out, html)
@@ -36,7 +46,14 @@ await writeFile(
   path.join(DIST, '404.html'),
   hub
     .replace(/<title>[^<]*<\/title>/, "<title>Page not found · Archie's</title>")
-    .replace('<meta name="description"', '<meta name="robots" content="noindex" />\n    <meta name="description"'),
+    .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex" />')
+    // a missing page under one restaurant goes to that restaurant's home page
+    .replace(
+      '</head>',
+      `<script>(function(){var m=location.pathname.match(/^${ssr.BASE.replace(/\//g, '\\/')}(${ssr.sites.filter((s) => s.folder).map((s) => s.folder.replace(/\/$/, '')).join('|')})\\//);if(m)location.replace('${ssr.BASE}'+m[1]+'/')})()</script>\n  </head>`,
+    )
+    // this copy of the main page isn't the page at this address, so the app draws it afresh
+    .replace('<div id="root">', '<div id="root" data-fresh>'),
 )
 
 const today = new Date().toISOString().slice(0, 10)

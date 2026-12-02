@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLive, useNow } from '../../shared/clock'
@@ -43,10 +43,16 @@ function Hero() {
   const live = useLive()
   const status = live ? openStatus(now) : USUALLY
   const [i, setI] = useState(0)
+  // the words change by themselves, can be paused, and stay put for people
+  // who've asked for less motion
+  const reduce = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  const moving = live && !reduce && !paused
   useEffect(() => {
+    if (!moving) return
     const id = window.setInterval(() => setI((n) => (n + 1) % site.doings.length), 2600)
     return () => window.clearInterval(id)
-  }, [])
+  }, [moving])
   return (
     <section className="hero aw-hero" aria-labelledby="hero-title">
       <div className="hero__media">
@@ -58,13 +64,25 @@ function Hero() {
       <div className="hero__bottom">
         <motion.div className="hero__row" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease }}>
           <div className="aw-hero__lines">
-            <p className="aw-doing" aria-live="off">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span key={i} className="aw-doing__word" initial={{ y: '100%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.45, ease }}>
-                  {site.doings[i]}
-                </motion.span>
-              </AnimatePresence>
-            </p>
+            <div className="aw-doing-row">
+              <p className="aw-doing">
+                <span className="sr-only">{site.doings.join(', ')}</span>
+                <span aria-hidden="true">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span key={i} className="aw-doing__word" initial={{ y: '100%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.45, ease }}>
+                      {site.doings[i]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </p>
+              {live && !reduce && (
+                <button type="button" className="aw-doing__pause" aria-pressed={paused} aria-label="Pause the changing words" onClick={() => setPaused((p) => !p)}>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+                    {paused ? <path d="M3 1.5 L10.5 6 L3 10.5 Z" fill="currentColor" /> : <path d="M2.5 1.5 H5 V10.5 H2.5 Z M7 1.5 H9.5 V10.5 H7 Z" fill="currentColor" />}
+                  </svg>
+                </button>
+              )}
+            </div>
             <p className="hero__status" role="status">
               <span className={`dot ${status.open ? 'is-open' : ''}`} aria-hidden="true" />
               <span>{statusText(status)}</span>

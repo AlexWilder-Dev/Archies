@@ -41,11 +41,15 @@ const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'))
 for (const [file, name] of photos) {
   const buf = await sharp(path.join(SRC, file)).rotate().toBuffer()
   const meta = await sharp(buf).metadata()
-  for (const w of [720, 1440]) {
+  for (const w of [720, 960, 1440]) {
     await sharp(buf)
       .resize({ width: Math.min(w, meta.width), withoutEnlargement: true })
       .webp({ quality: 72, effort: 6 })
       .toFile(path.join(OUT, `${name}-${w}.webp`))
+    await sharp(buf)
+      .resize({ width: Math.min(w, meta.width), withoutEnlargement: true })
+      .avif({ quality: 50, effort: 5 })
+      .toFile(path.join(OUT, `${name}-${w}.avif`))
   }
   const { dominant } = await sharp(buf).stats()
   manifest[name] = { w: meta.width, h: meta.height, tone: `rgb(${dominant.r},${dominant.g},${dominant.b})` }

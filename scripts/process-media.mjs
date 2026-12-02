@@ -39,7 +39,7 @@ const photos = [
   ['ot.jpg', 'fascia-awning'],
 ]
 
-const WIDTHS = [720, 1440]
+const WIDTHS = [720, 960, 1440]
 const MANIFEST = 'src/shared/media-manifest.json'
 // keep the other sites' photos already in the shared manifest
 const manifest = existsSync(MANIFEST) ? JSON.parse(await readFile(MANIFEST, 'utf8')) : {}
@@ -57,6 +57,10 @@ for (const [file, name, crop] of photos) {
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 72, effort: 6 })
       .toFile(path.join(OUT, `${name}-${w}.webp`))
+    await sharp(buf)
+      .resize({ width, withoutEnlargement: true })
+      .avif({ quality: 50, effort: 5 })
+      .toFile(path.join(OUT, `${name}-${w}.avif`))
   }
   // small blurred placeholder colour
   const { dominant } = await sharp(buf).stats()

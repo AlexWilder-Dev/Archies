@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { Link } from 'react-router-dom'
 import { Calendar } from './Calendar'
 import { useNow } from './clock'
-import { arrowKeys } from './a11y'
+import { arrowKeys, useRoving, useStepFocus } from './a11y'
 import { AMono } from './Marks'
 import type { PhotoName } from './media'
 import { Photo } from './Photo'
@@ -87,16 +87,19 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
   const [touched, setTouched] = useState(false)
   const [s, setS] = useState<State>(blank)
   const top = useRef<HTMLDivElement>(null)
+  const focus = useStepFocus()
+  useRoving(top, done)
 
   useEffect(() => {
     if (preset) {
+      focus.arm()
       const sp = c.spaces.find((x) => x.id === preset.id)
       if (!sp) return
       setS((x) => ({ ...x, space: preset.id, sitting: undefined, date: undefined, menu: undefined, guests: Math.min(x.guests, sp.limits.seated), format: 'seated' }))
       setDir(1)
       setStep('date')
     }
-  }, [preset, c.spaces])
+  }, [preset, c.spaces, focus])
 
   const space = c.spaces.find((x) => x.id === s.space)
   const sitting = space?.sittings.find((x) => x.id === s.sitting)
@@ -119,6 +122,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
   const go = (to: Step) => {
     const t = STEPS.findIndex((x) => x.id === to)
     setDir(t > idx ? 1 : -1)
+    focus.arm()
     setStep(to)
     setTouched(false)
     top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -136,6 +140,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
         setTouched(true)
         return
       }
+      focus.arm()
       setDone(true)
       top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
@@ -177,7 +182,9 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
           space={space?.name ?? ''}
           date={s.date ? formatKey(s.date) : ''}
           mailHref={`mailto:${c.hireEmail}?subject=${encodeURIComponent(c.subject ?? `Private hire enquiry · ${c.venue.replace(/’/g, "'")}`)}&body=${mailBody}`}
+          headingRef={focus.ref}
           onReset={() => {
+            focus.arm()
             setDone(false)
             setStep(STEPS[0].id)
             setS(blank())
@@ -211,7 +218,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             className="enq__step"
           >
             {step === 'space' && (
-              <StepWrap n={idx + 1} title="Which space?" hint={c.spaceHint}>
+              <StepWrap focusRef={focus.ref} n={idx + 1} title="Which space?" hint={c.spaceHint}>
                 <div className="enq__spaces" role="radiogroup" onKeyDown={arrowKeys} aria-label="Space">
                   {c.spaces.map((x) => (
                     <button
@@ -237,7 +244,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             )}
 
             {step === 'date' && space && (
-              <StepWrap n={idx + 1} title="When are you thinking?" hint={space.availability}>
+              <StepWrap focusRef={focus.ref} n={idx + 1} title="When are you thinking?" hint={space.availability}>
                 <div className="chips" role="radiogroup" onKeyDown={arrowKeys} aria-label="Sitting">
                   {space.sittings.map((x) => (
                     <button
@@ -262,7 +269,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             )}
 
             {step === 'guests' && space && (
-              <StepWrap n={idx + 1} title="How many guests?" hint={space.capacity}>
+              <StepWrap focusRef={focus.ref} n={idx + 1} title="How many guests?" hint={space.capacity}>
                 {space.limits.standing && (
                   <div className="chips" role="radiogroup" onKeyDown={arrowKeys} aria-label="Format">
                     {(['seated', 'standing'] as const).map((f) => (
@@ -324,7 +331,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             )}
 
             {step === 'occasion' && (
-              <StepWrap n={idx + 1} title="What’s the occasion?">
+              <StepWrap focusRef={focus.ref} n={idx + 1} title="What’s the occasion?">
                 <div className="chips" role="radiogroup" onKeyDown={arrowKeys} aria-label="Occasion">
                   {c.occasions.map((o) => (
                     <button key={o} type="button" role="radio" aria-checked={s.occasion === o} className="chip chip--lg" onClick={() => set('occasion', o)}>
@@ -342,7 +349,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             )}
 
             {step === 'menu' && (
-              <StepWrap n={idx + 1} title={c.menuTitle} hint={c.menuHint}>
+              <StepWrap focusRef={focus.ref} n={idx + 1} title={c.menuTitle} hint={c.menuHint}>
                 <div className="enq__menus" role="radiogroup" onKeyDown={arrowKeys} aria-label="Food">
                   {menuOptions.map((m) => (
                     <button key={m.id} type="button" role="radio" aria-checked={s.menu === m.id} className={`menu-opt ${s.menu === m.id ? 'is-on' : ''} ${m.pp ? 'menu-opt--feast' : ''}`} onClick={() => set('menu', m.id)}>
@@ -367,7 +374,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             )}
 
             {step === 'contact' && (
-              <StepWrap n={idx + 1} title="Where can we reach you?">
+              <StepWrap focusRef={focus.ref} n={idx + 1} title="Where can we reach you?">
                 <div className="form-grid">
                   <label className="field">
                     <span className="field__label">Your name</span>
@@ -396,7 +403,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             )}
 
             {step === 'summary' && (
-              <StepWrap n={idx + 1} title="Does this look right?">
+              <StepWrap focusRef={focus.ref} n={idx + 1} title="Does this look right?">
                 <dl className="summary">
                   {summaryRows.map(([k, v, st]) => (
                     <div key={k} className="summary__row">
@@ -444,10 +451,10 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
   )
 }
 
-function StepWrap({ n, title, hint, children }: { n: number; title: string; hint?: string; children: ReactNode }) {
+function StepWrap({ n, title, hint, focusRef, children }: { n: number; title: string; hint?: string; focusRef: (el: HTMLElement | null) => void; children: ReactNode }) {
   return (
     <fieldset className="enq__fieldset">
-      <legend className="enq__legend">
+      <legend className="enq__legend" tabIndex={-1} ref={focusRef}>
         <span className="enq__n">{String(n).padStart(2, '0')}</span>
         <span className="t-m">{title}</span>
       </legend>
@@ -457,12 +464,14 @@ function StepWrap({ n, title, hint, children }: { n: number; title: string; hint
   )
 }
 
-function Success({ c, name, space, date, mailHref, onReset }: { c: EnquiryConfig; name: string; space: string; date: string; mailHref: string; onReset: () => void }) {
+function Success({ c, name, space, date, mailHref, headingRef, onReset }: { c: EnquiryConfig; name: string; space: string; date: string; mailHref: string; headingRef: (el: HTMLElement | null) => void; onReset: () => void }) {
   return (
     <motion.div className="success arch g-paper" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
       <AMono />
       <p className="label">Enquiry sent</p>
-      <h3 className="print">Thank you{name ? `, ${name}` : ''}</h3>
+      <h3 className="print" tabIndex={-1} ref={headingRef}>
+        Thank you{name ? `, ${name}` : ''}
+      </h3>
       <p>
         Your enquiry for <strong>{space}</strong>
         {date ? ` on ${date}` : ''} is with {c.contact} at {c.hireEmail}, who will be in touch about menus, timings and the details.

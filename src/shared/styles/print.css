@@ -136,10 +136,15 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 22px;
-  margin: 18px 0 10px;
+  gap: 0 6px;
+  margin: 12px 0 4px;
 }
+/* small print, but each link is a full 24px-high target */
 .menu-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
   font-size: 10px;
   color: var(--soft);
   text-decoration: none;

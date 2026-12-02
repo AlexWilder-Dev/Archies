@@ -142,7 +142,8 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
         </AnimatePresence>
 
         <section id="menu-panel" ref={panel} aria-label={`${active.title} menu`} className="menu-main">
-          <AnimatePresence mode="wait">
+          {/* the menu shows at once; switching tabs fades between them */}
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={active.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
               {isFeasts && feasts ? (
                 <div className="feasts">
