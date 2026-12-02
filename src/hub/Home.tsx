@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import { HOURS_ROWS as AW_HOURS, openStatus as awStatus } from '../archway/data/hours'
-import { site as aw } from '../archway/data/site'
+import { SEATS as AW_SEATS, USUALLY as AW_USUALLY } from '../archway/data/facts'
+import { ROOM as AW_ROOM } from '../archway/data/hire'
+import { WEEKDAY_OPEN as AW_WEEKDAY_OPEN } from '../archway/data/hours'
+import { hireMailto as awHireMailto, site as aw } from '../archway/data/site'
 import { HOURS_ROWS as HH_HOURS, openStatus as hhStatus } from '../herne-hill/data/hours'
-import { site as hh } from '../herne-hill/data/site'
+import { DINNER_DAYS_TEXT as HH_DINNER_DAYS, FEAST_PRICES as HH_FEAST_PRICES, LARGE as HH_LARGE, SMALL as HH_SMALL, USUALLY as HH_USUALLY, seats as hhSeats } from '../herne-hill/data/facts'
+import { hireMailto as hhHireMailto, site as hh } from '../herne-hill/data/site'
 import { useLive, useNow } from '../shared/clock'
 import { Logo } from '../shared/Logo'
 import { AMono, Pinned } from '../shared/Marks'
@@ -44,10 +48,10 @@ const VENUES: Venue[] = [
     position: '50% 40%',
     window: 'arched-roof-dining-room',
     address: hh.address.oneLine,
-    nearby: 'A minute from Herne Hill station',
+    nearby: hh.nearby,
     hours: HH_HOURS,
     status: hhStatus,
-    usually: { open: false, label: 'Open every day', detail: 'from 9am' },
+    usually: HH_USUALLY,
     ground: 'g-feast',
     contact: hh.email,
   },
@@ -61,10 +65,10 @@ const VENUES: Venue[] = [
     position: '50% 56%',
     window: 'aw-dining-room-hanging-plants',
     address: aw.address.oneLine,
-    nearby: 'A few minutes from Archway station',
+    nearby: aw.nearby,
     hours: AW_HOURS,
     status: awStatus,
-    usually: { open: false, label: 'Open seven days a week', detail: 'from 8am on weekdays' },
+    usually: AW_USUALLY,
     ground: 'g-awgreen',
     contact: aw.phone,
   },
@@ -128,13 +132,13 @@ function Split() {
 /* ---- which one: the board ------------------------------------------- */
 
 const CHOICES: [string, SiteId, string][] = [
-  ['Dinner and cocktails, Wednesday to Saturday evenings', 'herne-hill', 'menu/dinner/'],
-  ['Breakfast from 8am on a weekday', 'archway', ''],
-  ['A feasting menu for a party, £55pp or £65pp', 'herne-hill', 'menu/feasting/'],
+  [`Dinner and cocktails, ${HH_DINNER_DAYS} evenings`, 'herne-hill', 'menu/dinner/'],
+  [`Breakfast from ${AW_WEEKDAY_OPEN} on a weekday`, 'archway', ''],
+  [`A feasting menu for a party, ${HH_FEAST_PRICES.replace(' and ', ' or ')}`, 'herne-hill', 'menu/feasting/'],
   ['A plant for the windowsill with your coffee', 'archway', ''],
   ['Sunday brunch by Brockwell Park', 'herne-hill', 'menu/brunch/'],
   ['Coffee and a laptop on a weekday', 'archway', 'menu/drinks/'],
-  ['A party for 100, with a DJ', 'herne-hill', 'private-hire/'],
+  [`A party for ${HH_LARGE.limits.standing ?? HH_LARGE.limits.seated}, with a DJ`, 'herne-hill', 'private-hire/'],
   ['A supper club', 'archway', 'private-hire/'],
 ]
 
@@ -147,7 +151,7 @@ function Choose() {
           <h2 id="choose-title" className="display d-l">
             Which one?
           </h2>
-          <p className="lede">Herne Hill stays open into the evening for dinner and cocktails, Wednesday to Saturday. Archway is a daytime room of coffee, brunch and plants, with supper clubs after hours.</p>
+          <p className="lede">Herne Hill stays open into the evening for dinner and cocktails, {HH_DINNER_DAYS}. Archway is a daytime room of coffee, brunch and plants, with supper clubs after hours.</p>
         </div>
         <ul className="choose__rows">
           {CHOICES.map(([what, where, sub], i) => (
@@ -232,9 +236,9 @@ function Venues() {
 /* ---- parties at both, pinned to the wall ---------------------------- */
 
 const ROOMS: { name: PhotoName; caption: string; title: string; meta: string; site: SiteId; x: string; y: string; w: string; r: number; ar?: string }[] = [
-  { name: 'private-dining-room-mural', caption: 'Herne Hill, upstairs', title: 'The Private Dining Room', meta: 'Herne Hill · up to 20 seated', site: 'herne-hill', x: '0%', y: '6%', w: '31%', r: -3 },
-  { name: 'arched-roof-dining-room', caption: 'Herne Hill, the whole building', title: 'Exclusive hire', meta: 'Herne Hill · 35 seated, 100 standing', site: 'herne-hill', x: '35%', y: '0%', w: '30%', r: 2.5 },
-  { name: 'aw-window-at-night', caption: 'Archway, after hours', title: 'The whole restaurant', meta: 'Archway · 35 seated, 60 standing', site: 'archway', x: '68%', y: '10%', w: '32%', r: -2, ar: '4 / 3.6' },
+  { name: HH_SMALL.photo, caption: 'Herne Hill, upstairs', title: HH_SMALL.name, meta: `Herne Hill · ${hhSeats(HH_SMALL)}`, site: 'herne-hill', x: '0%', y: '6%', w: '31%', r: -3 },
+  { name: HH_LARGE.photo, caption: 'Herne Hill, the whole building', title: 'Exclusive hire', meta: `Herne Hill · ${hhSeats(HH_LARGE).replace(' or ', ', ')}`, site: 'herne-hill', x: '35%', y: '0%', w: '30%', r: 2.5 },
+  { name: AW_ROOM.photo, caption: 'Archway, after hours', title: AW_ROOM.name.replace(/^the /, 'The '), meta: `Archway · ${AW_SEATS.replace(' or ', ', ')}`, site: 'archway', x: '68%', y: '10%', w: '32%', r: -2, ar: '4 / 3.6' },
 ]
 
 function Parties() {
@@ -265,9 +269,24 @@ function Parties() {
           ))}
         </ul>
         <div className="parties__contacts">
-          <p>
-            Every enquiry goes to Josh, at <a className="text-link" href={`mailto:${aw.hireEmail}`}>{aw.hireEmail}</a>: say which restaurant you’d like.
-          </p>
+          {hh.hireEmail === aw.hireEmail ? (
+            <p>
+              Every enquiry goes to {aw.hireContact}, at{' '}
+              <a className="text-link" href={`mailto:${aw.hireEmail}`}>
+                {aw.hireEmail}
+              </a>
+              : say which restaurant you’d like.
+            </p>
+          ) : (
+            <>
+              <p>
+                Herne Hill: <a className="text-link" href={hhHireMailto}>{hh.hireEmail}</a>
+              </p>
+              <p>
+                Archway: <a className="text-link" href={awHireMailto}>{aw.hireEmail}</a>
+              </p>
+            </>
+          )}
         </div>
       </div>
     </section>

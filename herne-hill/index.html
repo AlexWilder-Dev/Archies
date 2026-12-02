@@ -41,9 +41,10 @@
           var p = {}
           new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
             .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value })
-          var late = ['Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday) > -1
+          // the prerender fills these in from the dinner days and time in the content
+          var late = /*days*/['Wed', 'Thu', 'Fri', 'Sat']/*days*/.indexOf(p.weekday) > -1
           var mins = Number(p.hour) * 60 + Number(p.minute)
-          document.documentElement.dataset.mode = late && mins >= 1050 ? 'evening' : 'day'
+          document.documentElement.dataset.mode = late && mins >= /*from*/1050/*from*/ ? 'evening' : 'day'
         } catch (e) {}
       })()
     </script>

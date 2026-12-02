@@ -7,8 +7,10 @@ import { AMono, Pinned } from '../../shared/Marks'
 import { Photo } from '../../shared/Photo'
 import { HOURS_ROWS, openStatus } from '../data/hours'
 import type { PhotoName } from '../../shared/media'
-import { findItem } from '../data/menu'
-import { site } from '../data/site'
+import { findItem, itemPrice } from '../data/menu'
+import { DINNER_DAYS_TEXT, DINNER_FROM, DINNER_TIMES, FEAST_COUNT, FEAST_PRICES, FEAST_SEASON, FIRST_TABLE_NOTE, LARGE, LATE_CLOSE, LUNCH_FROM, MARKET, MARKET_DAYS, OPEN_FROM, SMALL, USUALLY, hireDays, seats } from '../data/facts'
+import { hireMailto, site } from '../data/site'
+import { numberWord, weekday } from '../../shared/content'
 import { useLive } from '../../shared/clock'
 import { useMode, type Mode } from '../lib/mode'
 
@@ -38,7 +40,7 @@ function Hero() {
   const h = HERO[mode]
   const live = useLive()
   // the prerendered page gives the hours; the visitor's browser says whether it's open now
-  const status = live ? openStatus(now) : { open: false, label: 'Open every day', detail: 'from 9am' }
+  const status = live ? openStatus(now) : USUALLY
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__media">
@@ -92,47 +94,56 @@ function Hero() {
 interface Row {
   id: string
   name: string
-  price: string
+  /** for dishes priced by size, the one to show */
+  size?: string
   photo?: PhotoName
   caption?: string
 }
 
+/** the price as printed on the menu, so the board always matches it */
+function rowPrice(r: Row) {
+  const item = findItem(r.id)
+  if (!item) return null
+  if (r.size) return item.prices?.find((p) => p.label === r.size)?.price ?? itemPrice(item)
+  return itemPrice(item)
+}
+
 const BOARD: Record<Mode, { label: string; photo: PhotoName; caption: string; rows: Row[]; book: string; bookLabel: string; menu: string; menuLabel: string; note: string }> = {
   evening: {
-    label: 'Tonight · from 5:30pm',
+    label: `Tonight · from ${DINNER_FROM}`,
     photo: 'cocktail-tajin-pineapple',
     caption: 'From the bar',
     rows: [
-      { id: 'choclitos', name: 'Choclitos', price: '8.5', photo: 'choclitos-corn-ribs', caption: 'Choclitos: fried corn ribs, Tajín, lime' },
-      { id: 'pork-belly-tacos', name: 'Pork belly tacos', price: '12', photo: 'tacos-pickled-onion', caption: 'Tacos, from the lunch and dinner menu' },
-      { id: 'tuna-ceviche', name: 'Tuna ceviche', price: '11' },
-      { id: 'pollo-a-la-brasa', name: 'Pollo a la brasa', price: '19 | 35' },
-      { id: 'grilled-picanha', name: 'Picanha, 600g', price: '49', photo: 'steak-over-flames', caption: 'From the grill' },
-      { id: 'picante', name: 'Picante', price: '13', photo: 'cocktail-tajin-pineapple', caption: 'From the bar' },
+      { id: 'choclitos', name: 'Choclitos', photo: 'choclitos-corn-ribs', caption: 'Choclitos: fried corn ribs, Tajín, lime' },
+      { id: 'pork-belly-tacos', name: 'Pork belly tacos', photo: 'tacos-pickled-onion', caption: 'Tacos, from the lunch and dinner menu' },
+      { id: 'tuna-ceviche', name: 'Tuna ceviche' },
+      { id: 'pollo-a-la-brasa', name: 'Pollo a la brasa' },
+      { id: 'grilled-picanha', name: 'Picanha, 600g', size: '600g', photo: 'steak-over-flames', caption: 'From the grill' },
+      { id: 'picante', name: 'Picante', photo: 'cocktail-tajin-pineapple', caption: 'From the bar' },
     ],
     book: '/book/?service=dinner',
     bookLabel: 'Book dinner',
     menu: '/menu/dinner/',
     menuLabel: 'Dinner menu',
-    note: 'Dinner Wednesday to Saturday, 5:30–9:30pm. Open until 10pm.',
+    note: `Dinner ${DINNER_DAYS_TEXT}, ${DINNER_TIMES}. Open until ${LATE_CLOSE}.`,
   },
   day: {
-    label: 'Brunch · from 9am, 10am on Sundays',
+    label: `Brunch · from ${OPEN_FROM}${FIRST_TABLE_NOTE ? `, ${FIRST_TABLE_NOTE}` : ''}`,
     photo: 'eggs-green-red-salsa',
     caption: 'Eggs in green and red salsa, black beans, crumbled cheese',
     rows: [
-      { id: 'huevos-rancheros', name: 'Huevos rancheros', price: '13', photo: 'eggs-green-red-salsa', caption: 'Eggs in green and red salsa, black beans, crumbled cheese' },
-      { id: 'breakfast-burrito', name: 'Breakfast burrito', price: '14' },
-      { id: 'avocado-toast', name: 'Avocado toast', price: '11' },
-      { id: 'breakfast-bun', name: 'Archie’s breakfast bun', price: '10' },
-      { id: 'bloody-mary', name: 'Bloody Maria', price: '12', photo: 'brunch-eggs-bloody-mary', caption: 'Eggs in the pan, and a Bloody Maria' },
-      { id: 'flat-white', name: 'Flat white', price: '4' },
+      { id: 'huevos-rancheros', name: 'Huevos rancheros', photo: 'eggs-green-red-salsa', caption: 'Eggs in green and red salsa, black beans, crumbled cheese' },
+      { id: 'breakfast-burrito', name: 'Breakfast burrito' },
+      { id: 'avocado-toast', name: 'Avocado toast' },
+      { id: 'breakfast-bun', name: 'Archie’s breakfast bun' },
+      { id: 'bloody-mary', name: 'Bloody Maria', photo: 'brunch-eggs-bloody-mary', caption: 'Eggs in the pan, and a Bloody Maria' },
+      { id: 'flat-white', name: 'Flat white' },
     ],
     book: '/book/?service=brunch',
     bookLabel: 'Book brunch',
     menu: '/menu/brunch/',
     menuLabel: 'Brunch menu',
-    note: 'Lunch from 12pm · dinner Wednesday to Saturday, 5:30–9:30pm',
+    note: `Lunch from ${LUNCH_FROM} · dinner ${DINNER_DAYS_TEXT}, ${DINNER_TIMES}`,
   },
 }
 
@@ -160,11 +171,14 @@ function Board() {
             <ul className="board__rows" onMouseLeave={() => setHover(null)}>
               {b.rows.map((r, i) => {
                 const item = findItem(r.id)
+                const price = rowPrice(r)
+                // a dish taken off the menu drops off the board
+                if (!item || price === null) return null
                 return (
                   <motion.li key={r.id} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '0px 0px -10% 0px' }} transition={{ duration: 0.7, delay: i * 0.06, ease }}>
                     <Link to={`${b.menu}`} className={`board__row ${hover?.id === r.id ? 'is-on' : ''}`} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}>
                       <span className="board__name display">{r.name}</span>
-                      <span className="board__price">{r.price}</span>
+                      <span className="board__price">{price}</span>
                       {item?.desc && <span className="board__desc">{item.desc}</span>}
                     </Link>
                   </motion.li>
@@ -259,10 +273,12 @@ function Wall() {
 
 /* ---- feasting and private hire, in the arch ------------------------- */
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 const WINDOWS = [
-  { photo: 'private-dining-room-mural' as PhotoName, title: 'Private Dining Room', meta: 'Up to 20 seated · Tuesday to Sunday', to: '/private-hire/', scrollTo: 'pdr' },
-  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: '£55pp and £65pp, for private hire', to: '/menu/feasting/', tall: true },
-  { photo: 'arched-roof-dining-room' as PhotoName, title: 'The whole building', meta: '35 seated or 100 standing, with DJ and sound system', to: '/private-hire/', scrollTo: 'exclusive' },
+  { photo: SMALL.photo, title: SMALL.name.replace(/^The /, ''), meta: `${cap(seats(SMALL))} · ${hireDays(SMALL.id)}`, to: '/private-hire/', scrollTo: SMALL.id },
+  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
+  { photo: LARGE.photo, title: 'The whole building', meta: `${cap(seats(LARGE))}, with DJ and sound system`, to: '/private-hire/', scrollTo: LARGE.id },
 ]
 
 function FeastHire() {
@@ -274,7 +290,9 @@ function FeastHire() {
         <h2 id="feasthire-title" className="print feasthire__title">
           Feasting &amp; private hire
         </h2>
-        <p className="feasthire__intro">Two autumn feasting menus, brought to the middle of the table, for private hire: the dining room upstairs for up to 20, or the whole building for 35 seated and 100 standing.</p>
+        <p className="feasthire__intro">
+          {numberWord(FEAST_COUNT)} {FEAST_SEASON} feasting menus, brought to the middle of the table, for private hire: the dining room upstairs for up to {SMALL.limits.seated}, or the whole building for {seats(LARGE).replace(' or ', ' and ')}.
+        </p>
         <div className="windows">
           {WINDOWS.map((w, i) => (
             <motion.div key={w.title} className={`window ${w.tall ? 'window--tall' : ''}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease }}>
@@ -297,7 +315,10 @@ function FeastHire() {
           </Link>
         </div>
         <p className="feasthire__email">
-          Every enquiry goes to Josh: <a className="text-link" href={`mailto:${site.hireEmail}?subject=${encodeURIComponent('Hire Enquiry - Herne Hill')}`}>{site.hireEmail}</a>
+          Every enquiry goes to {site.hireContact}:{' '}
+          <a className="text-link" href={hireMailto}>
+            {site.hireEmail}
+          </a>
         </p>
       </motion.div>
     </section>
@@ -308,11 +329,13 @@ function FeastHire() {
 
 function FindUs() {
   const { now } = useMode()
-  const sunday = now.weekday === 0
+  const live = useLive()
+  // the prerendered page doesn't know what day the visitor reads it
+  const marketToday = live && now.weekday === weekday(MARKET.day)
   const rows: [string, string][] = [
     ['Herne Hill station', 'a minute’s walk'],
     ['Brockwell Park', 'across the road'],
-    [site.market.name, sunday ? 'on today, 10am–4pm' : 'Sundays, 10am–4pm'],
+    [MARKET.name, marketToday ? `on today, ${MARKET.hours}` : `${MARKET_DAYS}, ${MARKET.hours}`],
   ]
   return (
     <section className="findus g-cream" id="find-us" aria-labelledby="find-title">
@@ -320,14 +343,14 @@ function FindUs() {
         <div className="findus__text">
           <p className="label">Find us</p>
           <h2 id="find-title" className="display d-l">
-            319–321 Railton Road
+            {site.address.twoLines[0]}
           </h2>
-          <p className="findus__addr">Herne Hill, London SE24 0JN</p>
+          <p className="findus__addr">{site.address.twoLines[1]}</p>
           <ul className="findus__rows">
             {rows.map(([k, v]) => (
               <li key={k}>
                 <span>{k}</span>
-                <span className={k === site.market.name && sunday ? 'is-today' : ''}>{v}</span>
+                <span className={k === MARKET.name && marketToday ? 'is-today' : ''}>{v}</span>
               </li>
             ))}
           </ul>
@@ -340,7 +363,10 @@ function FindUs() {
               </li>
             ))}
           </ul>
-          <p className="small muted">Brunch from 9am (10am on Sundays), lunch from 12pm, dinner Wednesday to Saturday 5:30–9:30pm.</p>
+          <p className="small muted">
+            Brunch from {OPEN_FROM}
+            {FIRST_TABLE_NOTE ? ` (${FIRST_TABLE_NOTE})` : ''}, lunch from {LUNCH_FROM}, dinner {DINNER_DAYS_TEXT} {DINNER_TIMES}.
+          </p>
           <div className="actions">
             <a className="btn btn--ink" href={site.maps} target="_blank" rel="noreferrer">
               Directions
@@ -354,7 +380,7 @@ function FindUs() {
           <div className="arch findus__arch g-paper">
             <AMono />
             <p className="label findus__dome">A minute from the station</p>
-            <WalkMap sunday={sunday} />
+            <WalkMap sunday={marketToday} />
           </div>
           <Pinned name="shopfront-railton-road" caption="On the corner, at dusk" r={5} className="findus__pin" ar="4 / 5" sizes="(max-width: 900px) 40vw, 220px" />
         </div>

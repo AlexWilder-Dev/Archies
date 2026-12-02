@@ -4,8 +4,9 @@ import { Enquiry } from '../../shared/Enquiry'
 import { AMono, Pinned } from '../../shared/Marks'
 import { Photo } from '../../shared/Photo'
 import { HangingPlant } from '../components/HangingPlant'
-import { ENQUIRY, FACTS, OCCASIONS } from '../data/hire'
-import { site } from '../data/site'
+import { SEATED, SEATS, STANDING } from '../data/facts'
+import { ENQUIRY, FACTS, OCCASIONS, ROOM_BLURB } from '../data/hire'
+import { hireMailto, site } from '../data/site'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -23,22 +24,22 @@ export function PrivateHire() {
             <h1 id="hire-title" className="display d-xl">
               The room is yours
             </h1>
-            <p className="lede">Our cosy, plant-filled restaurant on Highgate Hill, for weddings, birthdays, supper clubs, office Christmas dinners or a simple get-together with friends.</p>
+            <p className="lede">{ROOM_BLURB}</p>
             <dl className="hire-facts">
               <div>
                 <dt>Seated</dt>
-                <dd>Up to 35 for dinner</dd>
+                <dd>Up to {SEATED} for dinner</dd>
               </div>
               <div>
                 <dt>Standing</dt>
-                <dd>Up to 60 for drinks</dd>
+                <dd>Up to {STANDING} for drinks</dd>
               </div>
             </dl>
             <div className="actions">
               <button type="button" className="btn" onClick={enquire}>
                 Make an enquiry
               </button>
-              <a className="link" href={`mailto:${site.hireEmail}?subject=${encodeURIComponent('Hire Enquiry - Archway')}`}>
+              <a className="link" href={hireMailto}>
                 {site.hireEmail}
               </a>
             </div>
@@ -64,7 +65,7 @@ export function PrivateHire() {
             <Photo name="aw-dining-room-hanging-plants" shape="none" sizes="(max-width: 900px) 90vw, 560px" />
           </div>
           <dl className="space__specs aw-room__specs">
-            {FACTS.map(([k, v]) => (
+            {[['Guests', `Up to ${SEATS}`] as [string, string], ...FACTS].map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
                 <dd>{v}</dd>
@@ -82,7 +83,7 @@ export function PrivateHire() {
           <button type="button" className="btn btn--ink" onClick={enquire}>
             Enquire about the room
           </button>
-          <p className="small muted aw-room__note">The minimum spend for exclusive hire varies by the day of the week. Josh will send pricing for your date.</p>
+          <p className="small muted aw-room__note">The minimum spend for exclusive hire varies by the day of the week. {site.hireContact} will send pricing for your date.</p>
         </motion.div>
       </section>
 
@@ -116,8 +117,8 @@ export function PrivateHire() {
             <h2 id="enquire-title" className="display d-l">
               Tell us about your party
             </h2>
-            <p className="enquire__intro">Six short questions, and Josh will come back to you with menus, timings and pricing.</p>
-            <a className="link" href={`mailto:${site.hireEmail}`}>
+            <p className="enquire__intro">Six short questions, and {site.hireContact} will come back to you with menus, timings and pricing.</p>
+            <a className="link" href={hireMailto}>
               {site.hireEmail}
             </a>
           </div>

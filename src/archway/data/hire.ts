@@ -1,50 +1,43 @@
+import { daysLabel, weekday } from '../../shared/content'
 import type { EnquiryConfig, HireSpace } from '../../shared/Enquiry'
-import type { Weekday } from '../../shared/time'
-import { site } from './site'
+import { VENUE } from './content'
 
-const EVERY_DAY: Weekday[] = [1, 2, 3, 4, 5, 6, 0]
+const HIRE = VENUE.hire
+const s = HIRE.spaces[0]
 
-// From the hire page of archieslondon.co.uk
 export const ROOM: HireSpace = {
-  id: 'restaurant',
-  name: 'The whole restaurant',
-  where: '36 Highgate Hill',
-  capacity: 'Up to 35 seated for dinner, or 60 standing for drinks',
-  availability: 'Monday to Sunday',
-  photo: 'aw-window-at-night',
-  sittings: [
-    { id: 'daytime', label: 'Daytime', days: EVERY_DAY, daysLabel: 'Mon–Sun' },
-    { id: 'evening', label: 'Evening', days: EVERY_DAY, daysLabel: 'Mon–Sun' },
-  ],
-  limits: { seated: 35, standing: 60 },
+  id: s.id,
+  name: s.name,
+  where: s.where,
+  capacity: s.capacity,
+  availability: s.availability,
+  photo: s.photo,
+  sittings: s.sittings.map((x) => ({ id: x.id, label: x.label, days: x.days.map(weekday), daysLabel: daysLabel(x.days, true) })),
+  limits: { seated: s.seated, ...(s.standing ? { standing: s.standing } : {}) },
 }
 
-export const FACTS: [string, string][] = [
-  ['Guests', 'Up to 35 seated for dinner, or 60 standing for drinks'],
-  ['When', 'Monday to Sunday'],
-  ['Included', 'A separate cocktail bar, a commercial kitchen and a music system'],
-  ['Pricing', 'A minimum spend for exclusive hire, which varies by the day of the week'],
-]
-
-export const OCCASIONS = ['Wedding', 'Birthday', 'Supper club', 'Office Christmas dinner', 'Get-together with friends', 'Something else'] as const
+export const ROOM_BLURB = s.blurb
+export const FACTS: [string, string][] = s.details.map((d) => [d.label, d.value])
+export const OCCASIONS = HIRE.occasions
 
 export const ENQUIRY: EnquiryConfig = {
-  venue: 'Archie’s Archway',
+  venue: VENUE.name.replace("'", '’'),
   spaces: [ROOM],
   occasions: OCCASIONS,
-  menus: [
-    { id: 'dinner', label: 'A sit-down dinner', detail: 'Up to 35 seated', pp: 0 },
-    { id: 'drinks', label: 'Drinks and a party', detail: 'Up to 60 standing, with the cocktail bar', pp: 0 },
-    { id: 'brunch', label: 'Brunch', detail: 'From the brunch menu', pp: 0 },
-    { id: 'supper-club', label: 'A supper club', detail: 'A set menu for the night', pp: 0 },
-    { id: 'unsure', label: 'Not sure yet', detail: 'Talk me through it', pp: 0 },
-  ],
-  menuFits: (id, _space, sitting) => (id === 'brunch' ? sitting === 'daytime' : true),
-  hireEmail: site.hireEmail,
-  contact: 'Josh',
-  spaceHint: '',
-  menuTitle: 'What sort of party?',
-  menuHint: 'Josh will come back with menus, and the minimum spend for your day.',
+  menus: HIRE.food.map((f) => ({ id: f.id, label: f.label, detail: f.detail, pp: 0 })),
+  menuFits: (id, space, sitting) => {
+    const f = HIRE.food.find((x) => x.id === id)
+    if (!f) return true
+    if (f.spaces?.length && !f.spaces.includes(space ?? '')) return false
+    if (f.sittings?.length && !f.sittings.includes(sitting ?? '')) return false
+    return true
+  },
+  hireEmail: HIRE.email,
+  subject: HIRE.subject,
+  contact: HIRE.contact,
+  spaceHint: HIRE.spaceHint,
+  menuTitle: HIRE.foodTitle,
+  menuHint: HIRE.foodHint,
   menusLink: { href: '/menu/', text: 'See the menus' },
-  startGuests: 20,
+  startGuests: Math.min(20, s.seated),
 }

@@ -4,11 +4,7 @@ import { MenuView, type Pin } from '../../shared/MenuView'
 import { partOfDay } from '../data/hours'
 import { DIET_LINE, MENUS } from '../data/menu'
 
-const SERVED: Record<string, string> = {
-  breakfast: '‘Til 3pm daily · all day brunch',
-  lunch: 'From twelve o’clock',
-  drinks: 'Coffee, juice, cocktails, beer and wine',
-}
+const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.served]))
 
 const PINS: Record<string, [Pin, Pin]> = {
   breakfast: [

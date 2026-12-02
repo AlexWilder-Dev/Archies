@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { MARKET } from '../data/facts'
 
 /* A plain line map, not to scale: out of Herne Hill station and a minute up
    Railton Road to the corner, with Brockwell Park over the road. */
@@ -9,7 +10,7 @@ export function WalkMap({ sunday }: { sunday: boolean }) {
       <title id="map-title">From Herne Hill station to Archie’s</title>
       <desc id="map-desc">
         Leave Herne Hill station and walk a minute up Railton Road to Archie’s at 319 to 321, on the corner, overlooking Brockwell Park.
-        {sunday ? ' Today Herne Hill Market is on Railton Road, 10am to 4pm.' : ''}
+        {sunday ? ` Today ${MARKET.name} is on Railton Road, ${MARKET.hours.replace('–', ' to ')}.` : ''}
       </desc>
 
       <defs>

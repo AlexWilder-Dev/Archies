@@ -46,6 +46,8 @@ export interface EnquiryConfig {
   /** which food options make sense for a space and sitting */
   menuFits?: (menuId: string, spaceId?: string, sittingId?: string) => boolean
   hireEmail: string
+  /** the email subject the restaurant asks for */
+  subject?: string
   /** who reads the enquiries */
   contact: string
   spaceHint: string
@@ -174,7 +176,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
           name={s.name.split(' ')[0]}
           space={space?.name ?? ''}
           date={s.date ? formatKey(s.date) : ''}
-          mailHref={`mailto:${c.hireEmail}?subject=${encodeURIComponent(`Private hire enquiry · ${c.venue.replace(/’/g, "'")}`)}&body=${mailBody}`}
+          mailHref={`mailto:${c.hireEmail}?subject=${encodeURIComponent(c.subject ?? `Private hire enquiry · ${c.venue.replace(/’/g, "'")}`)}&body=${mailBody}`}
           onReset={() => {
             setDone(false)
             setStep(STEPS[0].id)

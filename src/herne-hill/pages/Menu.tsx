@@ -1,11 +1,13 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useLive } from '../../shared/clock'
 import { MenuView, type Pin } from '../../shared/MenuView'
+import { FEAST_PRICES } from '../data/facts'
 import { SERVICE } from '../data/hours'
 import { DIET_LINE, FEASTS, MENUS, SERVICE_NOTE } from '../data/menu'
 import { useMode } from '../lib/mode'
 
-const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.served]))
+// the feasting tab gives both prices beside where they're served
+const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.feasts ? `${m.served} · ${FEAST_PRICES}` : m.served]))
 
 /* prints pinned either side of the menu on wide screens */
 const PINS: Record<string, [Pin, Pin]> = {

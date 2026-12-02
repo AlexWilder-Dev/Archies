@@ -2,13 +2,14 @@ import { useNow } from '../../shared/clock'
 import { Logo } from '../../shared/Logo'
 import { SiteHeader } from '../../shared/SiteHeader'
 import { sitePath } from '../../shared/sites'
+import { SEATS } from '../data/facts'
 import { HOURS_ROWS, openStatus } from '../data/hours'
 import { site } from '../data/site'
 
 const NAV = [
   { to: '/menu/', label: 'Menus', hint: 'Breakfast · lunch · drinks' },
-  { to: '/private-hire/', label: 'Private hire', hint: 'Up to 35 seated · 60 standing' },
-  { to: '/', label: 'Find us', hint: 'A few minutes from Archway station', scrollTo: 'find-us' },
+  { to: '/private-hire/', label: 'Private hire', hint: `Up to ${SEATS.replace(' or ', ' · ')}` },
+  { to: '/', label: 'Find us', hint: site.nearby, scrollTo: 'find-us' },
 ]
 
 /* The bar wears the colour of the page: plaster, the menu green, the chalkboard. */

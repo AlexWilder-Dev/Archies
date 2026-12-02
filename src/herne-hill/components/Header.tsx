@@ -1,6 +1,7 @@
 import { Logo } from '../../shared/Logo'
 import { SiteHeader } from '../../shared/SiteHeader'
 import { sitePath } from '../../shared/sites'
+import { LARGE, SMALL } from '../data/facts'
 import { HOURS_ROWS, openStatus } from '../data/hours'
 import { site } from '../data/site'
 import { useMode, type Mode } from '../lib/mode'
@@ -8,8 +9,8 @@ import { ModeToggle } from './ModeToggle'
 
 const NAV = [
   { to: '/menu/', label: 'Menus', hint: 'Brunch · lunch · dinner · drinks · kids' },
-  { to: '/private-hire/', label: 'Private hire', hint: 'Up to 20 upstairs · 100 in the building' },
-  { to: '/', label: 'Find us', hint: 'A minute from Herne Hill station', scrollTo: 'find-us' },
+  { to: '/private-hire/', label: 'Private hire', hint: `Up to ${SMALL.limits.seated} upstairs · ${LARGE.limits.standing ?? LARGE.limits.seated} in the building` },
+  { to: '/', label: 'Find us', hint: site.nearby, scrollTo: 'find-us' },
 ]
 
 /* The bar takes the colour of whatever the page opens on. */

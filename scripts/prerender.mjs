@@ -18,7 +18,10 @@ for (const site of ssr.sites) {
   if (!tpl.includes('<!--meta-->') || !tpl.includes('<!--app-->')) throw new Error('template markers missing in ' + tplPath)
   for (const page of site.pages) {
     const app = ssr.render(site.id, page.path)
-    const html = tpl.replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, ssr.head(site.id, page.path)).replace('<!--app-->', app)
+    const html = tpl
+      .replace(/\/\*days\*\/.*?\/\*days\*\//, JSON.stringify(ssr.evening.days))
+      .replace(/\/\*from\*\/.*?\/\*from\*\//, String(ssr.evening.from))
+      .replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, ssr.head(site.id, page.path)).replace('<!--app-->', app)
     const out = path.join(DIST, site.folder, page.path, 'index.html')
     await mkdir(path.dirname(out), { recursive: true })
     await writeFile(out, html)

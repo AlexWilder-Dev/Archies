@@ -1,27 +1,37 @@
 import { siteUrl } from '../../shared/sites'
+import { VENUE } from './content'
 
 export const SITE_URL = siteUrl('archway')
 
-// From archieslondon.co.uk and the photographs of the shopfront.
+const a = VENUE.address
+
 export const site = {
-  name: "Archie's Archway",
+  name: VENUE.name,
+  tagline: VENUE.tagline,
   address: {
-    line1: '36 Highgate Hill',
-    town: 'London',
-    postcode: 'N19 5NL',
-    oneLine: '36 Highgate Hill, London N19 5NL',
+    line1: a.street,
+    town: a.town,
+    postcode: a.postcode,
+    oneLine: `${a.street}, ${a.town} ${a.postcode}`,
+    twoLines: [a.street, `${a.locality}, ${a.town} ${a.postcode}`] as [string, string],
   },
-  corner: 'Waterlow Road',
-  phone: '0203 601 3830',
-  tel: '+442036013830',
-  email: 'hello@archieslondon.co.uk',
-  hireEmail: 'josh@archieslondon.co.uk',
-  instagram: 'https://www.instagram.com/archiesldn/',
-  instagramHandle: '@archiesldn',
-  facebook: 'https://www.facebook.com/ArchiesArchway/',
-  giftCards: 'https://app.squareup.com/gift/MLYENFKC28F78/order',
-  orders: 'https://order.storekit.com/archie-s/menu',
-  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Archie's 36 Highgate Hill London N19 5NL"),
+  corner: VENUE.corner ?? '',
+  nearby: VENUE.nearby,
+  phone: VENUE.phone ?? '',
+  // 0203 601 3830 → +442036013830
+  tel: (VENUE.phone ?? '').replace(/\s/g, '').replace(/^0/, '+44'),
+  email: VENUE.email,
+  hireEmail: VENUE.hire.email,
+  hireContact: VENUE.hire.contact,
+  hireSubject: VENUE.hire.subject,
+  instagram: VENUE.links.instagram,
+  instagramHandle: VENUE.links.instagramHandle,
+  facebook: VENUE.links.facebook,
+  giftCards: VENUE.links.giftCards,
+  orders: VENUE.links.orders ?? '',
+  maps: VENUE.links.maps,
   // their own words, from the home page
-  doings: ['Drink coffee', 'Eat brunch', 'Meet your friends', 'Read a book', 'Get some work done'],
-} as const
+  doings: VENUE.doings ?? [],
+}
+
+export const hireMailto = `mailto:${site.hireEmail}?subject=${encodeURIComponent(site.hireSubject)}`

@@ -12,7 +12,9 @@ import * as herneHillSeo from './herne-hill/seo'
 import { App as HubApp } from './hub/App'
 import { PAGES as HUB_PAGES } from './hub/pages'
 import * as hubSeo from './hub/seo'
+import { DINNER_DAYS, SERVICE } from './herne-hill/data/hours'
 import { headTags } from './shared/head'
+import { DAY_SHORT } from './shared/time'
 import type { PageMeta } from './shared/page'
 import { basename, sitePath, siteUrl, ORIGIN, BASE, SITES, type SiteId } from './shared/sites'
 
@@ -28,6 +30,9 @@ const LIST: Site[] = [
   { id: 'herne-hill', App: HerneHillApp, pages: HERNE_HILL_PAGES, seo: herneHillSeo },
   { id: 'archway', App: ArchwayApp, pages: ARCHWAY_PAGES, seo: archwaySeo },
 ]
+
+/** Herne Hill's evening rule, for the early script in its page template */
+export const evening = { days: DINNER_DAYS.map((d) => DAY_SHORT[d]), from: SERVICE.eveningFrom }
 
 export const sites = LIST.map((s) => ({ id: s.id, folder: SITES[s.id].folder, pages: s.pages }))
 export { ORIGIN, BASE }

@@ -10,9 +10,15 @@ import { statusText } from '../../shared/time'
 import { arrowKeys } from '../../shared/a11y'
 import { HangingPlant } from '../components/HangingPlant'
 import { HillMap } from '../components/HillMap'
-import { HOURS_ROWS, openStatus, partOfDay } from '../data/hours'
+import { BREAKFAST_SERVED, LUNCH_SERVED, SEATS, USUALLY } from '../data/facts'
+import { ROOM } from '../data/hire'
+import { HOURS_NOTE, HOURS_ROWS, openStatus, partOfDay } from '../data/hours'
 import { findItem } from '../data/menu'
-import { site } from '../data/site'
+import { itemPrice } from '../../shared/menu'
+import { VENUE } from '../data/content'
+import { hireMailto, site } from '../data/site'
+
+const VENUE_AREA = VENUE.area
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -33,7 +39,7 @@ export function Home() {
 function Hero() {
   const now = useNow()
   const live = useLive()
-  const status = live ? openStatus(now) : { open: false, label: 'Open seven days a week', detail: 'from 8am on weekdays' }
+  const status = live ? openStatus(now) : USUALLY
   const [i, setI] = useState(0)
   useEffect(() => {
     const id = window.setInterval(() => setI((n) => (n + 1) % site.doings.length), 2600)
@@ -62,7 +68,9 @@ function Hero() {
               <span>{statusText(status)}</span>
             </p>
           </div>
-          <p className="hero__where sign">36 Highgate Hill · Archway N19</p>
+          <p className="hero__where sign">
+            {site.address.line1} · {VENUE_AREA} {site.address.postcode.split(' ')[0]}
+          </p>
         </motion.div>
         <h1 id="hero-title" className="hero__mark">
           <span className="sr-only">Archie’s Archway: brunch, coffee and plants on Highgate Hill</span>
@@ -80,7 +88,6 @@ function Hero() {
 interface Row {
   id: string
   name: string
-  price: string
   photo?: PhotoName
   caption?: string
 }
@@ -90,34 +97,34 @@ type Board = 'morning' | 'lunch' | 'coffee'
 const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: PhotoName; caption: string; menu: string; rows: Row[] }> = {
   morning: {
     tab: 'Morning',
-    title: 'all day brunch, ’til 3pm',
+    title: `all day brunch, ${BREAKFAST_SERVED}`,
     note: 'Breakfast buns, breakfast plates, sides and a kids’ menu on the full menu.',
     photo: 'aw-bar-chalkboards-plants',
     caption: 'The counter, and the chalkboards',
     menu: '/menu/breakfast/',
     rows: [
-      { id: 'turkish-eggs', name: 'turkish eggs', price: '12.5' },
-      { id: 'huevos-rancheros', name: 'huevos rancheros', price: '13.5' },
-      { id: 'avocado-toast', name: 'avocado toast', price: '10.5', photo: 'aw-brunch-spread-overhead', caption: 'Brunch for the table' },
-      { id: 'french-toast', name: 'crumble french toast', price: '13.0' },
-      { id: 'champions', name: 'breakfast of champions', price: '15.8' },
-      { id: 'bloody-mary', name: 'bloody mary', price: '12.0', photo: 'aw-brunch-table-bloody-mary', caption: 'A Bloody Mary with brunch' },
+      { id: 'turkish-eggs', name: 'turkish eggs' },
+      { id: 'huevos-rancheros', name: 'huevos rancheros' },
+      { id: 'avocado-toast', name: 'avocado toast', photo: 'aw-brunch-spread-overhead', caption: 'Brunch for the table' },
+      { id: 'french-toast', name: 'crumble french toast' },
+      { id: 'champions', name: 'breakfast of champions' },
+      { id: 'bloody-mary', name: 'bloody mary', photo: 'aw-brunch-table-bloody-mary', caption: 'A Bloody Mary with brunch' },
     ],
   },
   lunch: {
     tab: 'Lunch',
-    title: 'from twelve o’clock',
+    title: LUNCH_SERVED,
     note: 'Burritos, salads and sweets on the full lunch menu.',
     photo: 'aw-burger-yellow-wall',
     caption: 'Lunch, against the yellow wall',
     menu: '/menu/lunch/',
     rows: [
-      { id: 'smash-burger', name: 'cheese smash burger', price: '12.5', photo: 'aw-burger-yellow-wall', caption: 'Lunch, against the yellow wall' },
-      { id: 'steak-club', name: 'steak club sandwich', price: '15.5' },
-      { id: 'vietnamese-salad', name: 'vietnamese salad', price: '12.5', photo: 'aw-salad-crispy-shallots', caption: 'A salad with crispy shallots' },
-      { id: 'halloumi-salad', name: 'hot honey halloumi', price: '13.5' },
-      { id: 'cheesecake', name: 'basque cheesecake', price: '7.5', photo: 'aw-basque-cheesecake', caption: 'Burnt Basque cheesecake' },
-      { id: 'aperol-spritz', name: 'aperol spritz', price: '11.0', photo: 'aw-spritzes-on-the-bar', caption: 'Spritzes on the bar' },
+      { id: 'smash-burger', name: 'cheese smash burger', photo: 'aw-burger-yellow-wall', caption: 'Lunch, against the yellow wall' },
+      { id: 'steak-club', name: 'steak club sandwich' },
+      { id: 'vietnamese-salad', name: 'vietnamese salad', photo: 'aw-salad-crispy-shallots', caption: 'A salad with crispy shallots' },
+      { id: 'halloumi-salad', name: 'hot honey halloumi' },
+      { id: 'cheesecake', name: 'basque cheesecake', photo: 'aw-basque-cheesecake', caption: 'Burnt Basque cheesecake' },
+      { id: 'aperol-spritz', name: 'aperol spritz', photo: 'aw-spritzes-on-the-bar', caption: 'Spritzes on the bar' },
     ],
   },
   coffee: {
@@ -128,12 +135,12 @@ const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: P
     caption: 'On the sofa',
     menu: '/menu/drinks/',
     rows: [
-      { id: 'double-espresso', name: 'double espresso', price: '3.4' },
-      { id: 'latte', name: 'latte', price: '4.2 | 4.5' },
-      { id: 'cappuccino', name: 'cappuccino', price: '4.2 | 4.5' },
-      { id: 'iced-matcha', name: 'iced matcha', price: '4.4' },
-      { id: 'chai', name: 'chai | dirty chai', price: '4.2 | 4.6' },
-      { id: 'clean-green', name: 'clean green juice', price: '6.0', photo: 'aw-brunch-for-two-tea', caption: 'Brunch for two, with a pot of tea' },
+      { id: 'double-espresso', name: 'double espresso' },
+      { id: 'latte', name: 'latte' },
+      { id: 'cappuccino', name: 'cappuccino' },
+      { id: 'iced-matcha', name: 'iced matcha' },
+      { id: 'chai', name: 'chai | dirty chai' },
+      { id: 'clean-green', name: 'clean green juice', photo: 'aw-brunch-for-two-tea', caption: 'Brunch for two, with a pot of tea' },
     ],
   },
 }
@@ -183,12 +190,14 @@ function Chalkboard() {
               <ul className="chalk__rows" onMouseLeave={() => setHover(null)}>
                 {b.rows.map((r, i) => {
                   const item = findItem(r.id)
+                  // prices come from the menu; a dish taken off it drops off the board
+                  if (!item) return null
                   return (
                     <motion.li key={r.id} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.05, ease }}>
                       <Link to={b.menu} className={`chalk__row ${hover?.id === r.id ? 'is-on' : ''}`} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}>
                         <span className="chalk__name">{r.name}</span>
                         <span className="chalk__dots" aria-hidden="true" />
-                        <span className="chalk__price">{r.price}</span>
+                        <span className="chalk__price">{itemPrice(item)}</span>
                         {item?.desc && <span className="chalk__desc">{item.desc}</span>}
                       </Link>
                     </motion.li>
@@ -262,7 +271,7 @@ function Gallery() {
 /* ---- supper clubs and private hire, in the arch ---------------------- */
 
 const WINDOWS = [
-  { photo: 'aw-window-at-night' as PhotoName, title: 'Private hire', meta: 'The whole restaurant, Monday to Sunday: 35 seated or 60 standing', to: '/private-hire/' },
+  { photo: 'aw-window-at-night' as PhotoName, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/' },
   { photo: 'aw-taco-night-candles' as PhotoName, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', tall: true, scrollTo: 'supper-clubs' },
   { photo: 'aw-spritzes-on-the-bar' as PhotoName, title: 'The cocktail bar', meta: 'A separate bar, a commercial kitchen and a music system', to: '/private-hire/' },
 ]
@@ -299,7 +308,10 @@ function AfterHours() {
           </a>
         </div>
         <p className="feasthire__email">
-          Every enquiry goes to Josh: <a className="text-link" href={`mailto:${site.hireEmail}`}>{site.hireEmail}</a>
+          Every enquiry goes to {site.hireContact}:{' '}
+          <a className="text-link" href={hireMailto}>
+            {site.hireEmail}
+          </a>
         </p>
       </motion.div>
     </section>
@@ -320,9 +332,9 @@ function FindUs() {
         <div className="findus__text">
           <p className="label">Find us</p>
           <h2 id="find-title" className="display d-l">
-            36 Highgate Hill
+            {site.address.twoLines[0]}
           </h2>
-          <p className="findus__addr">Archway, London N19 5NL</p>
+          <p className="findus__addr">{site.address.twoLines[1]}</p>
           <ul className="findus__rows">
             {rows.map(([k, v]) => (
               <li key={k}>
@@ -346,7 +358,9 @@ function FindUs() {
               </li>
             ))}
           </ul>
-          <p className="small muted">The kitchen closes an hour before closing. Breakfast and brunch until 3pm, lunch from twelve.</p>
+          <p className="small muted">
+            {HOURS_NOTE ? `${HOURS_NOTE}. ` : ''}Breakfast and brunch {BREAKFAST_SERVED}, lunch {LUNCH_SERVED}.
+          </p>
           <div className="actions">
             <a className="btn" href={site.maps} target="_blank" rel="noreferrer">
               Directions

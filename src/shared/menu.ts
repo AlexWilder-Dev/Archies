@@ -38,6 +38,8 @@ export interface Menu {
   sections: MenuSection[]
   footnote?: string
   food: boolean
+  /** this tab shows the feasting menus */
+  feasts?: boolean
 }
 
 export interface FeastMenu {

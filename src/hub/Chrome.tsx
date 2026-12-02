@@ -61,11 +61,15 @@ export function Footer() {
             <p className="label">The restaurants</p>
             <a className="footer__other" href={sitePath('herne-hill')}>
               <span className="footer__other-name">Archie’s Herne Hill</span>
-              <span className="footer__other-line">319–321 Railton Road, SE24</span>
+              <span className="footer__other-line">
+                {hh.address.line1}, {hh.address.postcode.split(' ')[0]}
+              </span>
             </a>
             <a className="footer__other" href={sitePath('archway')}>
               <span className="footer__other-name">Archie’s Archway</span>
-              <span className="footer__other-line">36 Highgate Hill, N19</span>
+              <span className="footer__other-line">
+                {aw.address.line1}, {aw.address.postcode.split(' ')[0]}
+              </span>
             </a>
           </div>
         </div>
@@ -74,9 +78,9 @@ export function Footer() {
           <div>
             <p className="label">Herne Hill</p>
             <address>
-              319–321 Railton Road
+              {hh.address.twoLines[0]}
               <br />
-              Herne Hill, London SE24 0JN
+              {hh.address.twoLines[1]}
             </address>
             {HH_HOURS.map((r) => (
               <p key={r.short} className="footer__row">
@@ -88,9 +92,9 @@ export function Footer() {
           <div>
             <p className="label">Archway</p>
             <address>
-              36 Highgate Hill
+              {aw.address.twoLines[0]}
               <br />
-              Archway, London N19 5NL
+              {aw.address.twoLines[1]}
             </address>
             {AW_HOURS.map((r) => (
               <p key={r.short} className="footer__row">
@@ -112,12 +116,14 @@ export function Footer() {
                 {aw.phone}
               </a>
             </p>
-            <p className="footer__soft">Private hire, both restaurants</p>
-            <p>
-              <a className="text-link" href={`mailto:${aw.hireEmail}`}>
-                {aw.hireEmail}
-              </a>
-            </p>
+            <p className="footer__soft">{hh.hireEmail === aw.hireEmail ? 'Private hire, both restaurants' : 'Private hire'}</p>
+            {[...new Set([hh.hireEmail, aw.hireEmail])].map((e) => (
+              <p key={e}>
+                <a className="text-link" href={`mailto:${e}`}>
+                  {e}
+                </a>
+              </p>
+            ))}
           </div>
           <div>
             <p className="label">Follow</p>

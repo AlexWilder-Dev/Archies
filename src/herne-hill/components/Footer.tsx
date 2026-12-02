@@ -1,4 +1,5 @@
 import { SiteFooter } from '../../shared/SiteFooter'
+import { DINNER_FROM, LUNCH_FROM } from '../data/facts'
 import { HOURS_ROWS } from '../data/hours'
 import { site } from '../data/site'
 
@@ -6,10 +7,10 @@ export function Footer() {
   return (
     <SiteFooter
       venue={site.name}
-      address={['319–321 Railton Road', 'Herne Hill, London SE24 0JN']}
+      address={site.address.twoLines}
       maps={site.maps}
       hours={HOURS_ROWS}
-      hoursNote="Lunch from 12pm · dinner from 5:30pm"
+      hoursNote={`Lunch from ${LUNCH_FROM} · dinner from ${DINNER_FROM}`}
       contact={
         <>
           <p>

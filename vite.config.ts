@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react'
 // restaurant in its own folder. Pages are prerendered after the build
 // (scripts/prerender.mjs), so every URL is a real page for search engines.
 const BASE = process.env.SITE_BASE ?? '/Archies/'
+// today in London, shared by the client and prerender builds
+const BUILD_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date())
 const SITES = ['herne-hill', 'archway']
 
 // In development, deep links inside a site load that site's page.
@@ -29,6 +31,7 @@ function siteFallback(): Plugin {
 export default defineConfig(({ isSsrBuild }) => ({
   base: BASE,
   appType: 'mpa',
+  define: { __BUILD_DAY__: JSON.stringify(process.env.BUILD_DAY ?? BUILD_DAY) },
   plugins: [react(), siteFallback()],
   build: {
     target: 'es2020',

@@ -1,29 +1,34 @@
 import { siteUrl } from '../../shared/sites'
+import { VENUE } from './content'
 
 export const SITE_URL = siteUrl('herne-hill')
 
+const a = VENUE.address
+
 export const site = {
-  name: "Archie's Herne Hill",
+  name: VENUE.name,
   short: "Archie's",
-  tagline: 'All-day Latin American dining',
+  tagline: VENUE.tagline,
   address: {
-    line1: '319–321 Railton Road',
-    town: 'London',
-    postcode: 'SE24 0JN',
-    oneLine: '319–321 Railton Road, London SE24 0JN',
+    line1: a.street,
+    town: a.town,
+    postcode: a.postcode,
+    oneLine: `${a.street}, ${a.town} ${a.postcode}`,
+    twoLines: [a.street, `${a.locality}, ${a.town} ${a.postcode}`] as [string, string],
   },
-  email: 'hello@archieslondon.co.uk',
-  // the hire page asks you to say it's Herne Hill you're interested in
-  hireEmail: 'josh@archieslondon.co.uk',
-  instagram: 'https://instagram.com/archies_hernehill',
-  instagramHandle: '@archies_hernehill',
-  facebook: 'https://facebook.com/profile.php?id=61570097670322',
-  giftCards: 'https://app.squareup.com/gift/MLYENFKC28F78/order',
-  maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Archie's 319-321 Railton Road London SE24 0JN"),
-  press: {
-    quote: 'For brunch: Archie’s',
-    source: 'Country & Town House',
-    context: 'Local guide to Herne Hill',
-  },
-  market: { name: 'Herne Hill Market', where: 'Railton Road', when: 'Sundays, 10am–4pm' },
-} as const
+  nearby: VENUE.nearby,
+  email: VENUE.email,
+  hireEmail: VENUE.hire.email,
+  hireContact: VENUE.hire.contact,
+  hireSubject: VENUE.hire.subject,
+  instagram: VENUE.links.instagram,
+  instagramHandle: VENUE.links.instagramHandle,
+  facebook: VENUE.links.facebook,
+  giftCards: VENUE.links.giftCards,
+  maps: VENUE.links.maps,
+  press: VENUE.press!,
+  market: VENUE.market!,
+}
+
+/** mailto: for a hire enquiry, with the subject line the restaurant asks for */
+export const hireMailto = `mailto:${site.hireEmail}?subject=${encodeURIComponent(site.hireSubject)}`

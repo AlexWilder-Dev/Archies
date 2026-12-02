@@ -4,8 +4,10 @@
 
 export type SiteId = 'hub' | 'herne-hill' | 'archway'
 
-export const ORIGIN: string = import.meta.env.VITE_ORIGIN || 'https://alexwilder-dev.github.io'
-export const BASE: string = import.meta.env.BASE_URL // e.g. /Archies/
+// import.meta.env exists in the Vite build; plain Node scripts get the defaults
+const env: Record<string, string | undefined> = import.meta.env ?? {}
+export const ORIGIN: string = env.VITE_ORIGIN || 'https://alexwilder-dev.github.io'
+export const BASE: string = env.BASE_URL || '/Archies/' // e.g. /Archies/
 
 export const SITES: Record<SiteId, { name: string; folder: string }> = {
   hub: { name: 'Archie’s', folder: '' },
