@@ -1,0 +1,90 @@
+# Launch to-do
+
+Everything between the demo and the live site at archieslondon.co.uk. Tick items off as they're done.
+
+**Who:** **You**: you, or the client through you · **Dev**: changes to this project.
+
+## Decided
+
+- archieslondon.co.uk is overwritten with the new site: main site at `/`, Herne Hill at `/herne-hill/`, Archway at `/archway/`.
+- The old Herne Hill site (Wix, archieshernehill.co.uk) is taken down, with no redirects from it. The new Herne Hill pages stay.
+- Hosting: Netlify, most likely, pointed at the current domain.
+- Booking stays with SevenRooms. It connects through their API if access is granted, and links to SevenRooms' own booking page if not.
+- Hire enquiries go by email to Josh. Neither current site has a form; both just say "email Josh".
+
+## 1. Answers and logins to collect (You)
+
+- [ ] **Herne Hill:** confirm it's only the old website going and the restaurant is staying.
+- [ ] **SevenRooms:** ask the account manager for API access for both venues. They issue a client ID and secret for the venue group. Ask what it costs and how long it takes.
+- [ ] **SevenRooms:** does Herne Hill have its own SevenRooms venue? Its current site takes bookings through Wix's own "book online" page. If it has one, get its booking page link.
+- [ ] **Domain:** who holds the login for archieslondon.co.uk (where it was bought, and the DNS settings)?
+- [ ] **Domain:** where is archieslondon.co.uk's email hosted (Google Workspace, Microsoft 365, the web host)? hello@ and josh@ must keep working through the switch.
+- [ ] **Newsletter:** get the Mailchimp login, or an invite. The current site signs people up to a Mailchimp list. Should both restaurants share that one list?
+- [ ] **Privacy page:** the company's legal name and registered address, and its ICO registration number if it has one.
+- [ ] **Netlify:** create the account and connect this GitHub repository.
+- [ ] **Sanity (content editing):** create the account and invite whoever at Archie's will edit menus, hours and events. Setup steps are in the README.
+- [ ] **Content sign-off:** someone at Archie's checks hours, menus and prices, hire details, email addresses and photos against how things really are now.
+
+## 2. Building (Dev)
+
+- [ ] **Production build:** build for archieslondon.co.uk at the root (`SITE_BASE=/`, `VITE_ORIGIN=https://archieslondon.co.uk`) and re-run every check: pages, links, accessibility and speed. This catches anything still assuming `/Archies/`.
+- [ ] **Netlify setup:** build settings, plus caching so returning visitors load from their browser, plus security headers.
+- [ ] **Old addresses:** send archieslondon.co.uk's current pages to their new homes, so links in Google, Instagram bios and elsewhere keep working:
+  - `/hire/` → `/archway/private-hire/`
+  - `/menus/` → `/archway/menu/`
+  - `/bookings/` → `/archway/book/`
+  - `/events/` → events on the main site
+  - `/contact/` → the main site's contact details
+  - `/iframe-test/` → `/`
+  - (`/careers/` already matches.)
+- [ ] **Booking:** waiting on SevenRooms.
+  - With API access: live tables and times in the site's own design, through a small server function that keeps the SevenRooms credentials off the page.
+  - Without: the site's booking page hands guests to SevenRooms' own page, carrying over date, time and party size where SevenRooms accepts them.
+  - Either way, the "This is a demo" note goes.
+- [ ] **Hire enquiry form:** each enquiry is emailed to Josh through Netlify's form handling, with spam filtering. The email link stays as a backup. Herne Hill and Archway each have the form.
+- [ ] **Newsletter:** signups go to their Mailchimp list. Switched on in the live build only, so testing never adds fake subscribers.
+- [ ] **Privacy policy page:** required under UK GDPR once the site collects emails and enquiries. I'll draft it with blanks for the company details, they approve it, and it gets linked from every footer.
+- [ ] **Visitor stats:** without cookies, so no cookie banner is needed. Use Netlify's own analytics or Plausible; check costs first.
+- [ ] **README:** rewrite it from "demo" to "the live site": how to edit content, and who to call for what.
+
+## 3. Launch day (You, with Dev)
+
+- [ ] **Before touching DNS,** screenshot or export every DNS record for archieslondon.co.uk. Mail records (MX, SPF, DKIM) must come through unchanged, or email stops.
+- [ ] **Add the domain in Netlify.** Point the website records at Netlify and leave the mail records alone. Netlify sets up HTTPS itself; check the padlock shows.
+- [ ] **Keep the old hosting:** don't cancel the WordPress hosting or Wix until the new site is live, email works, and everything below is checked.
+- [ ] **Checks on the live domain:**
+  - [ ] Every page opens, on a phone and a computer.
+  - [ ] Booking reaches SevenRooms with the right restaurant, date, time and party size.
+  - [ ] An Archway order reaches Storekit's checkout with the basket and pickup time.
+  - [ ] A test hire enquiry arrives in Josh's inbox.
+  - [ ] A test newsletter signup appears in Mailchimp.
+  - [ ] An email to hello@ still arrives.
+  - [ ] The old addresses (`/hire/`, `/menus/`…) land on the right pages.
+  - [ ] Link previews (WhatsApp, Instagram) show the right photo and title.
+
+## 4. After launch (You)
+
+- [ ] **Google Search Console:** verify archieslondon.co.uk and submit `https://archieslondon.co.uk/sitemap.xml`.
+- [ ] **Google Business Profiles:**
+  - Herne Hill's website link → `archieslondon.co.uk/herne-hill/` (it currently points at the old Wix site).
+  - Archway's → `archieslondon.co.uk/archway/`.
+  - Check the hours, menu and booking links match the site.
+- [ ] **Update links elsewhere:** Instagram bios, Facebook pages, TripAdvisor and any listing sites.
+- [ ] **Storekit:** let them know online orders now start on the website. Their reports credit those orders to it.
+- [ ] **First week:** watch Search Console and Netlify for broken links or pages Google can't find.
+
+## 5. Worth another look (optional)
+
+- [ ] **Main site's first screen on phones:** it opens on two large shopfront photos, which caps its slow-phone speed score at about 96. Smaller or fewer photos up top would lift it. That's a design call.
+- [ ] **Events:** add upcoming supper clubs and pop-ups in Sanity, with ticket links. Archway currently sells event tickets through OpenTable.
+- [ ] **Your own list:**
+
+## Done
+
+- [x] Three sites: main, Herne Hill, Archway. Every page is prerendered with search data.
+- [x] Content editable through Sanity (set up, waiting for an account).
+- [x] Archway ordering through Storekit, in the site's own design.
+- [x] The demo kept out of search (noindex); indexable automatically on the real domain.
+- [x] Speed pass: lighter scripts and photos. Slow-phone scores are 96–100, and desktop scores 100 in every category apart from SEO, which noindex holds back on the demo.
+- [x] Visit alert script removed.
+- [x] Careers page at `/careers/`, linked from every footer.
