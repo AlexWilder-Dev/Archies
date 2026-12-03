@@ -1,13 +1,11 @@
 import { m as motion } from 'framer-motion'
 import { useRef } from 'react'
-import { HOURS_ROWS as AW_HOURS, openStatus as awStatus } from '../archway/data/hours'
-import { SEATS as AW_SEATS, USUALLY as AW_USUALLY } from '../archway/data/facts'
+import { SEATS as AW_SEATS } from '../archway/data/facts'
 import { ROOM as AW_ROOM } from '../archway/data/hire'
 import { WEEKDAY_OPEN as AW_WEEKDAY_OPEN } from '../archway/data/hours'
 import { CONTENT as AW_CONTENT } from '../archway/data/content'
 import { hireMailto as awHireMailto, site as aw } from '../archway/data/site'
-import { HOURS_ROWS as HH_HOURS, openStatus as hhStatus } from '../herne-hill/data/hours'
-import { DINNER_DAYS_TEXT as HH_DINNER_DAYS, FEAST_PRICES as HH_FEAST_PRICES, LARGE as HH_LARGE, SMALL as HH_SMALL, USUALLY as HH_USUALLY, seats as hhSeats } from '../herne-hill/data/facts'
+import { DINNER_DAYS_TEXT as HH_DINNER_DAYS, FEAST_PRICES as HH_FEAST_PRICES, LARGE as HH_LARGE, SMALL as HH_SMALL, seats as hhSeats } from '../herne-hill/data/facts'
 import { CONTENT as HH_CONTENT } from '../herne-hill/data/content'
 import { hireMailto as hhHireMailto, site as hh } from '../herne-hill/data/site'
 import { useLive, useNow } from '../shared/clock'
@@ -17,68 +15,13 @@ import type { PhotoName } from '../shared/media'
 import { Events } from '../shared/Events'
 import { Photo } from '../shared/Photo'
 import { sitePath, type SiteId } from '../shared/sites'
-import { statusText, type LondonNow, type OpenStatus } from '../shared/time'
+import { VENUES } from './venues'
+import { statusText } from '../shared/time'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 // both restaurants' events, each marked with where it is
 const ALL_EVENTS = [...HH_CONTENT.events.map((e) => ({ ...e, id: `herne-hill:${e.id}` })), ...AW_CONTENT.events.map((e) => ({ ...e, id: `archway:${e.id}` }))]
-
-interface Venue {
-  site: SiteId
-  area: string
-  postcode: string
-  name: string
-  line: string
-  photo: PhotoName
-  position: string
-  window: PhotoName
-  address: string
-  nearby: string
-  hours: readonly { days: string; hours: string }[]
-  status: (now: LondonNow) => OpenStatus
-  /** what the prerendered page says before the visitor's clock is known */
-  usually: OpenStatus
-  ground: string
-  contact: string
-}
-
-const VENUES: Venue[] = [
-  {
-    site: 'herne-hill',
-    area: 'Herne Hill',
-    postcode: 'SE24',
-    name: 'Archie’s Herne Hill',
-    line: 'All-day Latin American dining and cocktails on Railton Road, overlooking Brockwell Park',
-    photo: 'shopfront-railton-road',
-    position: '50% 40%',
-    window: 'arched-roof-dining-room',
-    address: hh.address.oneLine,
-    nearby: hh.nearby,
-    hours: HH_HOURS,
-    status: hhStatus,
-    usually: HH_USUALLY,
-    ground: 'g-feast',
-    contact: hh.email,
-  },
-  {
-    site: 'archway',
-    area: 'Archway',
-    postcode: 'N19',
-    name: 'Archie’s Archway',
-    line: 'Brunch, coffee and a plant shop on the corner of Highgate Hill',
-    photo: 'aw-shopfront-yellow-columns',
-    position: '50% 56%',
-    window: 'aw-dining-room-hanging-plants',
-    address: aw.address.oneLine,
-    nearby: aw.nearby,
-    hours: AW_HOURS,
-    status: awStatus,
-    usually: AW_USUALLY,
-    ground: 'g-awgreen',
-    contact: aw.phone,
-  },
-]
 
 export function Home() {
   return (

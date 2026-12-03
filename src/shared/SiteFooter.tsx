@@ -90,6 +90,10 @@ export function SiteFooter(p: FooterProps) {
                   <Link to={l.to}>{l.label}</Link>
                 </li>
               ))}
+              {/* one careers page, on the main site, for both restaurants */}
+              <li>
+                <a href={sitePath('hub', 'careers/')}>Careers</a>
+              </li>
             </ul>
           </div>
         </div>

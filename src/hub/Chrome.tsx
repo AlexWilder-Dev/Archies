@@ -157,6 +157,9 @@ export function Footer() {
                   Private hire
                 </Link>
               </li>
+              <li>
+                <Link to="/careers/">Careers</Link>
+              </li>
             </ul>
           </div>
         </div>

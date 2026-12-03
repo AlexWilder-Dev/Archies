@@ -5,15 +5,15 @@ import { site as hh } from '../herne-hill/data/site'
 import { CONTENT as AW_CONTENT } from '../archway/data/content'
 import { CONTENT as HH_CONTENT } from '../herne-hill/data/content'
 import { BUILD_DAY, upcoming } from '../shared/content'
-import { ORG_ID, eventSchema, restaurantId } from '../shared/schema'
+import { ORG_ID, breadcrumbs, eventSchema, restaurantId } from '../shared/schema'
 import { siteUrl } from '../shared/sites'
 
 export const IMAGE = siteUrl('hub', 'og/archies.jpg')
 export const IMAGE_ALT = 'The two Archie’s shopfronts, on Railton Road in Herne Hill and Highgate Hill in Archway, with the Archie’s logo'
 
 /** The group, its two restaurants, and the site that links them. */
-export function jsonLdFor(_path: string): object[] {
-  return [
+export function jsonLdFor(path: string): object[] {
+  const group = [
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
@@ -32,6 +32,10 @@ export function jsonLdFor(_path: string): object[] {
       url: siteUrl('hub'),
       publisher: { '@id': ORG_ID() },
     },
+  ]
+  if (path === '/careers/') return [...group, breadcrumbs([{ name: 'Archie’s', url: siteUrl('hub') }, { name: 'Careers', url: siteUrl('hub', 'careers/') }])]
+  return [
+    ...group,
     HERNE_HILL(),
     ARCHWAY(),
     ...upcoming(HH_CONTENT.events, BUILD_DAY).map((e) => eventSchema('herne-hill', { name: hh.name, street: hh.address.line1, postcode: hh.address.postcode }, e, IMAGE)),

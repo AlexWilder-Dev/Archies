@@ -33,3 +33,4 @@
 {"_id":"page-archway-order","_type":"page","site":"archway","order":70,"path":"/order/","title":"Order for pickup · Archie's Archway","description":"Order brunch, coffee and juices from Archie’s Archway online and collect from 36 Highgate Hill at a time that suits you. Live menu, every option, pay securely."}
 {"_id":"settings-hub","_type":"settings","site":"hub"}
 {"_id":"page-hub-home","_type":"page","site":"hub","order":0,"path":"/","title":"Archie's · Herne Hill and Archway, London","description":"Two Archie’s in London: all-day Latin American dining and cocktails in Herne Hill, and brunch, coffee and plants on Highgate Hill in Archway."}
+{"_id":"page-hub-careers","_type":"page","site":"hub","order":10,"path":"/careers/","title":"Careers · Archie's","description":"Work at Archie’s in Herne Hill or Archway. We’re always looking for baristas, managers, chefs, bar and service staff to join our small and friendly team."}

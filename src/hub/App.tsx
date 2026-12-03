@@ -4,6 +4,7 @@ import { Motion } from '../shared/Motion'
 import { usePageMeta, useScrollManagement } from '../shared/page'
 import { siteUrl } from '../shared/sites'
 import { Footer, Header, HubBar } from './Chrome'
+import { Careers } from './Careers'
 import { Home } from './Home'
 import { PAGES } from './pages'
 
@@ -28,6 +29,7 @@ function Shell() {
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

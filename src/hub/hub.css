@@ -283,6 +283,23 @@
   margin-top: auto;
 }
 
+/* ---- careers ------------------------------------------------------ */
+.careers__head {
+  padding-block: clamp(56px, 7vw, 112px) 0;
+}
+.careers__intro {
+  max-width: 680px;
+}
+.careers__intro .display {
+  margin-bottom: 22px;
+}
+.careers__intro .actions {
+  margin-top: 28px;
+}
+.careers__venues {
+  padding-top: clamp(64px, 7vw, 112px);
+}
+
 /* ---- parties, pinned to the plaster ------------------------------- */
 .parties {
   overflow: hidden;

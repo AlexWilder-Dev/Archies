@@ -4,7 +4,7 @@ Speculative demo sites for **Archie's**, two neighbourhood restaurants in London
 
 | Site | Demo URL | |
 |---|---|---|
-| **Archie's**, the main site | `/Archies/` | Both restaurants, which one to pick, private hire at both, gift cards and the newsletter. Links down to each restaurant. |
+| **Archie's**, the main site | `/Archies/` | Both restaurants, which one to pick, private hire at both, careers, gift cards and the newsletter. Links down to each restaurant. |
 | **Archie's Herne Hill** | `/Archies/herne-hill/` | All-day Latin American restaurant and cocktail bar, 319–321 Railton Road, SE24. |
 | **Archie's Archway** | `/Archies/archway/` | Neighbourhood restaurant, plant shop and event space, 36 Highgate Hill, N19. |
 
@@ -28,7 +28,7 @@ For production the structure works best as **folders of one domain** (for exampl
 
 - **Herne Hill**: the day/evening site from the earlier round. London time decides the state (evening from 5:30pm, Wednesday to Saturday), and the Day / Evening switch overrides it. It has the photo hero, the price board, the wall of prints with neon, feasting and private hire in the arch, menus set inside the arch as printed, both hire spaces with a seven-step enquiry, and booking.
 - **Archway**: a daytime room, 8am–4pm on weekdays and 9am–4pm at weekends, so there is no evening state. The corner shopfront has yellow columns and green awnings. The chalkboard has the yellow zigzag border of the boards behind the counter, and switches itself from morning to lunch at twelve. The gallery wall over the green dado has yellow price-tag captions and hanging planters. Supper clubs and private hire sit in the arch. Menus are transcribed from archieslondon.co.uk. The enquiry for the whole restaurant goes to Josh. Booking runs to the kitchen's hours. Ordering for collection happens on the site, over Storekit (below).
-- **Main site**: both shopfronts under one sign, a "which one?" board based on what each place really offers, both restaurants with live open/closed status, and the three rooms for hire.
+- **Main site**: both shopfronts under one sign, a "which one?" board based on what each place really offers, both restaurants with live open/closed status, and the three rooms for hire. Its careers page (`/careers/`, the same address as on the current archieslondon.co.uk) covers both restaurants, and every footer on all three sites links to it.
 
 ## Ordering for pickup (Archway)
 
