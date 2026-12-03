@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { WalkMap } from '../components/WalkMap'
@@ -15,6 +15,7 @@ import { useLive } from '../../shared/clock'
 import { Events } from '../../shared/Events'
 import { CONTENT } from '../data/content'
 import { useMode, type Mode } from '../lib/mode'
+import { HERO, HERO_SIZES } from '../data/hero'
 import { useFlicker } from '../../shared/a11y'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -35,25 +36,27 @@ export function Home() {
 
 /* ---- the photograph, and the sign across it ------------------------- */
 
-const HERO: Record<Mode, { photo: PhotoName; position: string; line: string }> = {
-  day: { photo: 'brunch-eggs-bloody-mary', position: '50% 58%', line: 'Brunch, lunch and coffee, every day' },
-  evening: { photo: 'steak-over-flames', position: '50% 40%', line: 'Dinner from the grill, cocktails at the bar' },
-}
-
 function Hero() {
   const { mode, now } = useMode()
   const h = HERO[mode]
   const live = useLive()
   // the prerendered page gives the hours; the visitor's browser says whether it's open now
   const status = live ? openStatus(now) : USUALLY
+  // the time of day the visitor arrived at, once the page knows it, and whether they've switched since
+  const arrived = useRef<Mode | null>(null)
+  const switched = useRef(false)
+  if (live && arrived.current === null) arrived.current = mode
+  if (arrived.current !== null && mode !== arrived.current) switched.current = true
   return (
     <section className="hero" aria-labelledby="hero-title">
       {/* both photographs are in the page; the time of day (set before the
-          page paints) shows one, so evening visitors never see a swap */}
+          page paints) shows one, so evening visitors never see a swap. The
+          page head fetches that one straight away, and the other one, out of
+          sight, isn't fetched until the switch asks for it */}
       <div className="hero__media">
         {(['day', 'evening'] as Mode[]).map((m) => (
           <div key={m} className={`hero__layer hero__layer--${m}`}>
-            <Photo name={HERO[m].photo} shape="none" eager={m === 'day'} sizes="100vw" position={HERO[m].position} />
+            <Photo name={HERO[m].photo} shape="none" eager={false} priority sizes={HERO_SIZES} position={HERO[m].position} />
           </div>
         ))}
       </div>
@@ -68,7 +71,9 @@ function Hero() {
               {status.detail}
               <AnimatePresence mode="wait" initial={false}>
                 {status.open && (
-                  <motion.span key={mode} className="hero__line" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+                  // fades on a switch of day and evening; on arrival it is just there, as
+                  // part of the line it sits in, so the first screen counts as drawn sooner
+                  <motion.span key={mode} className="hero__line" initial={switched.current ? { opacity: 0 } : false} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
                     {' · '}
                     {h.line}
                   </motion.span>
@@ -156,7 +161,7 @@ function Board() {
     <section className="board g-board" aria-labelledby="board-title">
       <div className="board__photo">
         <AnimatePresence initial={false}>
-          <motion.div key={shown.photo} className="board__layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
+          <motion.div key={shown.photo} className="board__layer" data-for={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
             <Photo name={shown.photo} shape="none" sizes="(max-width: 900px) 100vw, 50vw" />
             <p className="board__caption hand">{shown.caption}</p>
           </motion.div>

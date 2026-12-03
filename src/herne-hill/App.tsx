@@ -1,6 +1,7 @@
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ClockProvider } from '../shared/clock'
+import { Motion } from '../shared/Motion'
 import { MobileBar } from '../shared/MobileBar'
 import { sectionKey, usePageMeta, useScrollManagement } from '../shared/page'
 import { siteUrl } from '../shared/sites'
@@ -17,13 +18,13 @@ const url = (sub: string) => siteUrl('herne-hill', sub)
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <Motion>
       <ClockProvider>
         <ModeProvider>
           <Shell />
         </ModeProvider>
       </ClockProvider>
-    </MotionConfig>
+    </Motion>
   )
 }
 

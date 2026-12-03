@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { AnimatePresence, m as motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import type { Announcement } from './content'
@@ -41,7 +41,8 @@ export interface SiteHeaderProps {
    you scroll up. */
 export function SiteHeader(p: SiteHeaderProps) {
   const { scrollY } = useScroll()
-  const [y, setY] = useState(0)
+  // only whether the bar is still over the photo, so scrolling re-draws it only when that changes
+  const [pastHero, setPastHero] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const loc = useLocation()
@@ -50,7 +51,7 @@ export function SiteHeader(p: SiteHeaderProps) {
 
   useMotionValueEvent(scrollY, 'change', (v) => {
     const prev = scrollY.getPrevious() ?? 0
-    setY(v)
+    setPastHero(v >= window.innerHeight * 0.86)
     if (v < 160) setHidden(false)
     else if (v > prev + 6) setHidden(true)
     else if (v < prev - 10) setHidden(false)
@@ -82,7 +83,7 @@ export function SiteHeader(p: SiteHeaderProps) {
   }
 
   const home = loc.pathname === '/'
-  const overHero = !!p.heroHome && home && y < (typeof window === 'undefined' ? 800 : window.innerHeight * 0.86)
+  const overHero = !!p.heroHome && home && !pastHero
   const ground = open ? 'board' : p.ground(loc.pathname, overHero)
 
   return (

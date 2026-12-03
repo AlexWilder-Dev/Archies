@@ -31,6 +31,7 @@ for (const site of ssr.sites) {
     const html = tpl
       .replace(/\/\*days\*\/.*?\/\*days\*\//, JSON.stringify(ssr.evening.days))
       .replace(/\/\*from\*\/.*?\/\*from\*\//, String(ssr.evening.from))
+      .replace(/\/\*hero\*\/.*?\/\*hero\*\//, site.id === 'herne-hill' && page.path === '/' ? JSON.stringify(ssr.hero) : 'null')
       .replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, fonts + '\n    ' + ssr.head(site.id, page.path)).replace('<!--app-->', app)
     const out = path.join(DIST, site.folder, page.path, 'index.html')
     await mkdir(path.dirname(out), { recursive: true })
@@ -63,6 +64,7 @@ await writeFile(
     all.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
     `\n</urlset>\n`,
 )
-await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${ssr.ORIGIN}${ssr.BASE}sitemap.xml\n`)
+// crawlers may still visit a demo build (that is how they read its "noindex"), but it offers no sitemap
+await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n` + (ssr.INDEXABLE ? `\nSitemap: ${ssr.ORIGIN}${ssr.BASE}sitemap.xml\n` : ''))
 await rm('dist-ssr', { recursive: true, force: true })
-console.log(all.length, 'pages in the sitemap')
+console.log(all.length, 'pages in the sitemap', ssr.INDEXABLE ? '(listed in search)' : '(kept out of search: noindex)')

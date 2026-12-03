@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 
 /* One of the yellow planters that hang over the dining room, trailing
    leaves. It sways a little, the way they do when the door opens. */

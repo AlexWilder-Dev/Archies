@@ -22,6 +22,8 @@ The main site links to both restaurants, and every page of each restaurant links
 
 For production the structure works best as **folders of one domain** (for example `archieslondon.co.uk/`, `/herne-hill/`, `/archway/`), so all three share one domain's authority. Set `SITE_BASE` (the path) and `VITE_ORIGIN` (the domain) when building. `robots.txt` only counts at a domain's root, so it takes effect there and not under the GitHub Pages project path.
 
+**This demo stays out of search.** Built for a `github.io` address, every page carries `noindex` and `robots.txt` lists no sitemap, so the preview never competes with the restaurant's real site. Built with `VITE_ORIGIN` set to the restaurant's own domain, the pages are indexable and the sitemap is listed, with nothing else to change. `VITE_INDEX=true` or `VITE_INDEX=false` overrides it either way.
+
 ## What's in each
 
 - **Herne Hill**: the day/evening site from the earlier round. London time decides the state (evening from 5:30pm, Wednesday to Saturday), and the Day / Evening switch overrides it. It has the photo hero, the price board, the wall of prints with neon, feasting and private hire in the arch, menus set inside the arch as printed, both hire spaces with a seven-step enquiry, and booking.
@@ -52,7 +54,14 @@ Built to WCAG 2.2 AA, and checked with axe (WCAG 2.2 AA and best-practice rules)
 - Motion follows the visitor's "reduce motion" setting: the neon switches on without flickering, photos and plants stay still, and Archway's changing words stop. The changing words also have a pause button, and everything else that moves by itself stops within five seconds.
 - Pages are prerendered, so they read and work without JavaScript as far as they can, and the first screen shows before the script has loaded.
 
-Speed: photos are AVIF with WebP for older browsers, in three widths. The photo that fills the first screen loads first, the three main typefaces are preloaded, and Herne Hill's day and evening photographs are both in the page so the right one shows straight away. Lighthouse (desktop) scores 100 in every category on every page tested; on its slow-phone setting the restaurant pages score 95–100 and the main site, with two large shopfront photos side by side, about 88.
+Speed and smoothness:
+
+- **The first screen comes from the HTML.** Every page is prerendered, so it draws before any script has run, and the script then takes over without redrawing it.
+- **Photos** are AVIF with WebP for older browsers, in three widths. Phones never fetch the largest width, because past twice a phone's width a photo looks no sharper. The photo that fills the first screen is fetched first, the rest wait until they're near the screen, and the three main typefaces are preloaded.
+- **Herne Hill's home page fetches one photograph, not two.** The page head knows the time of day before anything draws, fetches that photograph straight away, and leaves the other one alone until the day/evening switch asks for it. The price board does the same. With the phone sizes, an evening visitor on a phone now fetches 119KB of photographs on arrival instead of 429KB.
+- **Less script before the page works.** The animation library's motion code arrives separately, after the page, so each site's own script is about a fifth smaller (the main site's went from 126KB to 101KB, compressed). The main site's sign rises in with CSS, so it starts with the first paint.
+- **Scrolling is smooth.** The top bar redraws only when it crosses the photograph or hides, not on every scroll frame. Scrolling holds 60 frames a second on every page, even on a phone slowed to a quarter speed.
+- **Lighthouse:** desktop scores 100 in every category on every page tested. On its slow-phone setting the restaurant pages score 92–100. The main site scores about 85–90 there, because it opens on two large shopfront photographs side by side.
 
 ## Editing content
 

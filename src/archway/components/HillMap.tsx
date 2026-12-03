@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 
 /* A plain line map, not to scale: from Archway station a few minutes up
    Highgate Hill, north-west, to Archie's on the corner of Waterlow Road. */

@@ -13,10 +13,12 @@ import { App as HubApp } from './hub/App'
 import { PAGES as HUB_PAGES } from './hub/pages'
 import * as hubSeo from './hub/seo'
 import { DINNER_DAYS, SERVICE } from './herne-hill/data/hours'
+import { HERO, HERO_SIZES } from './herne-hill/data/hero'
+import { preloads } from './shared/media'
 import { headTags } from './shared/head'
 import { DAY_SHORT } from './shared/time'
 import type { PageMeta } from './shared/page'
-import { basename, sitePath, siteUrl, ORIGIN, BASE, SITES, type SiteId } from './shared/sites'
+import { basename, sitePath, siteUrl, ORIGIN, BASE, INDEXABLE, SITES, type SiteId } from './shared/sites'
 
 interface Site {
   id: SiteId
@@ -34,8 +36,11 @@ const LIST: Site[] = [
 /** Herne Hill's evening rule, for the early script in its page template */
 export const evening = { days: DINNER_DAYS.map((d) => DAY_SHORT[d]), from: SERVICE.eveningFrom }
 
+/** Herne Hill's home photograph for each time of day, for the same script to fetch early */
+export const hero = { day: preloads(HERO.day.photo, HERO_SIZES), evening: preloads(HERO.evening.photo, HERO_SIZES) }
+
 export const sites = LIST.map((s) => ({ id: s.id, folder: SITES[s.id].folder, pages: s.pages }))
-export { ORIGIN, BASE }
+export { ORIGIN, BASE, INDEXABLE }
 
 export function render(id: SiteId, path: string) {
   const s = LIST.find((x) => x.id === id)!

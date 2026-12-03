@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { useRef } from 'react'
 import { Enquiry } from '../../shared/Enquiry'
 import { AMono, Pinned } from '../../shared/Marks'

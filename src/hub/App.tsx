@@ -1,6 +1,6 @@
-import { MotionConfig } from 'framer-motion'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ClockProvider } from '../shared/clock'
+import { Motion } from '../shared/Motion'
 import { usePageMeta, useScrollManagement } from '../shared/page'
 import { siteUrl } from '../shared/sites'
 import { Footer, Header, HubBar } from './Chrome'
@@ -11,11 +11,11 @@ const url = (sub: string) => siteUrl('hub', sub)
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <Motion>
       <ClockProvider>
         <Shell />
       </ClockProvider>
-    </MotionConfig>
+    </Motion>
   )
 }
 

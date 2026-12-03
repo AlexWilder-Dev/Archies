@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { MARKET } from '../data/facts'
 
 /* A plain line map, not to scale: out of Herne Hill station and a minute up

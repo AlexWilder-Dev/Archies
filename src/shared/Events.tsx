@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { useLive, useNow } from './clock'
 import { BUILD_DAY, fmtClock, timeRange, upcoming, type EventContent } from './content'
 import { parseKey } from './time'

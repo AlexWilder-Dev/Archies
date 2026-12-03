@@ -50,11 +50,38 @@ export function src(name: PhotoName, w: Width = 1440, format: Format = 'webp') {
   return `${BASE}media/${name}-${w}.${format}`
 }
 
-/** 720, 960 and 1440 pixels wide; small originals have fewer distinct sizes */
-export function srcSet(name: PhotoName, format: Format = 'webp') {
+/* A phone's screen is never wider than this. Past twice its width a photo
+   looks no sharper, so phones stop at the 960 size and a 3x screen doesn't
+   download the 1440 one. */
+export const PHONE = '(max-width: 480px)'
+
+export interface Source {
+  type: 'image/avif' | 'image/webp'
+  media?: string
+  srcSet: string
+}
+
+/** A photo's <source>s, in the order the browser should try them: AVIF, then WebP for phones (the <img> carries the rest). */
+export function sources(name: PhotoName): Source[] {
+  const capped = media[name].w > 960
+  return [
+    ...(capped ? [{ type: 'image/avif' as const, media: PHONE, srcSet: srcSet(name, 'avif', 960) }] : []),
+    { type: 'image/avif', srcSet: srcSet(name, 'avif') },
+    ...(capped ? [{ type: 'image/webp' as const, media: PHONE, srcSet: srcSet(name, 'webp', 960) }] : []),
+  ]
+}
+
+/** The same choice as an early fetch: the AVIF the page will ask for, at each screen width. */
+export function preloads(name: PhotoName, sizes: string) {
+  const avif = sources(name).filter((s) => s.type === 'image/avif')
+  return avif.map((s) => ({ media: s.media ?? (avif.length > 1 ? `not all and ${PHONE}` : undefined), srcset: s.srcSet, sizes }))
+}
+
+/** 720, 960 and 1440 pixels wide (or up to `max`); small originals have fewer distinct sizes */
+export function srcSet(name: PhotoName, format: Format = 'webp', max = Infinity) {
   const m = media[name]
   const seen = new Set<number>()
-  return WIDTHS.flatMap((w) => {
+  return WIDTHS.filter((w) => w <= max).flatMap((w) => {
     const actual = Math.min(w, m.w)
     if (seen.has(actual)) return []
     seen.add(actual)

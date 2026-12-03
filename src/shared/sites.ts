@@ -9,6 +9,11 @@ const env: Record<string, string | undefined> = import.meta.env ?? {}
 export const ORIGIN: string = env.VITE_ORIGIN || 'https://alexwilder-dev.github.io'
 export const BASE: string = env.BASE_URL || '/Archies/' // e.g. /Archies/
 
+/** Whether search engines may list the pages. The demo on github.io stays out of
+    search results, so it never competes with the restaurants' own site; on any
+    other domain the pages are listed. VITE_INDEX=true or false overrides it. */
+export const INDEXABLE: boolean = env.VITE_INDEX ? env.VITE_INDEX === 'true' : !/\.github\.io$/.test(new URL(ORIGIN).host)
+
 export const SITES: Record<SiteId, { name: string; folder: string }> = {
   hub: { name: 'Archie’s', folder: '' },
   'herne-hill': { name: 'Archie’s Herne Hill', folder: 'herne-hill/' },

@@ -33,19 +33,34 @@
 
     <script>
       (function () {
+        var mode = 'day'
         try {
           var s = sessionStorage.getItem('archies-mode')
-          if (s === 'day' || s === 'evening') { document.documentElement.dataset.mode = s; return }
+          if (s === 'day' || s === 'evening') mode = s
+          else {
+            var p = {}
+            new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+              .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value })
+            // the prerender fills these in from the dinner days and time in the content
+            var late = /*days*/['Wed', 'Thu', 'Fri', 'Sat']/*days*/.indexOf(p.weekday) > -1
+            var mins = Number(p.hour) * 60 + Number(p.minute)
+            if (late && mins >= /*from*/1050/*from*/) mode = 'evening'
+          }
         } catch (e) {}
-        try {
-          var p = {}
-          new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-            .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value })
-          // the prerender fills these in from the dinner days and time in the content
-          var late = /*days*/['Wed', 'Thu', 'Fri', 'Sat']/*days*/.indexOf(p.weekday) > -1
-          var mins = Number(p.hour) * 60 + Number(p.minute)
-          document.documentElement.dataset.mode = late && mins >= /*from*/1050/*from*/ ? 'evening' : 'day'
-        } catch (e) {}
+        document.documentElement.dataset.mode = mode
+        // on the home page, fetch this time of day's photograph now (the prerender fills it in)
+        var hero = /*hero*/null/*hero*/
+        if (hero) hero[mode].forEach(function (h) {
+          var l = document.createElement('link')
+          l.rel = 'preload'
+          l.as = 'image'
+          l.type = 'image/avif'
+          l.setAttribute('imagesrcset', h.srcset)
+          l.setAttribute('imagesizes', h.sizes)
+          if (h.media) l.media = h.media
+          l.setAttribute('fetchpriority', 'high')
+          document.head.appendChild(l)
+        })
       })()
     </script>
     <noscript>

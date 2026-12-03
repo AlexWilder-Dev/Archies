@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { useRef } from 'react'
 import { HOURS_ROWS as AW_HOURS, openStatus as awStatus } from '../archway/data/hours'
 import { SEATS as AW_SEATS, USUALLY as AW_USUALLY } from '../archway/data/facts'
@@ -133,9 +133,10 @@ function Split() {
       </div>
       <h1 id="hub-title" className="split__mark">
         <span className="sr-only">Archie’s: two restaurants in London, in Herne Hill and Archway</span>
-        <motion.span className="split__mark-in" initial={{ y: '104%' }} animate={{ y: '0%' }} transition={{ duration: 1.3, delay: 0.2, ease }}>
+        {/* rises in with the first paint, in CSS, so it never waits for the page's scripts */}
+        <span className="split__mark-in">
           <Logo className="split__logo" title="" />
-        </motion.span>
+        </span>
       </h1>
     </section>
   )

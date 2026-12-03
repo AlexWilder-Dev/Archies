@@ -1,5 +1,7 @@
 // The <head> tags for one prerendered page.
 
+import { INDEXABLE } from './sites'
+
 export interface HeadInput {
   title: string
   description: string
@@ -41,7 +43,9 @@ export function headTags(h: HeadInput) {
     // let search results show the large photo and the full description
     ...(h.redirectTo
       ? [`<meta name="robots" content="noindex" />`, `<meta http-equiv="refresh" content="0; url=${h.redirectTo}" />`]
-      : [`<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`]),
+      : INDEXABLE
+        ? [`<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`]
+        : [`<meta name="robots" content="noindex" />`]),
     ...(h.jsonLd ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
   ]
   return lines.join('\n    ')

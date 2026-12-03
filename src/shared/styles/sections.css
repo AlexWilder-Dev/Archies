@@ -22,13 +22,18 @@
   background: var(--night);
 }
 /* Herne Hill: both photographs are in the page and the time of day shows
-   one. The evening one stays unloaded until it is wanted, then fades in
-   over the day one when the switch is used. */
+   one; the other stays unloaded until it is wanted. A switch fades the
+   evening one in or out over the day one. */
 .hero__layer--evening {
   display: none;
 }
 :root[data-mode='evening'] .hero__layer--evening {
   display: block;
+}
+/* in the evening the day photograph isn't drawn, so it isn't fetched either;
+   a switch shows it again, under the evening one as that fades */
+:root[data-mode='evening']:not(.mode-fade) .hero__layer--day {
+  display: none;
 }
 :root.mode-fade .hero__layer--evening {
   opacity: 0;
@@ -122,6 +127,11 @@
 .board__layer {
   position: absolute;
   inset: 0;
+}
+/* the prerendered board is the daytime one; an evening visitor's page swaps
+   it for the evening board as it starts, so its photograph isn't fetched */
+:root[data-mode='evening']:not(.mode-fade) .board__layer[data-for='day'] {
+  display: none;
 }
 .board__layer .photo {
   width: 100%;

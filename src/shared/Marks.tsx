@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { useEffect, useState, type CSSProperties, type RefObject } from 'react'
 import type { PhotoName } from './media'
 import { Photo } from './Photo'
