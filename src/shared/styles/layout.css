@@ -67,6 +67,7 @@
 .top__link {
   position: relative;
   padding-block: 8px;
+  white-space: nowrap;
   text-decoration: none;
   opacity: 0.86;
   transition: opacity 200ms;

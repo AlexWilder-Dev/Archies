@@ -7,6 +7,8 @@ import { DAY_NAMES, type WeekHours, type Weekday } from './time'
 
 const hhmm = (mins: number) => `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`
 
+const PLATFORMS = ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform']
+
 export const ORG_ID = () => siteUrl('hub') + '#organization'
 export const restaurantId = (site: SiteId) => siteUrl(site) + '#restaurant'
 
@@ -39,6 +41,8 @@ export interface RestaurantInput {
   /** Google Maps link */
   map?: string
   menus?: Menu[]
+  /** a page on the site that takes orders for collection */
+  order?: string
 }
 
 /** "£3–£49": the cheapest and dearest prices on the food and drink menus */
@@ -70,11 +74,22 @@ export function restaurant(r: RestaurantInput) {
     hasMenu: siteUrl(r.site, 'menu/'),
     acceptsReservations: true,
     currenciesAccepted: 'GBP',
-    potentialAction: {
-      '@type': 'ReserveAction',
-      target: { '@type': 'EntryPoint', urlTemplate: siteUrl(r.site, 'book/'), inLanguage: 'en-GB', actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
-      result: { '@type': 'FoodEstablishmentReservation', name: `A table at ${r.name}` },
-    },
+    potentialAction: [
+      {
+        '@type': 'ReserveAction',
+        target: { '@type': 'EntryPoint', urlTemplate: siteUrl(r.site, 'book/'), inLanguage: 'en-GB', actionPlatform: PLATFORMS },
+        result: { '@type': 'FoodEstablishmentReservation', name: `A table at ${r.name}` },
+      },
+      ...(r.order
+        ? [
+            {
+              '@type': 'OrderAction',
+              target: { '@type': 'EntryPoint', urlTemplate: siteUrl(r.site, r.order), inLanguage: 'en-GB', actionPlatform: PLATFORMS },
+              deliveryMethod: 'http://purl.org/goodrelations/v1#DeliveryModePickUp',
+            },
+          ]
+        : []),
+    ],
     sameAs: r.sameAs,
     parentOrganization: { '@id': ORG_ID() },
   }

@@ -874,6 +874,11 @@
       "path": "/book/",
       "title": "Book a table · Archie's Archway",
       "description": "Book breakfast, brunch or lunch at Archie’s Archway, 36 Highgate Hill. Open from 8am on weekdays and 9am at weekends."
+    },
+    {
+      "path": "/order/",
+      "title": "Order for pickup · Archie's Archway",
+      "description": "Order brunch, coffee and juices from Archie’s Archway online and collect from 36 Highgate Hill at a time that suits you. Live menu, every option, pay securely."
     }
   ],
   "events": [],

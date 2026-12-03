@@ -105,9 +105,16 @@
   color: var(--ink);
   text-decoration: none;
 }
-@media (max-width: 1240px) {
+/* five links in the bar: the phone number gives way first, then the gaps narrow */
+@media (max-width: 1380px) {
   .top__phone {
     display: none;
+  }
+}
+@media (max-width: 1240px) {
+  :root[data-site='archway'] .top__inner,
+  :root[data-site='archway'] .top__nav {
+    gap: 24px;
   }
 }
 @media (max-width: 900px) {

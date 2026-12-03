@@ -1,0 +1,634 @@
+/* ------------------------------------------------------------------
+   Order for pickup: the live menu printed on paper, the basket as a
+   ticket, and the dish's choices in a sheet. Storekit takes payment.
+   ------------------------------------------------------------------ */
+.order {
+  min-height: 100vh;
+}
+.order-how ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how;
+  color: var(--soft);
+}
+.order-how li {
+  display: flex;
+  gap: 12px;
+  counter-increment: how;
+}
+.order-how li::before {
+  content: '0' counter(how);
+  flex: none;
+  padding-top: 0.35em;
+  font-family: var(--font-sign);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+}
+
+/* the sections of the menu, along a bar that sticks under the top bar */
+.order-bar .menu-bar__inner {
+  flex-wrap: nowrap;
+}
+.order-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.order-tabs::-webkit-scrollbar {
+  display: none;
+}
+.order__grid {
+  padding-top: clamp(28px, 4vw, 56px);
+  scroll-margin-top: calc(var(--top-h) + 12px);
+}
+
+/* the menu, on paper, in the arch */
+.order-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(64px, 8vw, 104px) clamp(16px, 5vw, 72px) clamp(40px, 5vw, 64px);
+  text-align: center;
+}
+.order-paper .amono {
+  margin-bottom: 16px;
+}
+.order-paper__title {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.order-paper__served {
+  margin: 8px 0 0;
+  font-size: 18px;
+  color: var(--soft);
+}
+.ocats {
+  width: 100%;
+  max-width: 720px;
+  text-align: left;
+}
+.ocat {
+  padding-top: 26px;
+  scroll-margin-top: calc(var(--top-h) + 76px);
+}
+.ocat__title {
+  margin: 0 0 6px;
+  font-family: var(--font-sign);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--soft);
+}
+.ocat__title:focus {
+  outline: none;
+}
+.oitems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.oitems li + li .oitem {
+  border-top: 1px solid var(--line);
+}
+
+/* one dish: a row you tap to choose */
+.oitem {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 40px;
+  align-items: baseline;
+  gap: 2px 14px;
+  width: 100%;
+  padding: 16px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+.oitem:hover:not(:disabled) {
+  background: rgba(33, 28, 18, 0.035);
+}
+.oitem:disabled {
+  cursor: default;
+}
+.oitem:disabled .oitem__name,
+.oitem:disabled .oitem__price,
+.oitem:disabled .oitem__desc {
+  opacity: 0.45;
+}
+.oitem__name {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.oitem__price {
+  grid-column: 2;
+  font-size: 18px;
+  white-space: nowrap;
+  color: var(--soft);
+}
+.oitem__desc {
+  grid-column: 1 / 3;
+  font-size: 16.5px;
+  line-height: 1.42;
+  color: var(--soft);
+}
+.oitem__note {
+  grid-column: 1 / 3;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--faint);
+}
+.oitem__add {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-family: var(--font-sign);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  transition:
+    background-color 200ms,
+    box-shadow 200ms,
+    color 200ms;
+}
+.oitem:hover:not(:disabled) .oitem__add {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.oitem.is-in .oitem__add {
+  background: var(--orange);
+  box-shadow: none;
+  color: var(--ink-0);
+}
+.oitem:disabled .oitem__add {
+  opacity: 0.3;
+}
+.order-paper__foot {
+  max-width: 720px;
+}
+
+/* the basket's button, within thumb's reach on phones */
+.order-go {
+  margin-top: 18px;
+}
+@media (min-width: 961px) {
+  .order-go {
+    display: none;
+  }
+}
+.order-go__note {
+  margin: 10px 0 0;
+  text-align: center;
+}
+.order-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin: 0 0 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.order-note p {
+  margin: 0;
+}
+.order-notice {
+  margin-bottom: 20px;
+}
+.order-wait {
+  display: grid;
+  gap: 14px;
+}
+.order-wait p {
+  margin: 0;
+  max-width: 52ch;
+}
+.order-wait .book-step__legend {
+  margin-bottom: 0;
+}
+
+/* lines of the order, on the ticket and at checkout */
+.olines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+.oline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 72px;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.oline__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.oline__opts {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.oline__price {
+  margin: 0;
+  font-size: 17px;
+  text-align: right;
+  white-space: nowrap;
+}
+.olines--compact .oline {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 10px;
+}
+.olines--compact .oline__price {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+.olines--compact .oqty {
+  grid-column: 1;
+}
+.olines--compact .oline__name {
+  font-size: 16.5px;
+}
+.olines--compact .oline__opts {
+  font-size: 14px;
+}
+.olines__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+}
+.olines__total strong {
+  font-size: 22px;
+}
+.book-step .enq__nudge {
+  margin-top: 16px;
+}
+
+/* how many: a small stepper */
+.oqty {
+  display: inline-flex;
+  align-items: center;
+}
+.oqty__btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  transition: box-shadow 150ms;
+}
+.oqty__btn:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.oqty__btn:disabled {
+  opacity: 0.3;
+}
+.oqty__n {
+  min-width: 34px;
+  font-family: var(--font-sign);
+  font-size: 17px;
+  text-align: center;
+}
+.oqty--lg .oqty__btn {
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+}
+.oqty--lg .oqty__n {
+  min-width: 44px;
+  font-size: 22px;
+}
+
+/* the ticket keeps its centred head, with the lines set left */
+.order-ticket {
+  padding-inline: 22px;
+}
+.order-ticket .ticket__rows {
+  margin-top: 4px;
+}
+.order-ticket .btn {
+  margin-top: 14px;
+}
+.order-ticket__empty {
+  margin: 8px 0 4px;
+  color: var(--soft);
+}
+.order-ticket__min {
+  margin: 6px 0 0;
+}
+.order__aside .ticket {
+  max-height: calc(100vh - var(--top-shown) - 56px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* ------------------------------------------------------------------
+   The dish: its choices in a sheet, on menu paper
+   ------------------------------------------------------------------ */
+.osheet {
+  width: min(640px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(88vh, 880px);
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(20, 24, 20, 0.35);
+}
+.osheet[open] {
+  animation: sheet-up 360ms var(--ease);
+}
+.osheet::backdrop {
+  background: rgba(20, 24, 20, 0.6);
+  animation: fade-in 300ms var(--ease);
+}
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+:root.has-sheet {
+  overflow: hidden;
+}
+.osheet__inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.osheet__head {
+  position: relative;
+  padding: 30px 64px 18px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.osheet__title {
+  font-size: clamp(24px, 3vw, 32px);
+}
+.osheet__price {
+  margin: 6px 0 0;
+  font-size: 19px;
+  color: var(--soft);
+}
+.osheet__desc {
+  margin: 8px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+.osheet__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.osheet__close:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.osheet__body {
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 28px 24px;
+}
+.osheet__body > p {
+  margin: 18px 0 0;
+}
+.osheet__foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.osheet__add {
+  flex: 1;
+  min-height: 52px;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.ogroup {
+  margin: 0;
+  padding: 20px 0 6px;
+  border: 0;
+  min-width: 0;
+}
+.ogroup + .ogroup {
+  border-top: 1px solid var(--line);
+}
+/* floated, so the legend sits inside the group rather than on its rule */
+.ogroup__legend {
+  float: left;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.ogroup__legend + * {
+  clear: both;
+}
+.ogroup__name {
+  font-weight: 700;
+  font-size: 18px;
+}
+.ogroup__rule {
+  font-family: var(--font-sign);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ogroup.is-missing .ogroup__rule {
+  color: #b3401a;
+}
+.ogroup .field__error {
+  margin: -4px 0 8px;
+}
+.ogroup__opts {
+  display: grid;
+}
+.oopt {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 6px 2px;
+  cursor: pointer;
+}
+.oopt + .oopt {
+  border-top: 1px solid var(--line);
+}
+.oopt.is-out {
+  cursor: default;
+  color: var(--faint);
+}
+.oopt input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  background: transparent center / 14px no-repeat;
+  transition:
+    background-color 150ms,
+    box-shadow 150ms;
+}
+.oopt input[type='radio'] {
+  border-radius: 50%;
+}
+.oopt:hover input:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.oopt input:checked {
+  background-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.oopt input[type='checkbox']:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.4l3 3 6-6.6' fill='none' stroke='%23fffaf2' stroke-width='2'/%3E%3C/svg%3E");
+}
+.oopt input[type='radio']:checked {
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    inset 0 0 0 5px var(--bg);
+}
+.oopt input:disabled {
+  opacity: 0.35;
+}
+.oopt input[aria-invalid='true'] {
+  box-shadow: inset 0 0 0 2px #b3401a;
+}
+.oopt__name {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.oopt__out {
+  font-style: italic;
+}
+.oopt__cost {
+  font-size: 16px;
+  white-space: nowrap;
+  color: var(--soft);
+}
+
+@media (max-width: 960px) {
+  .order__grid {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .order-paper {
+    padding-inline: 14px;
+  }
+  .oitem {
+    grid-template-columns: minmax(0, 1fr) auto 36px;
+    gap: 2px 10px;
+  }
+  .oitem__add {
+    width: 36px;
+    height: 36px;
+  }
+  .oitem__name {
+    font-size: 18.5px;
+  }
+  .oitem__desc {
+    font-size: 16px;
+  }
+  .oline {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .oline__price {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+  .oline .oqty {
+    grid-column: 1;
+  }
+  /* on phones the sheet rises from the bottom */
+  .osheet {
+    width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+  }
+  .osheet__head {
+    padding: 24px 64px 14px 18px;
+  }
+  .osheet__body {
+    padding: 4px 18px 20px;
+  }
+  .osheet__foot {
+    padding-inline: 18px;
+  }
+}
+
+@media (forced-colors: active) {
+  .oitem,
+  .oitem__add,
+  .oqty__btn,
+  .osheet,
+  .osheet__close {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .oitem.is-in .oitem__add {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  /* real radio buttons and boxes, in the system's colours */
+  .oopt input {
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+}

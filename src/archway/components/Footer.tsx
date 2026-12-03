@@ -33,9 +33,9 @@ export function Footer() {
       follow={[
         { href: site.instagram, label: `Instagram ${site.instagramHandle}` },
         { href: site.facebook, label: 'Facebook' },
-        { href: site.orders, label: 'Order online' },
       ]}
       links={[
+        ...(site.orders ? [{ to: '/order/', label: 'Order online' }] : []),
         { to: '/private-hire/', label: 'Private hire' },
         { to: '/book/', label: 'Book a table' },
       ]}

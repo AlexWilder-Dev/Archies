@@ -239,9 +239,11 @@ function Chalkboard() {
             <Link to={b.menu} className="link">
               Full menu
             </Link>
-            <a href={site.orders} className="link" target="_blank" rel="noreferrer">
-              Order online
-            </a>
+            {site.orders && (
+              <Link to="/order/" className="link">
+                Order online
+              </Link>
+            )}
           </div>
         </div>
       </div>

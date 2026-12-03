@@ -6,10 +6,10 @@ interface Props {
   menuLabel?: string
 }
 
-/** Booking within thumb's reach on phones, on every page but the booking page. */
+/** Booking within thumb's reach on phones, on every page but booking and ordering, which have their own. */
 export function MobileBar({ hirePath, menuLabel = 'Menus' }: Props) {
   const { pathname } = useLocation()
-  if (pathname.startsWith('/book')) return null
+  if (pathname.startsWith('/book') || pathname.startsWith('/order')) return null
   const onHire = pathname.startsWith(hirePath)
   return (
     <nav className="mobile-bar" aria-label="Quick actions">

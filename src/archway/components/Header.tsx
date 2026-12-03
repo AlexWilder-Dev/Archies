@@ -9,6 +9,8 @@ import { site } from '../data/site'
 
 const NAV = [
   { to: '/menu/', label: 'Menus', hint: 'Breakfast · lunch · drinks' },
+  // ordering happens on this site, skinned over Storekit
+  ...(site.orders ? [{ to: '/order/', label: 'Order online', hint: 'Click & collect' }] : []),
   { to: '/private-hire/', label: 'Private hire', hint: `Up to ${SEATS.replace(' or ', ' · ')}` },
   { to: '/', label: 'Find us', hint: site.nearby, scrollTo: 'find-us' },
 ]
@@ -18,6 +20,7 @@ function groundFor(path: string, overHero: boolean) {
   if (path === '/') return overHero ? 'photo' : 'plaster'
   if (path.startsWith('/menu')) return 'green'
   if (path.startsWith('/book')) return 'board'
+  if (path.startsWith('/order')) return 'green'
   return 'plaster'
 }
 
@@ -33,10 +36,7 @@ export function Header() {
       }
       brandLabel={site.name}
       nav={NAV}
-      outbound={[
-        { href: site.orders, label: 'Order online', hint: 'Click & collect' },
-        { href: site.giftCards, label: 'Gift cards', hint: 'Bought online' },
-      ]}
+      outbound={[{ href: site.giftCards, label: 'Gift cards', hint: 'Bought online' }]}
       ground={groundFor}
       heroHome
       status={openStatus(now)}
