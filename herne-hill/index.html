@@ -74,18 +74,5 @@
       <p style="padding:24px;font-family:sans-serif">Archie's Herne Hill · 319–321 Railton Road, London SE24 0JN · hello@archieslondon.co.uk</p>
     </noscript>
     <script type="module" src="/src/herne-hill/main.tsx"></script>
-    <script>
-    (() => {
-      try {
-        if (location.hash === '#me') localStorage.setItem('me', '1');
-        if (localStorage.getItem('me') || sessionStorage.getItem('pinged')) return;
-        sessionStorage.setItem('pinged', '1');
-      } catch (e) {}
-      const v = new URLSearchParams(location.search).get('v') || 'untagged';
-      fetch('https://ntfy.sh/YOUR-NTFY-TOPIC', {
-        method: 'POST', body: `${v} opened ${location.pathname}`, keepalive: true
-      }).catch(() => {});
-    })();
-    </script>
   </body>
 </html>
