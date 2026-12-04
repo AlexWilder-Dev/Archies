@@ -10,8 +10,8 @@ import { CONTENT as HH_CONTENT } from '../herne-hill/data/content'
 import { hireMailto as hhHireMailto, site as hh } from '../herne-hill/data/site'
 import { useLive, useNow } from '../shared/clock'
 import { Logo } from '../shared/Logo'
-import { AMono, Pinned } from '../shared/Marks'
-import type { PhotoName } from '../shared/media'
+import { Pinned } from '../shared/Marks'
+import { coverScale, type PhotoName } from '../shared/media'
 import { Events } from '../shared/Events'
 import { Photo } from '../shared/Photo'
 import { sitePath, type SiteId } from '../shared/sites'
@@ -26,12 +26,11 @@ const ALL_EVENTS = [...HH_CONTENT.events.map((e) => ({ ...e, id: `herne-hill:${e
 export function Home() {
   return (
     <div className="home hub-home">
-      <Split />
+      <Front />
       <Choose />
-      <Venues />
       <Events
         events={ALL_EVENTS}
-        ground="g-night"
+        ground="g-cream"
         intro="Supper clubs, pop-ups and parties at both restaurants."
         venueOf={(e) => (e.id.startsWith('archway:') ? { name: 'Archie’s Archway', href: sitePath('archway') } : { name: 'Archie’s Herne Hill', href: sitePath('herne-hill') })}
       />
@@ -40,47 +39,65 @@ export function Home() {
   )
 }
 
-/* ---- two shopfronts, one sign across them ----------------------------- */
+/* ---- one sign, then the way into either restaurant ------------------ */
 
-function Split() {
+// each arch's width at each screen size (in hub.css), widened for a photo cropped to fit it
+function doorSizes(name: PhotoName) {
+  const phone = Math.ceil(100 * coverScale(name, 3 / 4.2))
+  const wide = coverScale(name, 3 / 4)
+  return `(max-width: 700px) ${phone}px, (max-width: 1100px) ${Math.ceil(300 * wide)}px, ${Math.ceil(320 * wide)}px`
+}
+
+function Front() {
   const now = useNow()
   const live = useLive()
   return (
-    <section className="split" aria-labelledby="hub-title">
-      <div className="split__halves">
-        {VENUES.map((v, i) => {
-          const s = live ? v.status(now) : v.usually
-          return (
-            <a key={v.site} href={sitePath(v.site)} className={`split__half split__half--${v.site}`}>
-              <span className="split__photo">
-                <Photo name={v.photo} shape="none" eager priority={i === 0} sizes="(max-width: 900px) 100vw, 50vw" position={v.position} />
-              </span>
-              <span className="split__shade" aria-hidden="true" />
-              <span className="split__top">
-                <span className="sign">
-                  {v.area} · {v.postcode}
-                </span>
-                <span className="split__status">
-                  <span className={`dot ${s.open ? 'is-open' : ''}`} aria-hidden="true" />
-                  {statusText(s)}
-                </span>
-              </span>
-              <span className="split__body">
-                <span className="split__name display">{v.area}</span>
-                <span className="split__line">{v.line}</span>
-                <span className="split__go sign">Visit {v.name} →</span>
-              </span>
-            </a>
-          )
-        })}
+    <section className="front g-cream" aria-labelledby="hub-title">
+      <div className="wrap">
+        <p className="front__kicker sign">Two restaurants in London</p>
+        <h1 id="hub-title" className="front__mark">
+          <span className="sr-only">Archie’s: two restaurants in London, in Herne Hill and Archway</span>
+          {/* rises in with the first paint, in CSS, so it never waits for the page's scripts */}
+          <span className="front__mark-in">
+            <Logo className="front__logo" title="" />
+          </span>
+        </h1>
+        <div className="front__doors" id="venues">
+          {VENUES.map((v, i) => {
+            const s = live ? v.status(now) : v.usually
+            return (
+              <article key={v.site} className={`door door--${v.site}`} aria-labelledby={`${v.site}-door`}>
+                {/* the photograph opens the restaurant too; the name is the link screen readers and keyboards use */}
+                <a className="door__window arch" href={sitePath(v.site)} tabIndex={-1} aria-hidden="true">
+                  <Photo name={v.window} shape="none" eager priority={i === 0} small sizes={doorSizes(v.window)} />
+                </a>
+                <div className="door__text">
+                  <p className="door__area sign">London {v.postcode}</p>
+                  {/* the sign above already says Archie’s, so each door carries just its area */}
+                  <h2 id={`${v.site}-door`} className="print door__name">
+                    <a href={sitePath(v.site)}>
+                      <span className="sr-only">Archie’s </span>
+                      {v.area}
+                    </a>
+                  </h2>
+                  <p className="door__line">{v.line}</p>
+                  <p className="door__status">
+                    <span className={`dot ${s.open ? 'is-open' : ''}`} aria-hidden="true" /> {statusText(s)}
+                  </p>
+                  <div className="door__actions">
+                    <a className="btn btn--sm btn--ink" href={sitePath(v.site, 'book/')} aria-label={`Book a table at ${v.area}`}>
+                      Book a table
+                    </a>
+                    <a className="link" href={sitePath(v.site, 'menu/')} aria-label={`Menus at ${v.area}`}>
+                      Menus
+                    </a>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
-      <h1 id="hub-title" className="split__mark">
-        <span className="sr-only">Archie’s: two restaurants in London, in Herne Hill and Archway</span>
-        {/* rises in with the first paint, in CSS, so it never waits for the page's scripts */}
-        <span className="split__mark-in">
-          <Logo className="split__logo" title="" />
-        </span>
-      </h1>
     </section>
   )
 }
@@ -119,71 +136,6 @@ function Choose() {
             </motion.li>
           ))}
         </ul>
-      </div>
-    </section>
-  )
-}
-
-/* ---- both restaurants, each in its arch ---------------------------- */
-
-function Venues() {
-  const now = useNow()
-  const live = useLive()
-  return (
-    <section className="venues g-cream" id="venues" aria-labelledby="venues-title">
-      <div className="wrap">
-        <div className="venues__head">
-          <p className="label">Book, eat, find us</p>
-          <h2 id="venues-title" className="display d-l">
-            The restaurants
-          </h2>
-        </div>
-        <div className="venues__grid">
-          {VENUES.map((v, i) => {
-            const s = live ? v.status(now) : v.usually
-            return (
-              <motion.article key={v.site} className={`venue ${v.ground}`} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: i * 0.12, ease }} aria-labelledby={`${v.site}-name`}>
-                <div className="venue__arch arch g-paper">
-                  <AMono />
-                  <h3 id={`${v.site}-name`} className="print venue__name">
-                    {v.name}
-                  </h3>
-                  <p className="venue__line">{v.line}</p>
-                  <a className="venue__window arch" href={sitePath(v.site)} aria-label={`Visit ${v.name}`}>
-                    <Photo name={v.window} shape="none" sizes="(max-width: 900px) 80vw, 420px" />
-                  </a>
-                  <p className="venue__status">
-                    <span className={`dot ${s.open ? 'is-open' : ''}`} aria-hidden="true" /> {statusText(s)}
-                  </p>
-                  <ul className="venue__hours">
-                    {v.hours.map((r) => (
-                      <li key={r.days}>
-                        <span>{r.days}</span>
-                        <span>{r.hours}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="venue__where">
-                    {v.address}
-                    <br />
-                    {v.nearby} · {v.contact}
-                  </p>
-                  <div className="actions venue__actions">
-                    <a className="btn btn--ink" href={sitePath(v.site, 'book/')}>
-                      Book a table
-                    </a>
-                    <a className="link" href={sitePath(v.site, 'menu/')}>
-                      Menus
-                    </a>
-                    <a className="link" href={sitePath(v.site)}>
-                      Visit
-                    </a>
-                  </div>
-                </div>
-              </motion.article>
-            )
-          })}
-        </div>
       </div>
     </section>
   )

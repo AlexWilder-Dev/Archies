@@ -41,8 +41,8 @@ export const media = manifest as Record<PhotoName, { w: number; h: number; tone:
 
 const BASE: string = (import.meta.env ?? {}).BASE_URL || '/Archies/'
 
-export type Width = 720 | 960 | 1440
-const WIDTHS: Width[] = [720, 960, 1440]
+export type Width = 360 | 720 | 960 | 1440
+const WIDTHS: Width[] = [360, 720, 960, 1440]
 
 export type Format = 'avif' | 'webp'
 
@@ -61,14 +61,21 @@ export interface Source {
   srcSet: string
 }
 
-/** A photo's <source>s, in the order the browser should try them: AVIF, then WebP for phones (the <img> carries the rest). */
-export function sources(name: PhotoName): Source[] {
+/** A photo's <source>s, in the order the browser should try them: AVIF, then WebP for phones (the <img> carries the rest).
+    `min` is the smallest file offered: 720, or 360 for a photo shown small whose `sizes` allows for any cropping. */
+export function sources(name: PhotoName, min: Width = 720): Source[] {
   const capped = media[name].w > 960
   return [
-    ...(capped ? [{ type: 'image/avif' as const, media: PHONE, srcSet: srcSet(name, 'avif', 960) }] : []),
-    { type: 'image/avif', srcSet: srcSet(name, 'avif') },
-    ...(capped ? [{ type: 'image/webp' as const, media: PHONE, srcSet: srcSet(name, 'webp', 960) }] : []),
+    ...(capped ? [{ type: 'image/avif' as const, media: PHONE, srcSet: srcSet(name, 'avif', 960, min) }] : []),
+    { type: 'image/avif', srcSet: srcSet(name, 'avif', Infinity, min) },
+    ...(capped ? [{ type: 'image/webp' as const, media: PHONE, srcSet: srcSet(name, 'webp', 960, min) }] : []),
   ]
+}
+
+/** How wide a `sizes` slot has to ask for when a photo is cropped to fill a frame of `frame` (width / height):
+    a wide photo in a tall frame shows only its middle, so the file must be wider than the frame. */
+export function coverScale(name: PhotoName, frame: number) {
+  return Math.max(1, media[name].w / media[name].h / frame)
 }
 
 /** The same choice as an early fetch: the AVIF the page will ask for, at each screen width. */
@@ -77,11 +84,11 @@ export function preloads(name: PhotoName, sizes: string) {
   return avif.map((s) => ({ media: s.media ?? (avif.length > 1 ? `not all and ${PHONE}` : undefined), srcset: s.srcSet, sizes }))
 }
 
-/** 720, 960 and 1440 pixels wide (or up to `max`); small originals have fewer distinct sizes */
-export function srcSet(name: PhotoName, format: Format = 'webp', max = Infinity) {
+/** 720, 960 and 1440 pixels wide (from `min`, up to `max`); small originals have fewer distinct sizes */
+export function srcSet(name: PhotoName, format: Format = 'webp', max = Infinity, min: Width = 720) {
   const m = media[name]
   const seen = new Set<number>()
-  return WIDTHS.filter((w) => w <= max).flatMap((w) => {
+  return WIDTHS.filter((w) => w >= min && w <= max).flatMap((w) => {
     const actual = Math.min(w, m.w)
     if (seen.has(actual)) return []
     seen.add(actual)

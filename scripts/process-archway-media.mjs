@@ -41,7 +41,7 @@ const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'))
 for (const [file, name] of photos) {
   const buf = await sharp(path.join(SRC, file)).rotate().toBuffer()
   const meta = await sharp(buf).metadata()
-  for (const w of [720, 960, 1440]) {
+  for (const w of [360, 720, 960, 1440]) {
     await sharp(buf)
       .resize({ width: Math.min(w, meta.width), withoutEnlargement: true })
       .webp({ quality: 72, effort: 6 })

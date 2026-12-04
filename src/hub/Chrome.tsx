@@ -21,8 +21,7 @@ export function Header() {
         { href: sitePath('archway'), label: 'Archway', hint: 'Brunch, coffee and plants, N19' },
       ]}
       outbound={[{ href: hh.giftCards, label: 'Gift cards', hint: 'Bought online' }]}
-      ground={(path, overHero) => (path === '/' && overHero ? 'photo' : 'cream')}
-      heroHome
+      ground={() => 'cream'}
       hours={[...HH_HOURS.map((r) => ({ days: `Herne Hill · ${r.short}`, hours: r.hours })), ...AW_HOURS.map((r) => ({ days: `Archway · ${r.short}`, hours: r.hours }))]}
       address="Railton Road, SE24 · Highgate Hill, N19"
       book={{ to: '/', label: 'Book a table', hint: 'Herne Hill or Archway', scrollTo: 'venues' }}

@@ -57,7 +57,7 @@ Built to WCAG 2.2 AA, and checked with axe (WCAG 2.2 AA and best-practice rules)
 Speed and smoothness:
 
 - **The first screen comes from the HTML.** Every page is prerendered, so it draws before any script has run, and the script then takes over without redrawing it.
-- **Photos** are AVIF with WebP for older browsers, in three widths. Phones never fetch the largest width, because past twice a phone's width a photo looks no sharper. The photo that fills the first screen is fetched first, the rest wait until they're near the screen, and the three main typefaces are preloaded.
+- **Photos** are AVIF with WebP for older browsers, at 720, 960 and 1440px wide, plus 360px for photos shown small (the arches on the main site's first screen). Phones never fetch the largest width, because past twice a phone's width a photo looks no sharper. The photo that fills the first screen is fetched first, the rest wait until they're near the screen, and the three main typefaces are preloaded.
 - **Herne Hill's home page fetches one photograph, not two.** The page head knows the time of day before anything draws, fetches that photograph straight away, and leaves the other one alone until the day/evening switch asks for it. The price board does the same. With the phone sizes, an evening visitor on a phone now fetches 119KB of photographs on arrival instead of 429KB.
 - **Less script before the page works.** The animation library's motion code arrives separately, after the page, so each site's own script is about a fifth smaller (the main site's went from 126KB to 101KB, compressed). The main site's sign rises in with CSS, so it starts with the first paint.
 - **Scrolling is smooth.** The top bar redraws only when it crosses the photograph or hides, not on every scroll frame. Scrolling holds 60 frames a second on every page, even on a phone slowed to a quarter speed.
@@ -96,6 +96,6 @@ npm run preview   # serve the build
 
 ### Media
 
-The Herne Hill photos came from the restaurant (`npm run media`). The Archway photos come from archieslondon.co.uk (`npm run media:archway`). Both scripts rename the photos by what they show, resize them to 720, 960 and 1440px wide as AVIF and WebP, and build the link-preview images in `public/og/`. Originals are kept out of the repo in `intake/`.
+The Herne Hill photos came from the restaurant (`npm run media`). The Archway photos come from archieslondon.co.uk (`npm run media:archway`). Both scripts rename the photos by what they show, resize them to 360, 720, 960 and 1440px wide as AVIF and WebP, and build the link-preview images in `public/og/`. Originals are kept out of the repo in `intake/`.
 
 Site by AlexWilder-Dev

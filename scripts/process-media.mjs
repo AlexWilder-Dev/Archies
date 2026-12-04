@@ -39,7 +39,7 @@ const photos = [
   ['ot.jpg', 'fascia-awning'],
 ]
 
-const WIDTHS = [720, 960, 1440]
+const WIDTHS = [360, 720, 960, 1440]
 const MANIFEST = 'src/shared/media-manifest.json'
 // keep the other sites' photos already in the shared manifest
 const manifest = existsSync(MANIFEST) ? JSON.parse(await readFile(MANIFEST, 'utf8')) : {}

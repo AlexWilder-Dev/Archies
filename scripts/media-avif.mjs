@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises'
 const manifest = JSON.parse(await readFile('src/shared/media-manifest.json', 'utf8'))
 let made = 0
 for (const [name, m] of Object.entries(manifest)) {
-  for (const w of [720, 960, 1440]) {
+  for (const w of [360, 720, 960, 1440]) {
     const out = `public/media/${name}-${w}.avif`
     if (existsSync(out)) continue
     await sharp(`public/media/${name}-1440.webp`)

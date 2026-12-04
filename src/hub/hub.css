@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
-   Archie's: the main site. Both shopfronts, one sign, and the way to
-   either restaurant.
+   Archie's: the main site. One sign, a door into each restaurant, and
+   the way to either one.
    ------------------------------------------------------------------ */
 :root[data-site='hub'] {
   --aw-yellow: #edb62a;
@@ -20,112 +20,24 @@
   color: var(--ink);
 }
 
-/* ---- the split hero ------------------------------------------------ */
-.split {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 620px;
-  max-height: 1080px;
-  overflow: hidden;
-  background: var(--night);
-  color: #f4e9d8;
+/* ---- the front: one sign, then the way into either restaurant ---- */
+.front {
+  padding-top: calc(var(--top-h) + clamp(28px, 4vw, 64px));
+  padding-bottom: clamp(56px, 6vw, 96px);
 }
-.split__halves {
-  display: flex;
-  height: 100%;
+.front__kicker {
+  margin: 0 0 clamp(10px, 1.4vw, 18px);
+  color: var(--soft);
 }
-.split__half {
-  position: relative;
-  flex: 1 1 0;
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  transition: flex-grow 900ms var(--ease);
-}
-.split__half + .split__half {
-  border-left: 2px solid var(--night);
-}
-@media (hover: hover) {
-  .split__halves:hover .split__half {
-    flex-grow: 0.82;
-  }
-  .split__halves .split__half:hover {
-    flex-grow: 1.25;
-  }
-}
-.split__photo,
-.split__photo .photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.split__photo img {
-  transition: transform 1.6s var(--ease);
-}
-.split__half:hover .split__photo img {
-  transform: scale(1.035);
-}
-.split__shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(14, 10, 6, 0.62) 0, rgba(14, 10, 6, 0) 24%, rgba(14, 10, 6, 0.05) 46%, rgba(14, 10, 6, 0.9) 100%);
-}
-.split__top {
-  position: absolute;
-  top: calc(var(--top-h) + 18px);
-  left: clamp(20px, 3vw, 44px);
-  right: clamp(20px, 3vw, 44px);
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-.split__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-}
-.split__body {
-  position: absolute;
-  left: clamp(20px, 3vw, 44px);
-  right: clamp(20px, 3vw, 44px);
-  bottom: clamp(150px, 15vw, 230px);
-  display: grid;
-  gap: 8px;
-  max-width: 34em;
-}
-.split__name {
-  font-size: clamp(34px, 4vw, 60px);
-}
-.split__line {
-  font-size: clamp(17px, 0.5vw + 14px, 20px);
-  line-height: 1.4;
-  color: #eee2ce;
-}
-.split__go {
-  margin-top: 6px;
-  color: var(--orange);
-}
-.split__half--archway .split__go {
-  color: var(--aw-yellow);
-}
-.split__mark {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(22px, 3.2vw, 46px);
-  max-width: var(--max);
-  margin: 0 auto;
-  padding-inline: var(--gutter);
+.front__mark {
+  margin: 0;
   overflow: hidden;
   line-height: 0;
-  pointer-events: none;
 }
-.split__mark-in {
+/* the sign rises into place with the first paint */
+.front__mark-in {
   display: block;
-  animation: mark-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: mark-rise 1.3s var(--ease) 0.15s both;
 }
 @keyframes mark-rise {
   from {
@@ -133,14 +45,89 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .split__mark-in {
+  .front__mark-in {
     animation: none;
   }
 }
-.split__logo {
+.front__logo {
   width: 100%;
   height: auto;
   color: var(--orange);
+}
+.front__doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4.4vw, 80px);
+  margin-top: clamp(36px, 4.4vw, 68px);
+  scroll-margin-top: calc(var(--top-h) + 24px);
+}
+
+/* each restaurant: its room in an arch, framed in its own colour */
+.door {
+  --door: var(--feast);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(22px, 2.6vw, 40px);
+  align-items: end;
+}
+.door--archway {
+  --door: var(--aw-green);
+}
+.door__window {
+  display: block;
+  aspect-ratio: 3 / 4;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 8px var(--door);
+}
+.door__window .photo {
+  width: 100%;
+  height: 100%;
+}
+.door__window img {
+  transition: transform 1.2s var(--ease);
+}
+.door:hover .door__window img {
+  transform: scale(1.04);
+}
+.door__text {
+  padding-bottom: 4px;
+}
+.door__area {
+  margin: 0 0 12px;
+  color: var(--soft);
+}
+.door__name {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1;
+}
+.door__name a {
+  color: inherit;
+  text-decoration: none;
+}
+.door__name a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.door__line {
+  max-width: 30ch;
+  margin: 0 0 16px;
+  color: var(--soft);
+}
+.door__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-weight: 700;
+}
+.door__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
 }
 
 /* ---- which one ----------------------------------------------------- */
@@ -363,7 +350,7 @@
   margin: 0;
 }
 
-/* phones: the two shopfronts stacked, the sign across the seam */
+/* phones: a bar at the bottom with both restaurants */
 .hub-bar .mobile-bar__item {
   background: var(--orange);
   color: var(--ink-0);
@@ -385,38 +372,6 @@
   }
 }
 @media (max-width: 900px) {
-  .split {
-    height: auto;
-    max-height: none;
-  }
-  .split__halves {
-    flex-direction: column;
-  }
-  .split__half {
-    height: 62svh;
-    min-height: 420px;
-    flex: none;
-  }
-  .split__half + .split__half {
-    border-left: 0;
-    border-top: 2px solid var(--night);
-  }
-  .split__half:first-child .split__top {
-    top: calc(var(--top-h) + 8px);
-  }
-  .split__half + .split__half .split__top {
-    top: 100px;
-  }
-  .split__body {
-    bottom: 24px;
-  }
-  .split__mark {
-    top: calc(max(62svh, 420px) - 34px);
-    bottom: auto;
-  }
-  .split__half:first-child .split__body {
-    bottom: 64px;
-  }
   .venues__grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -441,5 +396,66 @@
     grid-column: 1 / -1;
     width: 78%;
     justify-self: center;
+  }
+}
+@media (max-width: 1100px) {
+  .front__doors {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 680px;
+  }
+}
+@media (max-width: 700px) {
+  .front {
+    padding-top: calc(var(--top-h) + 22px);
+    padding-bottom: 44px;
+  }
+  .front__doors {
+    gap: 28px;
+    margin-top: 26px;
+  }
+  /* the arch beside the words, both starting from the top */
+  .door {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .door__window {
+    aspect-ratio: 3 / 4.2;
+    margin: 5px 5px 0;
+    box-shadow: 0 0 0 5px var(--door);
+  }
+  .door__text {
+    padding: 0;
+  }
+  .door__area {
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+  .door__name {
+    margin-bottom: 6px;
+    font-size: 26px;
+  }
+  .door__line {
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .door__status {
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  /* the button and the menus link share a row */
+  .door__actions {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+  .door__actions .btn {
+    min-height: 40px;
+    padding: 0 13px;
+    letter-spacing: 0.16em;
+  }
+  .door__actions .link {
+    letter-spacing: 0.18em;
   }
 }
