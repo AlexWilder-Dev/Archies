@@ -63,6 +63,10 @@ Speed and smoothness:
 - **Scrolling is smooth.** The top bar redraws only when it crosses the photograph or hides, not on every scroll frame. Scrolling holds 60 frames a second on every page, even on a phone slowed to a quarter speed.
 - **Lighthouse:** desktop scores 100 in every category on every page tested. On its slow-phone setting the restaurant pages score 92–100 and the main site 98–99. On this demo, SEO alone scores lower, because the pages are marked noindex.
 
+## Easter egg
+
+Tap the big ARCHIE'S sign at the top of the main page five times within a second, and Lily the pomsky pops up in place of the I to say woof.
+
 ## Editing content
 
 Every fact on the sites (menus, prices, opening hours, contact details, private hire spaces and capacities, events, announcements, page titles) lives in `content/*.json`, and everything that repeats a fact is worked out from it.

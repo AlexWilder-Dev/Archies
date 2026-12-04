@@ -15,6 +15,7 @@ import { coverScale, type PhotoName } from '../shared/media'
 import { Events } from '../shared/Events'
 import { Photo } from '../shared/Photo'
 import { sitePath, type SiteId } from '../shared/sites'
+import { Lily, LilyWoof, useKnock } from './Lily'
 import { VENUES } from './venues'
 import { statusText } from '../shared/time'
 
@@ -51,17 +52,23 @@ function doorSizes(name: PhotoName) {
 function Front() {
   const now = useNow()
   const live = useLive()
+  const { up, knock } = useKnock()
   return (
     <section className="front g-cream" aria-labelledby="hub-title">
       <div className="wrap">
         <p className="front__kicker sign">Two restaurants in London</p>
-        <h1 id="hub-title" className="front__mark">
-          <span className="sr-only">Archie’s: two restaurants in London, in Herne Hill and Archway</span>
-          {/* rises in with the first paint, in CSS, so it never waits for the page's scripts */}
-          <span className="front__mark-in">
-            <Logo className="front__logo" title="" />
-          </span>
-        </h1>
+        {/* tap the sign five times in a second (see Lily.tsx) */}
+        <div className="front__sign" onPointerDown={knock}>
+          <h1 id="hub-title" className="front__mark">
+            <span className="sr-only">Archie’s: two restaurants in London, in Herne Hill and Archway</span>
+            {/* rises in with the first paint, in CSS, so it never waits for the page's scripts */}
+            <span className="front__mark-in">
+              <Logo className="front__logo" title="" />
+            </span>
+          </h1>
+          <Lily up={up} />
+          <LilyWoof up={up} />
+        </div>
         <div className="front__doors" id="venues">
           {VENUES.map((v, i) => {
             const s = live ? v.status(now) : v.usually
