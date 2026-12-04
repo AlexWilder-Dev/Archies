@@ -75,7 +75,6 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 
 ## 5. Worth another look (optional)
 
-- [ ] **Main site's first screen on phones:** it opens on two large shopfront photos, which caps its slow-phone speed score at about 96. Smaller or fewer photos up top would lift it. That's a design call.
 - [ ] **Events:** add upcoming supper clubs and pop-ups in Sanity, with ticket links. Archway currently sells event tickets through OpenTable.
 - [ ] **Your own list:**
 
@@ -88,3 +87,4 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [x] Speed pass: lighter scripts and photos. Slow-phone scores are 96–100, and desktop scores 100 in every category apart from SEO, which noindex holds back on the demo.
 - [x] Visit alert script removed.
 - [x] Careers page at `/careers/`, linked from every footer.
+- [x] Main site's first screen redesigned: the Archie's sign, then each restaurant's room in an arch in its own colour. Both restaurants fit on a phone's first screen, and it downloads less than the side-by-side shopfronts did.
