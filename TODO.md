@@ -7,7 +7,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 ## Decided
 
 - archieslondon.co.uk is overwritten with the new site: main site at `/`, Herne Hill at `/herne-hill/`, Archway at `/archway/`.
-- The old Herne Hill site (Wix, archieshernehill.co.uk) is taken down, with no redirects from it. The new Herne Hill pages stay.
+- The old Herne Hill site (Wix, archieshernehill.co.uk) is taken down. The new Herne Hill pages stay.
 - Hosting: Netlify, most likely, pointed at the current domain.
 - Booking stays with SevenRooms. It connects through their API if access is granted, and links to SevenRooms' own booking page if not.
 - Hire enquiries go by email to Josh. Neither current site has a form; both just say "email Josh".
@@ -15,6 +15,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 ## 1. Answers and logins to collect (You)
 
 - [ ] **Herne Hill:** confirm it's only the old website going and the restaurant is staying.
+- [ ] **To decide: keep the old Herne Hill address?** Keep paying for archieshernehill.co.uk (about £15 a year) so it forwards to the new Herne Hill page. Google already knows the old address, so Herne Hill keeps its place in search instead of starting again. Wix can still be cancelled either way.
 - [ ] **SevenRooms:** ask the account manager for API access for both venues. They issue a client ID and secret for the venue group. Ask what it costs and how long it takes.
 - [ ] **SevenRooms:** does Herne Hill have its own SevenRooms venue? Its current site takes bookings through Wix's own "book online" page. If it has one, get its booking page link.
 - [ ] **Domain:** who holds the login for archieslondon.co.uk (where it was bought, and the DNS settings)?
