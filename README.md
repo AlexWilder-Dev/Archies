@@ -61,7 +61,7 @@ Speed and smoothness:
 - **Herne Hill's home page fetches one photograph, not two.** The page head knows the time of day before anything draws, fetches that photograph straight away, and leaves the other one alone until the day/evening switch asks for it. The price board does the same. With the phone sizes, an evening visitor on a phone now fetches 119KB of photographs on arrival instead of 429KB.
 - **Less script before the page works.** The animation library's motion code arrives separately, after the page, so each site's own script is about a fifth smaller (the main site's went from 126KB to 101KB, compressed). The main site's sign rises in with CSS, so it starts with the first paint.
 - **Scrolling is smooth.** The top bar redraws only when it crosses the photograph or hides, not on every scroll frame. Scrolling holds 60 frames a second on every page, even on a phone slowed to a quarter speed.
-- **Lighthouse:** desktop scores 100 in every category on every page tested. On its slow-phone setting the restaurant pages score 92–100. The main site scores about 85–90 there, because it opens on two large shopfront photographs side by side.
+- **Lighthouse:** desktop scores 100 in every category on every page tested. On its slow-phone setting the restaurant pages score 92–100 and the main site 98–99. On this demo, SEO alone scores lower, because the pages are marked noindex.
 
 ## Editing content
 
