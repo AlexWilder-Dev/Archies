@@ -30,7 +30,9 @@ export function siteUrl(id: SiteId, sub = '') {
   return ORIGIN + sitePath(id, sub)
 }
 
-/** React Router basename for a site (no trailing slash). */
+/** React Router basename for a site. It keeps the trailing slash, so links to a
+ *  site's home page read /herne-hill/ (the address search engines are given)
+ *  rather than /herne-hill, which the server would have to redirect. */
 export function basename(id: SiteId) {
-  return sitePath(id).replace(/\/$/, '')
+  return sitePath(id)
 }

@@ -21,6 +21,10 @@ import { basename, type SiteId } from './sites'
    brings in the visitor's own time of day. */
 export function mount(site: SiteId, App: ComponentType) {
   const root = document.getElementById('root')!
+  // a home page reached without its trailing slash (/herne-hill) takes it on,
+  // so the router, whose base path ends in a slash, still finds the page
+  const home = basename(site)
+  if (location.pathname + '/' === home) history.replaceState(history.state, '', home + location.search + location.hash)
   const app = (
     <StrictMode>
       <BrowserRouter basename={basename(site)} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
