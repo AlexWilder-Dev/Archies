@@ -445,7 +445,7 @@
         "id": "lunch",
         "title": "Lunch",
         "tab": "Lunch",
-        "served": "Served from 12pm",
+        "served": "Mon–Thu 12pm–2:45pm | Fri–Sun 12pm–3:45pm",
         "food": true,
         "sections": [
           {
@@ -453,10 +453,10 @@
             "title": "Small plates",
             "items": [
               {
-                "id": "l-tortilla-chips",
-                "name": "Tortilla chips",
+                "id": "l-totopos",
+                "name": "Totopos",
                 "price": "6",
-                "desc": "& guacamole",
+                "desc": "Baked tortilla chips & guacamole",
                 "diet": [
                   "vg",
                   "gf"
@@ -473,6 +473,12 @@
                 ]
               },
               {
+                "id": "l-wings",
+                "name": "Sticky Chicken Wings",
+                "price": "9.8",
+                "desc": "Crispy chicken wings with an achiote, coconut & chipotle glaze, toasted pumpkin seeds, coriander, lime"
+              },
+              {
                 "id": "l-tuna-ceviche",
                 "name": "Tuna Ceviche",
                 "price": "11",
@@ -482,10 +488,10 @@
                 ]
               },
               {
-                "id": "l-crab-gratin",
-                "name": "Chilean crab gratin",
-                "price": "13",
-                "desc": "White and brown Devon crab, baked with roasted peppers in a three-cheese sauce, served with Rockstar toasted sourdough"
+                "id": "l-choripan",
+                "name": "Choripan Hotdog",
+                "price": "9",
+                "desc": "Grilled chorizo sausage, chimichurri, pico de gallo salsa, chipotle mayo, brioche hotdog bun"
               }
             ]
           },
@@ -497,7 +503,7 @@
                 "id": "l-california-burrito",
                 "name": "California Burrito",
                 "price": "13",
-                "desc": "Mexican rice, lrefried black beans, lime slaw, pico de gallo salsa, grated cheddar, chipotle crema, sour cream, flour tortilla wrap",
+                "desc": "Mexican rice, refried black beans, lime slaw, pico de gallo salsa, grated cheddar, chipotle crema, sour cream, flour tortilla wrap",
                 "diet": [
                   "v",
                   "gf*"
@@ -519,7 +525,7 @@
             "items": [
               {
                 "id": "l-pork-belly",
-                "name": "Pork belly",
+                "name": "Pork Belly",
                 "price": "12",
                 "desc": "Pork belly, pineapple salsa, refried beans, cabbage slaw, crispy skin, white onion, coriander, chipotle mayo",
                 "diet": [
@@ -528,21 +534,21 @@
               },
               {
                 "id": "l-beef-barbecoa",
-                "name": "Beef barbecoa",
-                "price": "10",
+                "name": "Beef Barbecoa",
+                "price": "11.5",
                 "desc": "Slow cooked pulled beef, pineapple salsa, pink pickled onion",
                 "diet": [
                   "gf"
                 ]
               },
               {
-                "id": "l-sweetcorn",
-                "name": "Chargrilled sweetcorn",
+                "id": "l-celeriac",
+                "name": "Celeriac & Chestnut",
                 "price": "9",
-                "desc": "Chargrilled sweetcorn, feta, refried beans, guacamole, pink pickled onion, toasted pumpkin seeds, aji amarillo mayo",
+                "desc": "Ancho-roasted celeriac, chestnuts and wilted spinach, green pumpkin seed & tomatillo salsa, toasted pumpkin seeds",
                 "diet": [
-                  "v",
-                  "gf"
+                  "gf",
+                  "vg"
                 ]
               }
             ]
@@ -555,7 +561,7 @@
                 "id": "l-asado",
                 "name": "Asado board (to share)",
                 "price": "48",
-                "desc": "Chargrilled Picanha steak served pink, ½ Peruvian spiced chicken, cassava fries, corn ribs, house salsas: rocoto, chimichurri, aji amarillo",
+                "desc": "Chargrilled Picanha steak, ½ Peruvian spiced chicken, cassava or French fries, corn ribs, house salsas: rocoto, chimichurri, aji amarillo",
                 "diet": [
                   "gf"
                 ]
@@ -568,7 +574,7 @@
             "items": [
               {
                 "id": "l-plaice",
-                "name": "Grilled Plaice with mango curry butter",
+                "name": "Grilled Plaice with Mango Curry Butter",
                 "price": "22",
                 "desc": "Grilled Plaice fillet, mango curry butter & charred spring onion tops, served with sautéed potatoes",
                 "diet": [
@@ -585,24 +591,14 @@
                 ]
               },
               {
-                "id": "l-fish-burger",
-                "name": "Crispy Moqueca Fish Burger",
-                "price": "18",
-                "desc": "Crispy coconut & cassava seabass, lime slaw & moqueca sauce, served with skin on French fries"
-              },
-              {
-                "id": "l-squash",
-                "name": "Roasted Squash & Quinoa Salad",
-                "price": "14",
-                "desc": "Piloncillo roasted kabocha squash, quinoa, charred corn, crispy kale, lime cashew crema",
-                "diet": [
-                  "gf",
-                  "vg"
-                ]
+                "id": "l-fish",
+                "name": "Crispy Coconut & Cassava Fish",
+                "price": "22",
+                "desc": "Crispy coconut & cassava seabass, lime slaw & moqueca sauce, served with French fries"
               },
               {
                 "id": "l-picanha",
-                "name": "Grilled Picanha steak",
+                "name": "Grilled Picanha Steak",
                 "prices": [
                   {
                     "label": "200g",
@@ -621,6 +617,16 @@
                 "diet": [
                   "gf"
                 ]
+              },
+              {
+                "id": "l-kabocha",
+                "name": "Piloncillo-Roasted Kabocha Squash",
+                "price": "14",
+                "desc": "Spiced quinoa, sautéed cavolo nero, cranberries, toasted hazelnuts & lime-cashew crema",
+                "diet": [
+                  "gf",
+                  "vg"
+                ]
               }
             ]
           },
@@ -630,7 +636,7 @@
             "items": [
               {
                 "id": "l-cassava",
-                "name": "Cassava Chips",
+                "name": "Cassava chips",
                 "price": "6",
                 "desc": "Fried cassava chips, aji amarillo mayo",
                 "diet": [
@@ -639,7 +645,7 @@
               },
               {
                 "id": "l-fries",
-                "name": "French Fries",
+                "name": "French fries",
                 "price": "4",
                 "desc": "Salted skin on French fries",
                 "diet": [
@@ -648,8 +654,8 @@
                 ]
               },
               {
-                "id": "l-greens",
-                "name": "Spring Greens",
+                "id": "l-hispi",
+                "name": "Hispi cabbage",
                 "price": "4",
                 "desc": "Garlic & lemon oil",
                 "diet": [
@@ -659,7 +665,7 @@
               },
               {
                 "id": "l-salad",
-                "name": "House Green Salad",
+                "name": "House green salad",
                 "price": "4",
                 "desc": "Butter lettuce, radish, chives, lemon dressing",
                 "diet": [
@@ -671,7 +677,7 @@
                 "id": "l-salsas",
                 "name": "Salsas",
                 "price": "2 each (all salsas 5)",
-                "desc": "chimichurri | aji amarillo mayo | rocoto",
+                "desc": "chimichurri | aji amarillo mayo | rocoto chilli",
                 "diet": [
                   "v",
                   "gf"
@@ -696,19 +702,19 @@
                 "id": "d-two-sip",
                 "name": "Two-Sip Martini",
                 "price": "6.9",
-                "desc": "A half sized dirty vodka martini."
+                "desc": "A half sized dirty vodka martini"
               },
               {
                 "id": "d-comienzo",
                 "name": "El Comieñzo",
                 "price": "6.5",
-                "desc": "A miniature Tommy’s Margarita."
+                "desc": "A miniature Tommy’s Margarita"
               },
               {
                 "id": "d-negronita",
                 "name": "Negronita",
                 "price": "6.9",
-                "desc": "A half sized classic Negroni."
+                "desc": "A half sized classic Negroni"
               }
             ]
           },
@@ -736,6 +742,7 @@
           {
             "id": "d-tacos",
             "title": "Tacos",
+            "note": "(three tacos per plate, served with lime wedges)",
             "items": [
               {
                 "id": "pork-belly-tacos",
@@ -747,19 +754,20 @@
                 ]
               },
               {
-                "id": "d-sweetcorn",
-                "name": "Chargrilled Sweetcorn",
+                "id": "d-celeriac",
+                "name": "Celeriac & Chestnut",
                 "price": "9",
-                "desc": "Chargrilled sweetcorn, feta, refried beans, pink pickles, toasted pumpkin seeds, aji amarillo mayo",
+                "desc": "Ancho-roasted celeriac, chestnuts and wilted spinach, tomatillo & pumpkin seed salsa",
                 "diet": [
-                  "gf"
+                  "gf",
+                  "vg"
                 ]
               },
               {
                 "id": "d-barbacoa",
                 "name": "Beef Barbacoa",
                 "price": "11.5",
-                "desc": "Slow cooked pulled beef, pineapple salsa, pink pickled onion",
+                "desc": "Slow-cooked beef short rib, pineapple salsa, pink pickled onion, coriander",
                 "diet": [
                   "gf"
                 ]
@@ -771,10 +779,10 @@
             "title": "Small plates",
             "items": [
               {
-                "id": "d-crab-gratin",
-                "name": "Chilean Crab Gratin",
-                "price": "13",
-                "desc": "White and brown Devon crab, baked with roasted pepper in a three-cheese sauce, served with Rockstar toasted sourdough"
+                "id": "d-wings",
+                "name": "Sticky Chicken Wings",
+                "price": "9.8",
+                "desc": "Crispy chicken wings with an achiote, coconut & chipotle glaze, toasted pumpkin seeds, coriander, lime"
               },
               {
                 "id": "tuna-ceviche",
@@ -824,6 +832,15 @@
                 ]
               },
               {
+                "id": "d-short-rib-mole",
+                "name": "Short Rib Mole",
+                "price": "19",
+                "desc": "Slow-braised beef short rib, rich chilli & cocoa mole, plantain mash, watercress",
+                "diet": [
+                  "gf"
+                ]
+              },
+              {
                 "id": "d-fish",
                 "name": "Crispy Coconut & Cassava Fish",
                 "price": "22",
@@ -854,10 +871,10 @@
                 ]
               },
               {
-                "id": "d-squash",
-                "name": "Roasted Squash & Quinoa Salad",
-                "price": "15",
-                "desc": "Piloncillo roasted Kabocha squash, quinoa, charred cord, crispy kale, lime & cashew crema",
+                "id": "d-kabocha",
+                "name": "Piloncillo-Roasted Kabocha Squash",
+                "price": "14",
+                "desc": "Spiced quinoa, sautéed cavolo nero, cranberries, toasted hazelnuts & lime-cashew crema",
                 "diet": [
                   "gf",
                   "vg"
@@ -879,7 +896,7 @@
               },
               {
                 "id": "d-cassava",
-                "name": "Cassava chips with aji amarillo mayo",
+                "name": "Cassava chips & aji amarillo mayo",
                 "price": "6",
                 "diet": [
                   "gf"
@@ -1525,12 +1542,12 @@
             "title": "Desserts",
             "items": [
               {
-                "id": "ds-pineapple",
-                "name": "Grilled Pineapple",
-                "price": "6",
-                "desc": "& coconut ice cream",
+                "id": "ds-sticky-toffee",
+                "name": "Sticky Toffee Pudding",
+                "price": "7",
+                "desc": "salted dulce de leche sauce, vanilla bean ice cream",
                 "diet": [
-                  "vg"
+                  "v"
                 ]
               },
               {
@@ -1555,13 +1572,19 @@
           },
           {
             "id": "ds-digestif",
-            "title": "Digestif",
+            "title": "Digestifs",
             "items": [
               {
-                "id": "ds-espresso-martini",
-                "name": "Espresso Martini",
-                "price": "12",
-                "desc": "Black Cow Vodka, Mr Black’s Cold Brew coffee liqueur, Climpson & Sons espresso, demerara sugar"
+                "id": "ds-xocolatl",
+                "name": "Xocolatl",
+                "price": "11",
+                "desc": "(pronounced Sho-koh-la-tl) São Tomé 58% Hot Chocolate, El Tequileno reposado tequila, Ancho Reyes chilli liqueur, milk, cream, cinnamon"
+              },
+              {
+                "id": "ds-carajillo",
+                "name": "Banana Bread Carajillo",
+                "price": "10",
+                "desc": "Appleton Estate 8 dark rum, Briottet banana liqueur, fresh espresso, demerara sugar, cream, nutmeg"
               }
             ]
           },
@@ -1851,7 +1874,7 @@
     {
       "path": "/menu/lunch/",
       "title": "Lunch menu · Archie's Herne Hill",
-      "description": "Tacos, burritos, tuna ceviche, Chilean crab gratin, pollo a la brasa and grilled picanha for lunch at Archie’s Herne Hill."
+      "description": "Tacos, burritos, sticky chicken wings, tuna ceviche, pollo a la brasa and grilled picanha for lunch at Archie’s Herne Hill."
     },
     {
       "path": "/menu/dinner/",
@@ -1871,7 +1894,7 @@
     {
       "path": "/menu/dessert/",
       "title": "Coffee, desserts & digestifs · Archie's Herne Hill",
-      "description": "Burnt Basque cheesecake, churros, grilled pineapple and espresso martinis at Archie’s Herne Hill."
+      "description": "Sticky toffee pudding, burnt Basque cheesecake, churros and after-dinner drinks like the Xocolatl at Archie’s Herne Hill."
     },
     {
       "path": "/menu/kids/",
