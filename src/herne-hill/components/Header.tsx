@@ -10,6 +10,8 @@ import { ModeToggle } from './ModeToggle'
 
 const NAV = [
   { to: '/menu/', label: 'Menus', hint: 'Brunch · lunch · dinner · drinks · kids' },
+  // ordering happens on this site, skinned over Storekit
+  ...(site.orders ? [{ to: '/order/', label: 'Order online', hint: 'Click & collect' }] : []),
   { to: '/private-hire/', label: 'Private hire', hint: `Up to ${SMALL.limits.seated} upstairs · ${LARGE.limits.standing ?? LARGE.limits.seated} in the building` },
   { to: '/', label: 'Find us', hint: site.nearby, scrollTo: 'find-us' },
 ]
@@ -20,7 +22,7 @@ function groundFor(mode: Mode) {
     if (path === '/') return overHero ? 'photo' : mode === 'evening' ? 'night' : 'cream'
     if (path.startsWith('/menu')) return mode === 'evening' ? 'night' : 'feast'
     if (path.startsWith('/private-hire')) return 'wall'
-    if (path.startsWith('/book')) return 'board'
+    if (path.startsWith('/book') || path.startsWith('/order')) return 'board'
     return 'cream'
   }
 }

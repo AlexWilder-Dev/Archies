@@ -198,6 +198,11 @@ function Board() {
               <Link to={b.menu} className="link">
                 {b.menuLabel}
               </Link>
+              {site.orders && (
+                <Link to="/order/" className="link">
+                  Order online
+                </Link>
+              )}
               <Link to="/menu/drinks/" className="link board__drinks">
                 Drinks
               </Link>

@@ -76,6 +76,10 @@ export interface SkFulfillment {
   openNow: boolean
   hoursToday: string[]
   methods: SkMethod[]
+  /** orders for a later time; without them, orders are only taken while open, to collect when ready */
+  preorders: boolean
+  /** when ordering next opens, from the venue's own hours */
+  opensNext?: { day: string; time: string }
 }
 
 export interface SkDay {
@@ -118,9 +122,9 @@ export function money(p: Pence) {
 
 const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}\u{20E3}]/gu
 
-/** Their till names, tidied for print: no emoji, and no shouting. */
+/** Their till names, tidied for print: no emoji, no till markers (a trailing *), and no shouting. */
 export function tidy(name: string) {
-  const plain = name.replace(EMOJI, ' ').replace(/\s+/g, ' ').trim()
+  const plain = name.replace(EMOJI, ' ').replace(/\*+\s*$/, '').replace(/\s+/g, ' ').trim()
   if (!plain) return name.trim()
   if (/[a-z]/.test(plain)) return plain[0].toUpperCase() + plain.slice(1)
   // ALL CAPS: sentence case, keeping short codes such as GF and S/S
@@ -159,7 +163,27 @@ interface Raw {
   [k: string]: unknown
 }
 
-export function storekit(opts: { orderUrl: string; profile: string; source: string }) {
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+/** The next time the venue's hours open, from its local time now: { day: YYYY-MM-DD, time: HH:mm }. */
+export function nextOpening(hours: { dayOfWeek?: string; opens?: string }[], localNow: string, hint?: string) {
+  const [date, clock = '00:00'] = localNow.split('T')
+  const start = new Date(`${date}T00:00:00Z`)
+  if (Number.isNaN(start.getTime())) return undefined
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(start.getTime() + i * 86400000)
+    const opens = hours
+      .filter((h) => h.dayOfWeek === WEEKDAYS[d.getUTCDay()] && typeof h.opens === 'string')
+      .map((h) => h.opens!.slice(0, 5))
+      .filter((t) => i > 0 || t > clock.slice(0, 5))
+      .sort()
+    const time = hint && opens.includes(hint) ? hint : opens[0]
+    if (time) return { day: d.toISOString().slice(0, 10), time }
+  }
+  return undefined
+}
+
+export function storekit(opts: { orderUrl: string; profile: string; source: string; itemTitle?: (name: string) => string }) {
   const endpoint = endpointFor(opts.orderUrl)
   let n = 0
 
@@ -189,7 +213,7 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
     const priceText = String(x.price ?? '').trim()
     return {
       id: typeof x.id === 'string' && x.id ? x.id : undefined,
-      name: tidy(String(x.name ?? '')),
+      name: (opts.itemTitle ?? ((n: string) => n))(tidy(String(x.name ?? ''))),
       key: String(x.name ?? ''),
       category,
       price: /^from\b/i.test(priceText) ? 0 : pence(priceText),
@@ -238,6 +262,9 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
       }
     })
     const fresh = item(x, it.category)
+    // Storekit looks dishes up by name, so where two share a name it may answer
+    // with the other one: that dish is then taken on Storekit's own page
+    if (it.id && fresh.id && fresh.id !== it.id) return { ...it, groups: [], onPageOnly: true }
     return {
       ...fresh,
       // keep what the menu said if this answer left something out
@@ -250,11 +277,13 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
   }
 
   async function fulfillment(signal?: AbortSignal): Promise<SkFulfillment> {
-    const f = await call<{ acceptingOrders?: boolean; openNow?: boolean; hoursToday?: string[]; methods?: Raw[] }>('get_available_fulfillment', {}, signal)
+    const f = await call<{ acceptingOrders?: boolean; openNow?: boolean; hoursToday?: string[]; methods?: Raw[]; acceptsPreOrders?: boolean; localNow?: string; opensNextAt?: string; openingHours?: { dayOfWeek?: string; opens?: string }[] }>('get_available_fulfillment', {}, signal)
     return {
       accepting: f.acceptingOrders !== false,
       openNow: f.openNow === true,
       hoursToday: f.hoursToday ?? [],
+      preorders: f.acceptsPreOrders !== false,
+      opensNext: f.localNow ? nextOpening(f.openingHours ?? [], f.localNow, f.opensNextAt) : undefined,
       methods: (f.methods ?? []).map((m) => ({
         method: String(m.method ?? ''),
         minimum: pence(String(m.minimumSpend ?? '0')),
@@ -276,8 +305,9 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
     return (r.slots ?? []).map((s) => ({ time: s.time, label: s.label ?? s.time }))
   }
 
-  /** Hand the basket to Storekit; the answer is its checkout, filled in. */
-  async function cart(lines: { id: string; quantity: number }[], f: { method: string; day: string; time: string }): Promise<SkCart> {
+  /** Hand the basket to Storekit; the answer is its checkout, filled in. Without a day and
+   *  time, the order is to collect as soon as it's ready. */
+  async function cart(lines: { id: string; quantity: number }[], f: { method: string; day?: string; time?: string }): Promise<SkCart> {
     const r = await call<{ continue_url?: string; totals?: { type: string; amount: number }[]; messages?: { type?: string; code?: string; content?: string; path?: string }[] }>('create_cart', {
       meta: { 'ucp-agent': { profile: opts.profile } },
       cart: { line_items: lines.map((l) => ({ item: { id: l.id }, quantity: l.quantity })), fulfillment: f },

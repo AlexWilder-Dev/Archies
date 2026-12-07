@@ -16,7 +16,8 @@
       "instagramHandle": "@archies_hernehill",
       "facebook": "https://facebook.com/profile.php?id=61570097670322",
       "giftCards": "https://app.squareup.com/gift/MLYENFKC28F78/order",
-      "maps": "https://www.google.com/maps/search/?api=1&query=Archie's%20319-321%20Railton%20Road%20London%20SE24%200JN"
+      "maps": "https://www.google.com/maps/search/?api=1&query=Archie's%20319-321%20Railton%20Road%20London%20SE24%200JN",
+      "orders": "https://order.storekit.com/archies-herne-hill-1/menu"
     },
     "hours": {
       "days": [
@@ -1886,6 +1887,11 @@
       "path": "/book/",
       "title": "Book a table · Archie's Herne Hill",
       "description": "Book brunch, lunch or dinner at Archie’s Herne Hill. Walk-ins welcome in the lounge and at the outside tables."
+    },
+    {
+      "path": "/order/",
+      "title": "Order for pickup · Archie's Herne Hill",
+      "description": "Order brunch, tacos, coffee and cocktails from Archie’s Herne Hill online and collect from 319–321 Railton Road when it’s ready. Live menu, every option, pay securely."
     }
   ],
   "events": [],

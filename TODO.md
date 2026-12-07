@@ -56,7 +56,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **Checks on the live domain:**
   - [ ] Every page opens, on a phone and a computer.
   - [ ] Booking reaches SevenRooms with the right restaurant, date, time and party size.
-  - [ ] An Archway order reaches Storekit's checkout with the basket and pickup time.
+  - [ ] An order from each restaurant reaches Storekit's checkout with the basket (and, for Archway, the pickup time).
   - [ ] A test hire enquiry arrives in Josh's inbox.
   - [ ] A test newsletter signup appears in Mailchimp.
   - [ ] An email to hello@ still arrives.
@@ -71,7 +71,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
   - Archway's → `archieslondon.co.uk/archway/`.
   - Check the hours, menu and booking links match the site.
 - [ ] **Update links elsewhere:** Instagram bios, Facebook pages, TripAdvisor and any listing sites.
-- [ ] **Storekit:** let them know online orders now start on the website. Their reports credit those orders to it.
+- [ ] **Storekit:** let them know online orders for both restaurants now start on the website. Their reports credit those orders to it.
 - [ ] **First week:** watch Search Console and Netlify for broken links or pages Google can't find.
 
 ## 5. Worth another look (optional)
@@ -83,7 +83,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 
 - [x] Three sites: main, Herne Hill, Archway. Every page is prerendered with search data.
 - [x] Content editable through Sanity (set up, waiting for an account).
-- [x] Archway ordering through Storekit, in the site's own design.
+- [x] Online ordering through Storekit at both restaurants, in the site's own design.
 - [x] The demo kept out of search (noindex); indexable automatically on the real domain.
 - [x] Speed pass: lighter scripts and photos. Slow-phone scores are 96–100, and desktop scores 100 in every category apart from SEO, which noindex holds back on the demo.
 - [x] Visit alert script removed.

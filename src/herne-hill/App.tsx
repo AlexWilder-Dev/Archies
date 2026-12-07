@@ -7,11 +7,13 @@ import { sectionKey, usePageMeta, useScrollManagement } from '../shared/page'
 import { siteUrl } from '../shared/sites'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { site } from './data/site'
 import { ModeProvider } from './lib/mode'
 import { PAGES } from './pages'
 import { Book } from './pages/Book'
 import { Home } from './pages/Home'
 import { Menu } from './pages/Menu'
+import { Order } from './pages/Order'
 import { PrivateHire } from './pages/PrivateHire'
 
 const url = (sub: string) => siteUrl('herne-hill', sub)
@@ -42,6 +44,7 @@ function Shell() {
             <Route path="/menu/:tab?" element={<Menu />} />
             <Route path="/private-hire" element={<PrivateHire />} />
             <Route path="/book" element={<Book key={loc.key} />} />
+            {site.orders && <Route path="/order" element={<Order />} />}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>

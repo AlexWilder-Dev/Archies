@@ -31,6 +31,7 @@ export function Footer() {
         { href: site.facebook, label: 'Facebook' },
       ]}
       links={[
+        ...(site.orders ? [{ to: '/order/', label: 'Order online' }] : []),
         { to: '/private-hire/', label: 'Private hire' },
         { to: '/book/', label: 'Book a table' },
       ]}

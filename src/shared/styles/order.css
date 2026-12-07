@@ -211,6 +211,23 @@
 .order-notice {
   margin-bottom: 20px;
 }
+/* collected as soon as it's ready: one way, shown as the chosen one */
+.order-asap {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--orange);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  max-width: 34rem;
+}
+.order-asap strong {
+  font-size: 19px;
+}
+.order-asap span {
+  color: var(--soft);
+}
+
 .order-wait {
   display: grid;
   gap: 14px;

@@ -5,7 +5,7 @@ import { arrowKeys, useRoving, useStepFocus } from './a11y'
 import { useLive, useNow } from './clock'
 import { AMono } from './Marks'
 import { lineId, money, storekit, type Pence, type SkCategory, type SkDay, type SkDetail, type SkFulfillment, type SkGroup, type SkItem, type SkMenu, type SkSlot } from './storekit'
-import { DAY_SHORT, addDays, fmtTime, formatKey, monthShort, parseKey } from './time'
+import { DAY_NAMES, DAY_SHORT, addDays, fmtTime, formatKey, monthShort, parseKey } from './time'
 import './styles/order.css'
 
 export interface OrderConfig {
@@ -24,12 +24,21 @@ export interface OrderConfig {
   maps: string
   phone?: string
   tel?: string
+  /** for allergy questions, where there's no phone */
+  email?: string
   menuHref: string
   bookHref: string
   /** where the basket is kept in this browser */
   storageKey: string
   /** tidy a category name further for this venue */
   categoryTitle?: (title: string) => string
+  /** tidy a dish name further for this venue (till codes and the like) */
+  itemTitle?: (name: string) => string
+  /** the order categories are shown in, by title; any not matched follow in Storekit's order */
+  categoryOrder?: RegExp[]
+  /** the venue takes orders to collect as soon as they're ready, not for a chosen time.
+   *  Only for the words drawn before Storekit answers: its own answer decides. */
+  asap?: boolean
 }
 
 interface Choice {
@@ -113,7 +122,7 @@ function ruleFor(g: SkGroup) {
 export function OrderView({ c }: { c: OrderConfig }) {
   const live = useLive()
   const now = useNow()
-  const sk = useMemo(() => storekit({ orderUrl: c.orders, profile: c.profile, source: c.source }), [c.orders, c.profile, c.source])
+  const sk = useMemo(() => storekit({ orderUrl: c.orders, profile: c.profile, source: c.source, itemTitle: c.itemTitle }), [c.orders, c.profile, c.source, c.itemTitle])
   const [params, setParams] = useSearchParams()
 
   const [menu, setMenu] = useState<SkMenu | null>(null)
@@ -223,24 +232,33 @@ export function OrderView({ c }: { c: OrderConfig }) {
   const method = ful?.methods.find((m) => /pick|collect/i.test(m.method)) ?? ful?.methods[0]
   const minimum = method?.minimum ?? 0
   const short = Math.max(0, minimum - subtotal)
-  const accepting = !!menu?.accepting && !!ful?.accepting && !!method
+  // a venue without pre-orders takes orders only while it's open, to collect as soon as they're ready
+  const asapOnly = ful ? !ful.preorders : !!c.asap
+  const asapNow = !!method && (method.asap || (!method.timeRequired && !!ful?.openNow))
+  const accepting = !!menu?.accepting && !!ful?.accepting && !!method && (ful.preorders || asapNow)
   const inBasket = useMemo(() => {
     const m = new Map<string, number>()
     for (const l of lines) m.set(l.itemId, (m.get(l.itemId) ?? 0) + l.qty)
     return m
   }, [lines])
 
-  const categories = useMemo(
-    () => (menu?.categories ?? []).map((k): SkCategory => ({ ...k, title: c.categoryTitle ? c.categoryTitle(k.title) : k.title })),
-    [menu, c],
-  )
+  const categories = useMemo(() => {
+    const list = (menu?.categories ?? []).map((k): SkCategory => ({ ...k, title: c.categoryTitle ? c.categoryTitle(k.title) : k.title }))
+    const order = c.categoryOrder
+    if (!order?.length) return list
+    const rank = (k: SkCategory) => {
+      const i = order.findIndex((re) => re.test(k.title))
+      return i < 0 ? order.length : i
+    }
+    return list.map((k, i) => ({ k, i })).sort((a, b) => rank(a.k) - rank(b.k) || a.i - b.i).map((x) => x.k)
+  }, [menu, c])
 
   // pickup days, then the chosen day's times. Storekit weighs them by the size of
   // the order, read when asked rather than on every change, to keep requests few.
   const size = useRef({ subtotal: 0, count: 0 })
   size.current = { subtotal: lines.reduce((n, l) => n + l.unit * l.qty, 0), count: lines.reduce((n, l) => n + l.qty, 0) }
   useEffect(() => {
-    if (!checkout || !method) return
+    if (!checkout || !method || asapOnly) return
     const ac = new AbortController()
     setSlotsFailed(false)
     sk.days(method.method, size.current.subtotal, size.current.count, ac.signal)
@@ -255,10 +273,10 @@ export function OrderView({ c }: { c: OrderConfig }) {
         }
       })
     return () => ac.abort()
-  }, [checkout, method, sk, refresh])
+  }, [checkout, method, asapOnly, sk, refresh])
 
   useEffect(() => {
-    if (!checkout || !method || !day) return
+    if (!checkout || !method || !day || asapOnly) return
     const ac = new AbortController()
     sk.slots(method.method, day, size.current.subtotal, size.current.count, ac.signal)
       .then((s) => {
@@ -272,7 +290,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
         }
       })
     return () => ac.abort()
-  }, [checkout, method, day, sk, refresh])
+  }, [checkout, method, day, asapOnly, sk, refresh])
 
   // keep the chosen day in view on the strip
   useEffect(() => {
@@ -330,17 +348,18 @@ export function OrderView({ c }: { c: OrderConfig }) {
     setSaid('Your order is empty.')
   }
 
-  const ready = checkout && accepting && !!day && !!time && short === 0 && !sending
+  const timed = !!day && !!time
+  const ready = checkout && accepting && (asapOnly || timed) && short === 0 && !sending
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (!ready || !method || !day || !time) return
+    if (!ready || !method || (!asapOnly && (!day || !time))) return
     setSending(true)
     setNotice(null)
     try {
       const r = await sk.cart(
         lines.map((l) => ({ id: lineId(l.itemId, l.options.map((o) => o.id)), quantity: l.qty })),
-        { method: method.method, day, time },
+        asapOnly ? { method: method.method } : { method: method.method, day: day!, time: time! },
       )
       if (!r.problems.length) {
         save(c.storageKey, { v: 1, at: Date.now(), lines, sent: Date.now() })
@@ -358,7 +377,8 @@ export function OrderView({ c }: { c: OrderConfig }) {
         setLines((ls) => ls.filter((_, i) => !soldOut.has(i)))
         parts.push(`Sorry, ${names.join(', ')} ${names.length === 1 ? 'has' : 'have'} just sold out, so we’ve taken ${names.length === 1 ? 'it' : 'them'} out.`)
       }
-      if (timeGone) {
+      if (timeGone && asapOnly) parts.push('We’ve just stopped taking orders for collection. Please try again later.')
+      else if (timeGone) {
         setTime(null)
         setRefresh((n) => n + 1)
         parts.push('That pickup time has just gone. Please choose another.')
@@ -376,12 +396,14 @@ export function OrderView({ c }: { c: OrderConfig }) {
     ? 'Opening checkout…'
     : short > 0
       ? `Add ${money(short)} more · minimum ${money(minimum)}`
-      : !day || !time
+      : !asapOnly && !timed
         ? 'Choose a pickup time'
         : `Continue to payment · ${money(subtotal)}`
 
+  const relDay = (k: string) => (k === now.key ? 'today' : k === addDays(now.key, 1) ? 'tomorrow' : `on ${DAY_NAMES[parseKey(k).weekday]}`)
   const dayLabel = (k: string) => (k === now.key ? 'Today' : k === addDays(now.key, 1) ? 'Tmrw' : DAY_SHORT[parseKey(k).weekday])
   const slotText = (s: SkSlot) => {
+    if (s.time === 'ASAP') return { short: 'ASAP', long: 'As soon as it’s ready' }
     const [a, b] = s.label.split(/[–-]/)
     return { short: fmtTime(minsOf(a ?? s.time)), long: b ? `${fmtTime(minsOf(a))} to ${fmtTime(minsOf(b))}` : fmtTime(minsOf(s.time)) }
   }
@@ -405,7 +427,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
             <p className="label">How it works</p>
             <ol>
               <li>Choose from today’s menu.</li>
-              <li>Pick a time to collect.</li>
+              <li>{asapOnly ? 'Collect it as soon as it’s ready.' : 'Pick a time to collect.'}</li>
               <li>Pay on Storekit, who run our online orders.</li>
             </ol>
           </aside>
@@ -432,7 +454,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
           ) : failed || !menu ? (
             <Unreachable c={c} onRetry={() => setAttempt((n) => n + 1)} />
           ) : !accepting ? (
-            <Closed c={c} hours={ful?.hoursToday ?? []} />
+            <Closed c={c} hours={ful?.hoursToday ?? []} next={ful && !ful.preorders && ful.opensNext ? `${fmtTime(minsOf(ful.opensNext.time))} ${relDay(ful.opensNext.day)}` : undefined} />
           ) : !checkout ? (
             <>
               <article className="arch g-paper order-paper">
@@ -466,6 +488,14 @@ export function OrderView({ c }: { c: OrderConfig }) {
                         Call us on{' '}
                         <a className="text-link" href={`tel:${c.tel}`}>
                           {c.phone}
+                        </a>{' '}
+                        before you order and we’ll talk you through the menu.
+                      </>
+                    ) : c.email ? (
+                      <>
+                        Email us at{' '}
+                        <a className="text-link" href={`mailto:${c.email}`}>
+                          {c.email}
                         </a>{' '}
                         before you order and we’ll talk you through the menu.
                       </>
@@ -513,73 +543,87 @@ export function OrderView({ c }: { c: OrderConfig }) {
                 )}
               </section>
 
-              <fieldset className="book-step">
-                <legend className="book-step__legend">
-                  <span className="enq__n">02</span> Which day?
-                </legend>
-                {days === null && !slotsFailed ? (
-                  <p className="book-step__date" role="status">
-                    Finding pickup times…
+              {asapOnly ? (
+                <section className="book-step" aria-labelledby="order-when">
+                  <h2 id="order-when" className="book-step__legend">
+                    <span className="enq__n">02</span> When?
+                  </h2>
+                  <p className="order-asap">
+                    <strong>As soon as it’s ready</strong>
+                    <span>Today, from {c.pickupFrom}</span>
                   </p>
-                ) : days && days.length ? (
-                  <div className="days" ref={strip} role="radiogroup" onKeyDown={arrowKeys} aria-label="Pickup day">
-                    {days.map((d) => {
-                      const p = parseKey(d.day)
-                      return (
-                        <button key={d.day} type="button" role="radio" aria-checked={d.day === day} className="day" onClick={() => setDay(d.day)} aria-label={`${formatKey(d.day)}, ${plural(d.count, 'pickup time')}`}>
-                          <span className="day__dow">{dayLabel(d.day)}</span>
-                          <span className="day__num">{p.d}</span>
-                          <span className="day__mon">{monthShort(d.day)}</span>
-                          <span className="day__till">{plural(d.count, 'time')}</span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                ) : (
-                  <p className="enq__nudge">
-                    {slotsFailed ? (
-                      <>
-                        We couldn’t get the pickup times just now.{' '}
-                        <button type="button" className="linkish" onClick={() => setRefresh((n) => n + 1)}>
-                          Try again
-                        </button>
-                      </>
+                </section>
+              ) : (
+                <>
+                  <fieldset className="book-step">
+                    <legend className="book-step__legend">
+                      <span className="enq__n">02</span> Which day?
+                    </legend>
+                    {days === null && !slotsFailed ? (
+                      <p className="book-step__date" role="status">
+                        Finding pickup times…
+                      </p>
+                    ) : days && days.length ? (
+                      <div className="days" ref={strip} role="radiogroup" onKeyDown={arrowKeys} aria-label="Pickup day">
+                        {days.map((d) => {
+                          const p = parseKey(d.day)
+                          return (
+                            <button key={d.day} type="button" role="radio" aria-checked={d.day === day} className="day" onClick={() => setDay(d.day)} aria-label={`${formatKey(d.day)}, ${plural(d.count, 'pickup time')}`}>
+                              <span className="day__dow">{dayLabel(d.day)}</span>
+                              <span className="day__num">{p.d}</span>
+                              <span className="day__mon">{monthShort(d.day)}</span>
+                              <span className="day__till">{plural(d.count, 'time')}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
                     ) : (
-                      <>
-                        There are no pickup times left in the next few days.{' '}
-                        <a className="text-link" href={c.orders} target="_blank" rel="noreferrer">
-                          See Storekit
-                        </a>
-                      </>
+                      <p className="enq__nudge">
+                        {slotsFailed ? (
+                          <>
+                            We couldn’t get the pickup times just now.{' '}
+                            <button type="button" className="linkish" onClick={() => setRefresh((n) => n + 1)}>
+                              Try again
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            There are no pickup times left in the next few days.{' '}
+                            <a className="text-link" href={c.orders} target="_blank" rel="noreferrer">
+                              See Storekit
+                            </a>
+                          </>
+                        )}
+                      </p>
                     )}
-                  </p>
-                )}
-              </fieldset>
+                  </fieldset>
 
-              <fieldset className="book-step" disabled={!day}>
-                <legend className="book-step__legend">
-                  <span className="enq__n">03</span> What time?
-                </legend>
-                {day && <p className="book-step__date">{formatKey(day)}</p>}
-                {day && daySlots === null && !slotsFailed ? (
-                  <p className="small muted" role="status">
-                    Finding times…
-                  </p>
-                ) : daySlots && daySlots.length ? (
-                  <div className="slots" role="radiogroup" onKeyDown={arrowKeys} aria-label="Pickup time">
-                    {daySlots.map((s) => {
-                      const t = slotText(s)
-                      return (
-                        <button key={s.time} type="button" role="radio" aria-checked={time === s.time} className="slot" onClick={() => setTime(s.time)} aria-label={t.long}>
-                          {t.short}
-                        </button>
-                      )
-                    })}
-                  </div>
-                ) : day && daySlots ? (
-                  <p className="enq__nudge">No times left on this day. Pick another.</p>
-                ) : null}
-              </fieldset>
+                  <fieldset className="book-step" disabled={!day}>
+                    <legend className="book-step__legend">
+                      <span className="enq__n">03</span> What time?
+                    </legend>
+                    {day && <p className="book-step__date">{formatKey(day)}</p>}
+                    {day && daySlots === null && !slotsFailed ? (
+                      <p className="small muted" role="status">
+                        Finding times…
+                      </p>
+                    ) : daySlots && daySlots.length ? (
+                      <div className="slots" role="radiogroup" onKeyDown={arrowKeys} aria-label="Pickup time">
+                        {daySlots.map((s) => {
+                          const t = slotText(s)
+                          return (
+                            <button key={s.time} type="button" role="radio" aria-checked={time === s.time} className="slot" onClick={() => setTime(s.time)} aria-label={t.long}>
+                              {t.short}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ) : day && daySlots ? (
+                      <p className="enq__nudge">No times left on this day. Pick another.</p>
+                    ) : null}
+                  </fieldset>
+                </>
+              )}
 
               {notice && <NoticeLine n={notice} />}
 
@@ -616,7 +660,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
                 </div>
                 <div>
                   <dt>Collect</dt>
-                  <dd>{day && chosen ? `${dayLabel(day)} ${parseKey(day).d} ${monthShort(day)} · ${slotText(chosen).short}` : '—'}</dd>
+                  <dd>{asapOnly ? 'Today · when ready' : day && chosen ? `${dayLabel(day)} ${parseKey(day).d} ${monthShort(day)} · ${slotText(chosen).short}` : '—'}</dd>
                 </div>
               </dl>
             ) : (
@@ -630,7 +674,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
                 </dl>
                 {short > 0 && <p className="small muted order-ticket__min">Minimum for collection {money(minimum)}</p>}
                 <button type="button" className="btn btn--block" onClick={() => toStage('checkout')} disabled={!accepting}>
-                  Choose a pickup time
+                  {asapOnly ? 'Check your order' : 'Choose a pickup time'}
                 </button>
               </>
             )}
@@ -1029,12 +1073,16 @@ function Unreachable({ c, onRetry }: { c: OrderConfig; onRetry: () => void }) {
   )
 }
 
-function Closed({ c, hours }: { c: OrderConfig; hours: string[] }) {
+function Closed({ c, hours, next }: { c: OrderConfig; hours: string[]; next?: string }) {
   return (
     <div className="book-step order-wait">
       <h2 className="book-step__legend">Online orders are closed right now</h2>
       <p>
-        {hours.length ? `Today we’re taking orders ${hours.join(', ').replace(/–/g, ' to ')}. ` : ''}Do come in, or have a look at the menu for next time.
+        {next ? (
+          `Orders for collection open again at ${next}. Have a look at the menu in the meantime.`
+        ) : (
+          <>{hours.length ? `Today we’re taking orders ${hours.join(', ').replace(/–/g, ' to ')}. ` : ''}Do come in, or have a look at the menu for next time.</>
+        )}
       </p>
       <div className="actions">
         <Link className="btn" to={c.menuHref}>

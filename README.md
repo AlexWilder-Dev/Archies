@@ -8,7 +8,7 @@ Speculative demo sites for **Archie's**, two neighbourhood restaurants in London
 | **Archie's Herne Hill** | `/Archies/herne-hill/` | All-day Latin American restaurant and cocktail bar, 319–321 Railton Road, SE24. |
 | **Archie's Archway** | `/Archies/archway/` | Neighbourhood restaurant, plant shop and event space, 36 Highgate Hill, N19. |
 
-These are front-end demos: full visual design and interactions, with the content ready to be edited in Sanity (see below). The booking, private-hire enquiry and newsletter forms only show their success states. Archway's online ordering is real: see [Ordering for pickup](#ordering-for-pickup-archway).
+These are front-end demos: full visual design and interactions, with the content ready to be edited in Sanity (see below). The booking, private-hire enquiry and newsletter forms only show their success states. Online ordering at both restaurants is real: see [Ordering for pickup](#ordering-for-pickup).
 
 ## One group, three sites, one domain
 
@@ -16,7 +16,7 @@ The main site links to both restaurants, and every page of each restaurant links
 
 - **Every page is a real page.** Each URL (for example `/herne-hill/menu/brunch/`) is prerendered to HTML at build time with its own title, description, canonical link and link-preview tags, then the app takes over in the browser.
 - **Structured data** (schema.org) on every page: each restaurant is a `Restaurant` with its address, opening hours and menus, and a `parentOrganization` pointing at the `Organization` on the main site, which lists both as `subOrganization`. Menu pages carry their menus as `Menu` data with prices, and sub-pages have breadcrumbs (Archie's › Herne Hill › Menus › Brunch).
-- **Restaurants as search results**: opening hours, price range, map link, menus, a "reserve" action and (for Archway) an "order for pickup" action are in each restaurant's data, and events (supper clubs, pop-ups) become `Event` data on their dates.
+- **Restaurants as search results**: opening hours, price range, map link, menus, a "reserve" action and an "order for pickup" action are in each restaurant's data, and events (supper clubs, pop-ups) become `Event` data on their dates.
 - **`sitemap.xml` and `robots.txt`** list all pages of all three sites. Search engines are allowed large image previews. Moved pages redirect and are kept out of the index, and a missing page under a restaurant sends people to that restaurant's home page.
 - Links from the earlier one-site demo (`#/menu?tab=drinks`, `#/book`…) redirect to the matching Herne Hill page.
 
@@ -26,23 +26,23 @@ For production the structure works best as **folders of one domain** (for exampl
 
 ## What's in each
 
-- **Herne Hill**: the day/evening site from the earlier round. London time decides the state (evening from 5:30pm, Wednesday to Saturday), and the Day / Evening switch overrides it. It has the photo hero, the price board, the wall of prints with neon, feasting and private hire in the arch, menus set inside the arch as printed, both hire spaces with a seven-step enquiry, and booking.
+- **Herne Hill**: the day/evening site from the earlier round. London time decides the state (evening from 5:30pm, Wednesday to Saturday), and the Day / Evening switch overrides it. It has the photo hero, the price board, the wall of prints with neon, feasting and private hire in the arch, menus set inside the arch as printed, both hire spaces with a seven-step enquiry, and booking. Ordering for collection happens on the site, over Storekit (below).
 - **Archway**: a daytime room, 8am–4pm on weekdays and 9am–4pm at weekends, so there is no evening state. The corner shopfront has yellow columns and green awnings. The chalkboard has the yellow zigzag border of the boards behind the counter, and switches itself from morning to lunch at twelve. The gallery wall over the green dado has yellow price-tag captions and hanging planters. Supper clubs and private hire sit in the arch. Menus are transcribed from archieslondon.co.uk. The enquiry for the whole restaurant goes to Josh. Booking runs to the kitchen's hours. Ordering for collection happens on the site, over Storekit (below).
 - **Main site**: the Archie's sign, then a door into each restaurant: its dining room in an arch framed in its own colour, with live open/closed status, Book a table and Menus. Both restaurants fit on a phone's first screen. Then a "which one?" board based on what each place really offers, events at both, and the three rooms for hire. Its careers page (`/careers/`, the same address as on the current archieslondon.co.uk) covers both restaurants, and every footer on all three sites links to it.
 
-## Ordering for pickup (Archway)
+## Ordering for pickup
 
-`/archway/order/` is Archie's Storekit ordering, in the site's own design. Storekit publishes each venue's ordering through a small public endpoint, worked out from the Storekit link, and the page talks to it directly from the browser, with no server of our own:
+`/archway/order/` and `/herne-hill/order/` are each restaurant's Storekit ordering, in the site's own design. Storekit publishes each venue's ordering through a small public endpoint, worked out from the Storekit link, and the page talks to it directly from the browser, with no server of our own:
 
-1. **The live menu** comes from Storekit when the page opens: every category, dish, price and what has sold out, set on menu paper in the arch. Tidying is only cosmetic (emoji and capitals out of the till names).
+1. **The live menu** comes from Storekit when the page opens: every category, dish, price and what has sold out, set on menu paper in the arch. Tidying is only cosmetic: emoji, till markers (a trailing `*`, Herne Hill's "(HH)") and capitals come out of the till names, and Herne Hill's categories show food first, then drinks.
 2. **Choosing a dish** opens a sheet with its choices from Storekit: sizes and flavours that must be picked, add-ons with their prices and limits, and anything sold out greyed out. The price updates as you choose.
 3. **The basket** is kept on the page and in the browser for twelve hours, and checked against the menu each time the page opens (prices as they are now, sold-out dishes taken out with a note).
-4. **Pickup day and time** come from Storekit's own slots, with the venue's minimum spend.
+4. **When to collect** follows how each restaurant has set up Storekit. Archway takes orders ahead: the customer picks a day and time from Storekit's own slots, with the venue's minimum spend. Herne Hill takes orders only while it's open, to collect as soon as they're ready; outside those hours the page says when ordering opens next. If either restaurant changes this in Storekit, the page follows.
 5. **Paying**: the basket and pickup time go to Storekit as a cart, and Storekit returns a link to its checkout with everything filled in. The customer pays there. Nothing is ordered or charged until they finish on Storekit. If Storekit reports a problem (a dish sold out in the meantime, a time that has gone), the page says so and lets them fix it.
 
-If Storekit can't be reached, the page offers a retry and a link straight to Storekit. Dishes that Storekit only takes on its own page (currently the French toast) link there. The link to Storekit is `venue.links.orders` in `content/archway.json`: the page, the links in the bar, footer and home page, and the search data all follow it. To take ordering off the site, remove the link and the `/order/` page entry. Storekit's reports credit these orders to the website (`utm_source` the site's domain, `utm_medium=website`).
+If Storekit can't be reached, the page offers a retry and a link straight to Storekit. Dishes that Storekit only takes on its own page (currently Archway's French toast) link there, as do dishes that share a name with another dish (Herne Hill has two Lattes), because Storekit looks dishes up by name. The link to Storekit is `venue.links.orders` in each restaurant's content file (`content/archway.json`, `content/herne-hill.json`): the page, the links in the bar, footer and home page, and the search data all follow it. To take ordering off the site, remove the link and the `/order/` page entry. Storekit's reports credit these orders to the website (`utm_source` the site's domain, `utm_medium=website`).
 
-Code: `src/shared/storekit.ts` (talking to Storekit), `src/shared/OrderView.tsx` and `src/shared/styles/order.css` (the page), `src/archway/pages/Order.tsx` (Archway's settings).
+Code: `src/shared/storekit.ts` (talking to Storekit), `src/shared/OrderView.tsx` and `src/shared/styles/order.css` (the page), `src/archway/pages/Order.tsx` and `src/herne-hill/pages/Order.tsx` (each restaurant's settings).
 
 ## Accessibility and speed
 

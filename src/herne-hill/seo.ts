@@ -24,6 +24,7 @@ export const RESTAURANT = () =>
     sameAs: [site.instagram, site.facebook],
     map: site.maps,
     menus: MENUS,
+    order: site.orders ? 'order/' : undefined,
   })
 
 /** Structured data for a Herne Hill page. */
