@@ -1,5 +1,5 @@
 import { OrderView, type OrderConfig } from '../../shared/OrderView'
-import { ORIGIN, siteUrl } from '../../shared/sites'
+import { ORIGIN, sitePath, siteUrl } from '../../shared/sites'
 import { site } from '../data/site'
 
 const CONFIG: OrderConfig = {
@@ -16,6 +16,8 @@ const CONFIG: OrderConfig = {
   email: site.email,
   menuHref: '/menu/',
   bookHref: '/book/',
+  // dish photos, read from Storekit at each build
+  photos: sitePath('hub', 'storekit/herne-hill.json'),
   storageKey: 'archies-herne-hill-order',
   // Herne Hill takes orders while it's open, to collect as soon as they're ready
   asap: true,

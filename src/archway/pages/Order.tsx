@@ -1,5 +1,5 @@
 import { OrderView, type OrderConfig } from '../../shared/OrderView'
-import { ORIGIN, siteUrl } from '../../shared/sites'
+import { ORIGIN, sitePath, siteUrl } from '../../shared/sites'
 import { site } from '../data/site'
 
 const CONFIG: OrderConfig = {
@@ -16,6 +16,8 @@ const CONFIG: OrderConfig = {
   tel: site.tel,
   menuHref: '/menu/',
   bookHref: '/book/',
+  // dish photos, read from Storekit at each build
+  photos: sitePath('hub', 'storekit/archway.json'),
   storageKey: 'archies-archway-order',
   // the page is already Highgate Hill's
   categoryTitle: (t) => t.replace(/\s*\(Highgate Hill\)\s*$/i, ''),

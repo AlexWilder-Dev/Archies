@@ -338,3 +338,39 @@ export function checkoutLink(url: string, source: string) {
     return url
   }
 }
+
+/* ---- dish photos ----
+   The live menu comes without photos. The build reads them from the data
+   Storekit's own page uses (scripts/storekit-photos.mjs) and writes each
+   dish's photo id to a small file next to the site; the page links to the
+   photos on Uploadcare, Storekit's image service, cut to size there. */
+
+/** Each dish's photo id, by the dish's Storekit id (or "name:" and its name). */
+export type SkPhotos = Record<string, string>
+
+const PHOTO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** The dish photos from the last build; none at all if the file can't be read. */
+export async function loadPhotos(url: string | undefined, signal?: AbortSignal): Promise<SkPhotos> {
+  if (!url) return {}
+  try {
+    const res = await fetch(url, { signal })
+    if (!res.ok) return {}
+    const all = (await res.json()) as unknown
+    if (!all || typeof all !== 'object') return {}
+    return Object.fromEntries(Object.entries(all as Record<string, unknown>).filter((e): e is [string, string] => typeof e[1] === 'string' && PHOTO_ID.test(e[1])))
+  } catch {
+    return {}
+  }
+}
+
+/** A dish's photo id, if it has one. */
+export function photoOf(photos: SkPhotos, it: SkItem) {
+  return (it.id && photos[it.id]) || photos['name:' + it.key.trim()] || undefined
+}
+
+/** A photo cut to w × h CSS pixels, with sharper copies for sharper screens. */
+export function photoSrc(id: string, w: number, h: number) {
+  const at = (k: number) => `https://ucarecdn.com/${id}/-/scale_crop/${w * k}x${h * k}/center/-/format/auto/-/quality/smart/`
+  return { src: at(1), srcSet: `${at(1)} 1x, ${at(2)} 2x, ${at(3)} 3x` }
+}

@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { arrowKeys, useRoving, useStepFocus } from './a11y'
 import { useLive, useNow } from './clock'
 import { AMono } from './Marks'
-import { lineId, money, storekit, type Pence, type SkCategory, type SkDay, type SkDetail, type SkFulfillment, type SkGroup, type SkItem, type SkMenu, type SkSlot } from './storekit'
+import { lineId, loadPhotos, money, photoOf, photoSrc, storekit, type Pence, type SkCategory, type SkDay, type SkDetail, type SkFulfillment, type SkGroup, type SkItem, type SkMenu, type SkPhotos, type SkSlot } from './storekit'
 import { DAY_NAMES, DAY_SHORT, addDays, fmtTime, formatKey, monthShort, parseKey } from './time'
 import './styles/order.css'
 
@@ -36,6 +36,8 @@ export interface OrderConfig {
   itemTitle?: (name: string) => string
   /** the order categories are shown in, by title; any not matched follow in Storekit's order */
   categoryOrder?: RegExp[]
+  /** the dish photos from the last build (public/storekit/{site}.json) */
+  photos?: string
   /** the venue takes orders to collect as soon as they're ready, not for a chosen time.
    *  Only for the words drawn before Storekit answers: its own answer decides. */
   asap?: boolean
@@ -127,6 +129,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
 
   const [menu, setMenu] = useState<SkMenu | null>(null)
   const [ful, setFul] = useState<SkFulfillment | null>(null)
+  const [photos, setPhotos] = useState<SkPhotos>({})
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
@@ -164,10 +167,13 @@ export function OrderView({ c }: { c: OrderConfig }) {
     }
     const ac = new AbortController()
     setFailed(false)
-    Promise.all([sk.menu(ac.signal), sk.fulfillment(ac.signal)])
-      .then(([m, f]) => {
+    // the photos come with the menu, so the rows don't shift when they arrive; but never hold it up
+    const pics = Promise.race([loadPhotos(c.photos, ac.signal), new Promise<SkPhotos>((r) => window.setTimeout(() => r({}), 4000))])
+    Promise.all([sk.menu(ac.signal), sk.fulfillment(ac.signal), pics])
+      .then(([m, f, p]) => {
         setMenu(m)
         setFul(f)
+        setPhotos(p)
       })
       .catch((e) => {
         if (!ac.signal.aborted) {
@@ -176,7 +182,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
         }
       })
     return () => ac.abort()
-  }, [live, sk, attempt])
+  }, [live, sk, attempt, c.photos])
 
   // the basket from earlier, in this browser
   useEffect(() => {
@@ -470,10 +476,10 @@ export function OrderView({ c }: { c: OrderConfig }) {
                       <h3 id={`c-${k.slug}-h`} className="ocat__title" tabIndex={-1}>
                         {k.title}
                       </h3>
-                      <ul className="oitems">
+                      <ul className={`oitems ${k.items.some((it) => photoOf(photos, it)) ? 'oitems--pics' : ''}`}>
                         {k.items.map((it) => (
                           <li key={it.id ?? it.key}>
-                            <ItemRow it={it} n={it.id ? (inBasket.get(it.id) ?? 0) : 0} orders={c.orders} onOpen={openItem} />
+                            <ItemRow it={it} photo={photoOf(photos, it)} n={it.id ? (inBasket.get(it.id) ?? 0) : 0} orders={c.orders} onOpen={openItem} />
                           </li>
                         ))}
                       </ul>
@@ -687,7 +693,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
         </aside>
       </div>
 
-      <ItemSheet item={open} orders={c.orders} load={(it) => loadDetail(sk, details.current, it)} onClose={closeItem} onAdd={add} />
+      <ItemSheet item={open} photo={open ? photoOf(photos, open) : undefined} orders={c.orders} load={(it) => loadDetail(sk, details.current, it)} onClose={closeItem} onAdd={add} />
     </div>
   )
 }
@@ -777,12 +783,26 @@ function CategoryBar({ categories }: { categories: SkCategory[] }) {
   )
 }
 
-function ItemRow({ it, n, orders, onOpen }: { it: SkItem; n: number; orders: string; onOpen: (it: SkItem, el: HTMLElement) => void }) {
+/** A dish's photo, in an arch. Fades in once it has loaded; gone if it can't be.
+    (Keyed by photo, so a different one starts afresh.) */
+function Pic({ id, w, h, className, eager }: { id: string; w: number; h: number; className: string; eager?: boolean }) {
+  const [state, setState] = useState<'loading' | 'in' | 'gone'>('loading')
+  if (state === 'gone') return null
+  const { src, srcSet } = photoSrc(id, w, h)
+  return (
+    <span className={`opic arch ${className}`} data-state={state} aria-hidden="true">
+      <img src={src} srcSet={srcSet} width={w} height={h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" onLoad={() => setState('in')} onError={() => setState('gone')} />
+    </span>
+  )
+}
+
+function ItemRow({ it, photo, n, orders, onOpen }: { it: SkItem; photo?: string; n: number; orders: string; onOpen: (it: SkItem, el: HTMLElement) => void }) {
   const body = (
     <>
       <span className="oitem__name">{it.name}</span>
       <span className="oitem__price">{it.priceText}</span>
       {it.description && <span className="oitem__desc">{it.description}</span>}
+      {photo && <Pic key={photo} id={photo} w={88} h={108} className="oitem__pic" />}
     </>
   )
   if (!it.id)
@@ -833,7 +853,7 @@ function Lines({ lines, onQty, compact }: { lines: Line[]; onQty: (key: string, 
 }
 
 /** A dish and its choices, in a sheet over the page. */
-function ItemSheet({ item, orders, load, onClose, onAdd }: { item: SkItem | null; orders: string; load: (it: SkItem) => Promise<SkDetail>; onClose: () => void; onAdd: (d: SkDetail, options: Choice[], unit: Pence, qty: number) => void }) {
+function ItemSheet({ item, photo, orders, load, onClose, onAdd }: { item: SkItem | null; photo?: string; orders: string; load: (it: SkItem) => Promise<SkDetail>; onClose: () => void; onAdd: (d: SkDetail, options: Choice[], unit: Pence, qty: number) => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [d, setD] = useState<SkDetail | null>(null)
   const [err, setErr] = useState(false)
@@ -932,11 +952,14 @@ function ItemSheet({ item, orders, load, onClose, onAdd }: { item: SkItem | null
     >
       <form className="osheet__inner" onSubmit={submit} noValidate>
         <header className="osheet__head">
-          <h2 id="osheet-title" className="print osheet__title">
-            {item.name}
-          </h2>
-          <p className="osheet__price">{item.priceText}</p>
-          {item.description && <p className="osheet__desc">{item.description}</p>}
+          {photo && <Pic key={photo} id={photo} w={152} h={188} className="osheet__pic" eager />}
+          <div className="osheet__text">
+            <h2 id="osheet-title" className="print osheet__title">
+              {item.name}
+            </h2>
+            <p className="osheet__price">{item.priceText}</p>
+            {item.description && <p className="osheet__desc">{item.description}</p>}
+          </div>
           <button type="button" className="osheet__close" onClick={close} aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.6" />
