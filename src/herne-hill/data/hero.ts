@@ -7,5 +7,5 @@ export const HERO: Record<Mode, { photo: PhotoName; position: string; line: stri
   evening: { photo: 'steak-over-flames', position: '50% 40%', line: 'Dinner from the grill, cocktails at the bar' },
 }
 
-/** It fills the screen at every width. */
+/** It fills the screen at every width (the photo's own shape sets how wide a file it asks for, see fillSizes). */
 export const HERO_SIZES = '100vw'

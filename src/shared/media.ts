@@ -57,13 +57,13 @@ export const ALT: Record<PhotoName, string> = {
   'aw-brunch-spread-table': 'Brunch for the table: French toast, a salad, a burger, a breakfast plate and a green juice',
 }
 
-/** `xl`: the photo also comes 2400px wide, for one that fills a big, sharp screen */
+/** `xl`: the photo also comes 1920 and 2400px wide, for one that fills a big, sharp screen */
 export const media = manifest as Record<PhotoName, { w: number; h: number; tone: string; xl?: boolean }>
 
 const BASE: string = (import.meta.env ?? {}).BASE_URL || '/Archies/'
 
-export type Width = 360 | 720 | 960 | 1440 | 2400
-const WIDTHS: Width[] = [360, 720, 960, 1440, 2400]
+export type Width = 360 | 720 | 960 | 1440 | 1920 | 2400
+const WIDTHS: Width[] = [360, 720, 960, 1440, 1920, 2400]
 
 export type Format = 'avif' | 'webp'
 
@@ -73,7 +73,8 @@ export function src(name: PhotoName, w: Width = 1440, format: Format = 'webp') {
 
 /* A phone's screen is never wider than this. Past twice its width a photo
    looks no sharper, so phones stop at the 960 size and a 3x screen doesn't
-   download the 1440 one. */
+   download the 1440 one. A photo that fills the screen is cropped to it and
+   shown wider than the screen, so phones go up to the 1440 size for that. */
 export const PHONE = '(max-width: 480px)'
 
 /* Screens much taller than they are wide (a phone held upright, a tablet in
@@ -85,23 +86,31 @@ export interface Source {
   type: 'image/avif' | 'image/webp'
   media?: string
   srcSet: string
+  /** this source's own `sizes`, where it differs from the photo's */
+  sizes?: string
+}
+
+/** `sizes` for a photo cropped to fill the screen: the screen's width, or more
+    where the screen is narrower than the photo's shape and the photo fills its height */
+export function fillSizes(name: PhotoName) {
+  const { w, h } = media[name]
+  return `(max-aspect-ratio: ${w}/${h}) calc(100vh * ${(w / h).toFixed(3)}), 100vw`
 }
 
 /** A photo's <source>s, in the order the browser should try them: AVIF, then WebP for phones (the <img> carries the rest).
     `min` is the smallest file offered: 720, or 360 for a photo shown small whose `sizes` allows for any cropping.
-    With `tall`, they're the upright crop's, for tall screens only, in both formats and with no cap for phones
-    (it fills the screen's height, so it's shown wider than the screen). */
-export function sources(name: PhotoName, min: Width = 720, tall = false): Source[] {
-  if (tall)
-    return [
-      { type: 'image/avif', media: TALL, srcSet: srcSet(name, 'avif', Infinity, min) },
-      { type: 'image/webp', media: TALL, srcSet: srcSet(name, 'webp', Infinity, min) },
-    ]
-  const capped = media[name].w > 960
+    `fill`: the photo fills the screen (see fillSizes), and phones may have the 1440 size.
+    `tall`: they're an upright crop's, for tall screens only, in both formats. */
+export function sources(name: PhotoName, min: Width = 720, { tall = false, fill = false } = {}): Source[] {
+  const cap = fill ? 1440 : 960
+  const capped = media[name].w > cap
+  const only = (q?: string) => (tall ? (q ? `${TALL} and ${q}` : TALL) : q)
+  const sizes = fill ? { sizes: fillSizes(name) } : {}
   return [
-    ...(capped ? [{ type: 'image/avif' as const, media: PHONE, srcSet: srcSet(name, 'avif', 960, min) }] : []),
-    { type: 'image/avif', srcSet: srcSet(name, 'avif', Infinity, min) },
-    ...(capped ? [{ type: 'image/webp' as const, media: PHONE, srcSet: srcSet(name, 'webp', 960, min) }] : []),
+    ...(capped ? [{ type: 'image/avif' as const, media: only(PHONE), srcSet: srcSet(name, 'avif', cap, min), ...sizes }] : []),
+    { type: 'image/avif', media: only(), srcSet: srcSet(name, 'avif', Infinity, min), ...sizes },
+    ...(capped ? [{ type: 'image/webp' as const, media: only(PHONE), srcSet: srcSet(name, 'webp', cap, min), ...sizes }] : []),
+    ...(tall ? [{ type: 'image/webp' as const, media: TALL, srcSet: srcSet(name, 'webp', Infinity, min), ...sizes }] : []),
   ]
 }
 
@@ -111,13 +120,29 @@ export function coverScale(name: PhotoName, frame: number) {
   return Math.max(1, media[name].w / media[name].h / frame)
 }
 
-/** The same choice as an early fetch: the AVIF the page will ask for, at each screen width. */
-export function preloads(name: PhotoName, sizes: string) {
-  const avif = sources(name).filter((s) => s.type === 'image/avif')
-  return avif.map((s) => ({ media: s.media ?? (avif.length > 1 ? `not all and ${PHONE}` : undefined), srcset: s.srcSet, sizes }))
+/** `sizes` for a photo cropped to fill a frame, from each slot's width and the frame's shape there,
+    e.g. [{ at: '(max-width: 900px)', w: '100vw', frame: 4 / 3.4 }, { w: '50vw', frame: 0.8 }] */
+export function coverSizes(name: PhotoName, slots: { at?: string; w: string; frame: number }[]) {
+  return slots
+    .map(({ at, w, frame }) => {
+      const k = coverScale(name, frame)
+      const width = k > 1.02 ? `calc(${w} * ${k.toFixed(2)})` : w
+      return at ? `${at} ${width}` : width
+    })
+    .join(', ')
 }
 
-/** 720, 960 and 1440 pixels wide, and 2400 for an `xl` photo (from `min`, up to `max`); small originals have fewer distinct sizes */
+/** The chalkboard's photo, and the arched windows into private hire (their shapes are in sections.css) */
+export const BOARD_SLOTS = [{ at: '(max-width: 900px)', w: '100vw', frame: 4 / 3.4 }, { w: '50vw', frame: 0.8 }]
+export const WINDOW_SLOTS = [{ at: '(max-width: 900px)', w: '80vw', frame: 0.7 }, { w: '300px', frame: 0.65 }]
+
+/** The same choice as an early fetch: the AVIF the page will ask for, at each screen width. */
+export function preloads(name: PhotoName, sizes: string, fill = false) {
+  const avif = sources(name, 720, { fill }).filter((s) => s.type === 'image/avif')
+  return avif.map((s) => ({ media: s.media ?? (avif.length > 1 ? `not all and ${PHONE}` : undefined), srcset: s.srcSet, sizes: s.sizes ?? sizes }))
+}
+
+/** 720, 960 and 1440 pixels wide, and 1920 and 2400 for an `xl` photo (from `min`, up to `max`); small originals have fewer distinct sizes */
 export function srcSet(name: PhotoName, format: Format = 'webp', max = Infinity, min: Width = 720) {
   const m = media[name]
   const seen = new Set<number>()

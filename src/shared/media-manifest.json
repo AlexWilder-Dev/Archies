@@ -7,7 +7,8 @@
   "brunch-eggs-bloody-mary": {
     "w": 5362,
     "h": 6702,
-    "tone": "rgb(40,40,24)"
+    "tone": "rgb(40,40,24)",
+    "xl": true
   },
   "banquette-candlelight": {
     "w": 960,
@@ -20,9 +21,10 @@
     "tone": "rgb(232,232,232)"
   },
   "cocktail-tajin-pineapple": {
-    "w": 1280,
-    "h": 960,
-    "tone": "rgb(72,56,40)"
+    "w": 2560,
+    "h": 1920,
+    "tone": "rgb(56,56,40)",
+    "xl": true
   },
   "choclitos-corn-ribs": {
     "w": 1280,
@@ -40,9 +42,10 @@
     "tone": "rgb(104,88,56)"
   },
   "steak-over-flames": {
-    "w": 960,
-    "h": 1200,
-    "tone": "rgb(72,56,40)"
+    "w": 3840,
+    "h": 4800,
+    "tone": "rgb(72,56,40)",
+    "xl": true
   },
   "eggs-green-red-salsa": {
     "w": 1280,

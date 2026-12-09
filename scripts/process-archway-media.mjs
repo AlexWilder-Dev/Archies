@@ -9,18 +9,17 @@
 //   npm run media:archway -- --all   (every photo again)
 
 import sharp from 'sharp'
-import { existsSync, statSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import opentype from 'opentype.js'
+import { makePhotos } from './lib/photos.mjs'
 
 const SRC = 'intake/archway'
 const OUT = 'public/media'
 const MANIFEST = 'src/shared/media-manifest.json'
 
-// source file → descriptive name, and for the photo that fills the first
-// screen: `xl` adds a 2400px size for big, sharp screens, and `crop` cuts an
-// upright version out of a wide one (left, top, width, height, as fractions)
+// source file → descriptive name, and options (see lib/photos.mjs): the photo
+// that fills the first screen is `xl`, with an upright `crop` of it for phones
 // (drive-* are the restaurant's own full-size files; where one is a photo the
 // website already had, it replaces the website's smaller, recompressed copy)
 const photos = [
@@ -65,37 +64,8 @@ const photos = [
   ['drive-ig-grid-21.jpg', 'aw-brunch-spread-table'],
 ]
 
-const all = process.argv.includes('--all')
 const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'))
-for (const [file, name, opts = {}] of photos) {
-  const from = path.join(SRC, file)
-  const widths = [360, 720, 960, 1440, ...(opts.xl ? [2400] : [])]
-  const outs = widths.flatMap((w) => [`${name}-${w}.webp`, `${name}-${w}.avif`]).map((f) => path.join(OUT, f))
-  const made = manifest[name] && !!manifest[name].xl === !!opts.xl && outs.every((o) => existsSync(o) && statSync(o).mtimeMs > statSync(from).mtimeMs)
-  if (made && !all) continue
-  let img = sharp(from).rotate()
-  if (opts.crop) {
-    const { width, height } = await sharp(await img.toBuffer()).metadata()
-    const [l, t, w, h] = opts.crop
-    img = sharp(await img.toBuffer()).extract({ left: Math.round(l * width), top: Math.round(t * height), width: Math.round(w * width), height: Math.round(h * height) })
-  }
-  // (sharp leaves out the camera's metadata: location, serial numbers and so on)
-  const buf = await img.toBuffer()
-  const meta = await sharp(buf).metadata()
-  for (const w of widths) {
-    await sharp(buf)
-      .resize({ width: Math.min(w, meta.width), withoutEnlargement: true })
-      .webp({ quality: 72, effort: 6 })
-      .toFile(path.join(OUT, `${name}-${w}.webp`))
-    await sharp(buf)
-      .resize({ width: Math.min(w, meta.width), withoutEnlargement: true })
-      .avif({ quality: 50, effort: 5 })
-      .toFile(path.join(OUT, `${name}-${w}.avif`))
-  }
-  const { dominant } = await sharp(buf).stats()
-  manifest[name] = { w: meta.width, h: meta.height, tone: `rgb(${dominant.r},${dominant.g},${dominant.b})`, ...(opts.xl ? { xl: true } : {}) }
-  console.log('photo', name, meta.width, 'x', meta.height)
-}
+await makePhotos(photos, { src: SRC, out: OUT, manifest, all: process.argv.includes('--all') })
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
 
 // ---- link preview images ----------------------------------------------------

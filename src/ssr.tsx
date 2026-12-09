@@ -37,7 +37,7 @@ const LIST: Site[] = [
 export const evening = { days: DINNER_DAYS.map((d) => DAY_SHORT[d]), from: SERVICE.eveningFrom }
 
 /** Herne Hill's home photograph for each time of day, for the same script to fetch early */
-export const hero = { day: preloads(HERO.day.photo, HERO_SIZES), evening: preloads(HERO.evening.photo, HERO_SIZES) }
+export const hero = { day: preloads(HERO.day.photo, HERO_SIZES, true), evening: preloads(HERO.evening.photo, HERO_SIZES, true) }
 
 export const sites = LIST.map((s) => ({ id: s.id, folder: SITES[s.id].folder, pages: s.pages }))
 export { ORIGIN, BASE, INDEXABLE }

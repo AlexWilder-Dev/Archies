@@ -6,7 +6,7 @@ import { Logo } from '../../shared/Logo'
 import { AMono, Pinned } from '../../shared/Marks'
 import { Photo } from '../../shared/Photo'
 import { HOURS_ROWS, openStatus } from '../data/hours'
-import type { PhotoName } from '../../shared/media'
+import { BOARD_SLOTS, coverSizes, WINDOW_SLOTS, type PhotoName } from '../../shared/media'
 import { findItem, itemPrice } from '../data/menu'
 import { DINNER_DAYS_TEXT, DINNER_FROM, DINNER_TIMES, FEAST_COUNT, FEAST_PRICES, FEAST_SEASON, FIRST_TABLE_NOTE, LARGE, LATE_CLOSE, LUNCH_FROM, MARKET, MARKET_DAYS, OPEN_FROM, SMALL, USUALLY, hireDays, seats } from '../data/facts'
 import { hireMailto, site } from '../data/site'
@@ -15,7 +15,7 @@ import { useLive } from '../../shared/clock'
 import { Events } from '../../shared/Events'
 import { CONTENT } from '../data/content'
 import { useMode, type Mode } from '../lib/mode'
-import { HERO, HERO_SIZES } from '../data/hero'
+import { HERO } from '../data/hero'
 import { useFlicker } from '../../shared/a11y'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -56,7 +56,7 @@ function Hero() {
       <div className="hero__media">
         {(['day', 'evening'] as Mode[]).map((m) => (
           <div key={m} className={`hero__layer hero__layer--${m}`}>
-            <Photo name={HERO[m].photo} shape="none" eager={false} priority sizes={HERO_SIZES} position={HERO[m].position} />
+            <Photo name={HERO[m].photo} shape="none" eager={false} priority fill position={HERO[m].position} />
           </div>
         ))}
       </div>
@@ -162,7 +162,7 @@ function Board() {
       <div className="board__photo">
         <AnimatePresence initial={false}>
           <motion.div key={shown.photo} className="board__layer" data-for={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-            <Photo name={shown.photo} shape="none" sizes="(max-width: 900px) 100vw, 50vw" />
+            <Photo name={shown.photo} shape="none" sizes={coverSizes(shown.photo, BOARD_SLOTS)} />
             <p className="board__caption hand">{shown.caption}</p>
           </motion.div>
         </AnimatePresence>
@@ -309,7 +309,7 @@ function FeastHire() {
             <motion.div key={w.title} className={`window ${w.tall ? 'window--tall' : ''}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease }}>
               <Link to={w.to} state={w.scrollTo ? { scrollTo: w.scrollTo } : undefined} className="window__link">
                 <span className="window__frame arch">
-                  <Photo name={w.photo} shape="none" sizes="(max-width: 900px) 80vw, 300px" />
+                  <Photo name={w.photo} shape="none" sizes={coverSizes(w.photo, WINDOW_SLOTS)} />
                 </span>
                 <span className="window__title">{w.title}</span>
                 <span className="window__meta">{w.meta}</span>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useLive, useNow } from '../../shared/clock'
 import { Logo } from '../../shared/Logo'
 import { AMono, Pinned } from '../../shared/Marks'
-import type { PhotoName } from '../../shared/media'
+import { BOARD_SLOTS, coverSizes, WINDOW_SLOTS, type PhotoName } from '../../shared/media'
 import { Photo } from '../../shared/Photo'
 import { statusText } from '../../shared/time'
 import { arrowKeys } from '../../shared/a11y'
@@ -57,7 +57,7 @@ function Hero() {
     <section className="hero aw-hero" aria-labelledby="hero-title">
       <div className="hero__media">
         <motion.div className="hero__layer" initial={{ scale: 1.05 }} animate={{ scale: 1 }} transition={{ duration: 2.6, ease }}>
-          <Photo name="aw-shopfront-green-awning" tall="aw-shopfront-green-awning-tall" shape="none" eager sizes="100vw" position="50% 5%" />
+          <Photo name="aw-shopfront-green-awning" tall="aw-shopfront-green-awning-tall" shape="none" eager fill position="50% 5%" />
         </motion.div>
       </div>
       <div className="hero__shade" aria-hidden="true" />
@@ -182,7 +182,7 @@ function Chalkboard() {
       <div className="board__photo">
         <AnimatePresence initial={false}>
           <motion.div key={shown.photo} className="board__layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-            <Photo name={shown.photo} shape="none" sizes="(max-width: 900px) 100vw, 50vw" />
+            <Photo name={shown.photo} shape="none" sizes={coverSizes(shown.photo, BOARD_SLOTS)} />
             <p className="board__caption hand">{shown.caption}</p>
           </motion.div>
         </AnimatePresence>
@@ -318,7 +318,7 @@ function AfterHours() {
             <motion.div key={w.title} className={`window ${w.tall ? 'window--tall' : ''}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease }}>
               <Link to={w.to} state={w.scrollTo ? { scrollTo: w.scrollTo } : undefined} className="window__link">
                 <span className="window__frame arch">
-                  <Photo name={w.photo} shape="none" sizes="(max-width: 900px) 80vw, 300px" />
+                  <Photo name={w.photo} shape="none" sizes={coverSizes(w.photo, WINDOW_SLOTS)} />
                 </span>
                 <span className="window__title">{w.title}</span>
                 <span className="window__meta">{w.meta}</span>

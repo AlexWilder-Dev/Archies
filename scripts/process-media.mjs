@@ -2,7 +2,8 @@
 // resizes them for the web, traces the logo to SVG, and builds the icons and
 // the social preview image. Originals live in intake/originals (gitignored).
 //
-//   npm run media
+//   npm run media            (only photos not made yet, or whose original changed)
+//   npm run media -- --all   (every photo again)
 
 import sharp from 'sharp'
 import potrace from 'potrace'
@@ -11,6 +12,7 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import opentype from 'opentype.js'
+import { makePhotos } from './lib/photos.mjs'
 
 const SRC = 'intake/originals'
 const OUT = 'public/media'
@@ -20,54 +22,40 @@ await mkdir(OUT, { recursive: true })
 const ORANGE = '#FFA443' // sampled from logo.png
 const FASCIA = '#3B4229' // shopfront paintwork, darkened for contrast
 
-// source file → descriptive name, optional crop (in original pixels)
+// source file → descriptive name, and options (see lib/photos.mjs)
 const photos = [
   ['p01.jpg', 'shopfront-railton-road'],
-  ['p02.jpg', 'brunch-eggs-bloody-mary'],
+  // the two that fill the first screen, morning and evening
+  ['p02.jpg', 'brunch-eggs-bloody-mary', { xl: true }],
   ['p03.jpg', 'banquette-candlelight'],
   ['p04.jpg', 'fried-calamari-charred-lemon'],
-  ['p05.jpg', 'cocktail-tajin-pineapple'],
+  ['p05-enlarged.jpg', 'cocktail-tajin-pineapple', { xl: true }],
   ['p06.jpg', 'choclitos-corn-ribs'],
   ['p07.jpg', 'tacos-pickled-onion'],
   ['p08.jpg', 'sharing-plates-spread'],
-  ['p09.jpg', 'steak-over-flames'],
+  ['p09-enlarged.jpg', 'steak-over-flames', { xl: true }],
   ['p10.jpg', 'eggs-green-red-salsa'],
   // crop to the flowers and glassware; the printed menu card carries guests' names
-  ['hire1.jpg', 'party-table-dahlias', { left: 0, top: 0, width: 960, height: 800 }],
+  ['hire1.jpg', 'party-table-dahlias', { crop: { left: 0, top: 0, width: 960, height: 800 } }],
   ['hire2.jpg', 'private-dining-room-mural'],
   ['hire3.jpg', 'arched-roof-dining-room'],
   ['ot.jpg', 'fascia-awning'],
 ]
+// The restaurant's own files for the steak (960px) and the cocktail (1280px)
+// are too small to stay sharp across a big screen, so p09-enlarged and
+// p05-enlarged are those files enlarged 4× and 2×. When the full-size
+// originals come, put them in as p09.jpg and p05.jpg and point these at them.
 
-const WIDTHS = [360, 720, 960, 1440]
 const MANIFEST = 'src/shared/media-manifest.json'
 // keep the other sites' photos already in the shared manifest
 const manifest = existsSync(MANIFEST) ? JSON.parse(await readFile(MANIFEST, 'utf8')) : {}
-
-for (const [file, name, crop] of photos) {
-  const src = path.join(SRC, file)
-  let base = sharp(src).rotate()
-  if (crop) base = base.extract(crop)
-  const buf = await base.toBuffer()
-  const meta = await sharp(buf).metadata()
-  manifest[name] = { w: meta.width, h: meta.height }
-  for (const w of WIDTHS) {
-    const width = Math.min(w, meta.width)
-    await sharp(buf)
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 72, effort: 6 })
-      .toFile(path.join(OUT, `${name}-${w}.webp`))
-    await sharp(buf)
-      .resize({ width, withoutEnlargement: true })
-      .avif({ quality: 50, effort: 5 })
-      .toFile(path.join(OUT, `${name}-${w}.avif`))
-  }
-  // small blurred placeholder colour
-  const { dominant } = await sharp(buf).stats()
-  manifest[name].tone = `rgb(${dominant.r},${dominant.g},${dominant.b})`
-  console.log('photo', name, meta.width, 'x', meta.height)
-}
+await makePhotos(photos, { src: SRC, out: OUT, manifest, all: process.argv.includes('--all') })
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
+
+if (!existsSync(path.join(SRC, 'logo.png'))) {
+  console.log('no logo.png in', SRC, '(kept the logo, icons and link preview as they are)')
+  process.exit(0)
+}
 
 // ---- logo → SVG path -------------------------------------------------------
 const logoFlat = await sharp(path.join(SRC, 'logo.png'))
