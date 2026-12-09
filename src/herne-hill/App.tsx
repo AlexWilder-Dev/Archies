@@ -15,6 +15,7 @@ import { Home } from './pages/Home'
 import { Menu } from './pages/Menu'
 import { Order } from './pages/Order'
 import { PrivateHire } from './pages/PrivateHire'
+import { WhatsOn } from './pages/WhatsOn'
 
 const url = (sub: string) => siteUrl('herne-hill', sub)
 
@@ -45,6 +46,8 @@ function Shell() {
             <Route path="/private-hire" element={<PrivateHire />} />
             <Route path="/book" element={<Book key={loc.key} />} />
             {site.orders && <Route path="/order" element={<Order />} />}
+            {/* only while there's something on: otherwise it goes home */}
+            <Route path="/whats-on" element={<WhatsOn />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </motion.main>

@@ -30,7 +30,7 @@ export function Home() {
       <Chalkboard />
       <Gallery />
       <AfterHours />
-      <Events events={CONTENT.events} ground="g-chalk" intro="Supper clubs, pop-ups and parties on Highgate Hill." />
+      <Events events={CONTENT.events} ground="g-chalk" intro="Supper clubs, pop-ups and parties on Highgate Hill." more={{ to: '/whats-on/', label: 'Everything that’s on' }} />
       <FindUs />
     </div>
   )

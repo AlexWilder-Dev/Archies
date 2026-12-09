@@ -2,7 +2,8 @@
 // restaurant belonging to one group, with its hours, address and menus.
 
 import type { Menu } from './menu'
-import { siteUrl, type SiteId } from './sites'
+import { media, src, type PhotoName } from './media'
+import { ORIGIN, siteUrl, type SiteId } from './sites'
 import { DAY_NAMES, type WeekHours, type Weekday } from './time'
 
 const hhmm = (mins: number) => `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`
@@ -149,6 +150,10 @@ function londonOffset(date: string, hhmm = '12:00') {
 }
 
 const when = (date: string, hhmm?: string) => (hhmm ? `${date}T${hhmm}:00${londonOffset(date, hhmm)}` : date)
+const nextDay = (date: string) => {
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10)
+}
 
 export interface EventInput {
   id: string
@@ -158,6 +163,7 @@ export interface EventInput {
   end?: string
   price?: string
   description: string
+  photo?: string
   link?: string
   soldOut?: boolean
 }
@@ -170,12 +176,15 @@ export function eventSchema(site: SiteId, venue: { name: string; street: string;
     '@type': 'Event',
     '@id': `${siteUrl(site)}#event-${e.id}`,
     name: e.title,
+    url: siteUrl(site, 'whats-on/'),
     description: e.description,
     startDate: when(e.date, e.start),
-    ...(e.end ? { endDate: when(e.date, e.end) } : {}),
+    // an end before the start is after midnight
+    ...(e.end ? { endDate: when(e.start && e.end < e.start ? nextDay(e.date) : e.date, e.end) } : {}),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    image: [image],
+    // the event's own photo, or the restaurant's
+    image: [e.photo && e.photo in media ? ORIGIN + src(e.photo as PhotoName, 1440) : image],
     location: {
       '@type': 'Restaurant',
       '@id': restaurantId(site),
@@ -188,7 +197,7 @@ export function eventSchema(site: SiteId, venue: { name: string; street: string;
           offers: {
             '@type': 'Offer',
             ...(ps.length ? { price: ps[0], priceCurrency: 'GBP' } : {}),
-            url: e.link ?? siteUrl(site),
+            url: e.link ?? siteUrl(site, 'whats-on/'),
             availability: e.soldOut ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
           },
         }

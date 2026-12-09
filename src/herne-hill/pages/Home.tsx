@@ -28,7 +28,7 @@ export function Home() {
       <Board />
       <Wall />
       <FeastHire />
-      <Events events={CONTENT.events} ground={mode === 'evening' ? 'g-night' : 'g-cream'} intro="Nights out, menus and parties at Archie’s Herne Hill." />
+      <Events events={CONTENT.events} ground={mode === 'evening' ? 'g-night' : 'g-cream'} intro="Nights out, menus and parties at Archie’s Herne Hill." more={{ to: '/whats-on/', label: 'Everything that’s on' }} />
       <FindUs />
     </div>
   )

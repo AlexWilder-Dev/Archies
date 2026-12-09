@@ -16,7 +16,7 @@ The main site links to both restaurants, and every page of each restaurant links
 
 - **Every page is a real page.** Each URL (for example `/herne-hill/menu/brunch/`) is prerendered to HTML at build time with its own title, description, canonical link and link-preview tags, then the app takes over in the browser.
 - **Structured data** (schema.org) on every page: each restaurant is a `Restaurant` with its address, opening hours and menus, and a `parentOrganization` pointing at the `Organization` on the main site, which lists both as `subOrganization`. Menu pages carry their menus as `Menu` data with prices, and sub-pages have breadcrumbs (Archie's › Herne Hill › Menus › Brunch).
-- **Restaurants as search results**: opening hours, price range, map link, menus, a "reserve" action and an "order for pickup" action are in each restaurant's data, and events (supper clubs, pop-ups) become `Event` data on their dates.
+- **Restaurants as search results**: opening hours, price range, map link, menus, a "reserve" action and an "order for pickup" action are in each restaurant's data, and events (supper clubs, pop-ups) become `Event` data on their dates, pointing at the restaurant's What's on page.
 - **`sitemap.xml` and `robots.txt`** list all pages of all three sites. Search engines are allowed large image previews. Moved pages redirect and are kept out of the index, and a missing page under a restaurant sends people to that restaurant's home page.
 - Links from the earlier one-site demo (`#/menu?tab=drinks`, `#/book`…) redirect to the matching Herne Hill page.
 
@@ -44,6 +44,19 @@ For production the structure works best as **folders of one domain** (for exampl
 If Storekit can't be reached, the page offers a retry and a link straight to Storekit. Dishes that Storekit only takes on its own page (currently Archway's French toast) link there, as do dishes that share a name with another dish (Herne Hill has two Lattes), because Storekit looks dishes up by name. The link to Storekit is `venue.links.orders` in each restaurant's content file (`content/archway.json`, `content/herne-hill.json`): the page, the links in the bar, footer and home page, and the search data all follow it. To take ordering off the site, remove the link and the `/order/` page entry. Storekit's reports credit these orders to the website (`utm_source` the site's domain, `utm_medium=website`).
 
 Code: `src/shared/storekit.ts` (talking to Storekit), `scripts/storekit-photos.mjs` (the photos), `src/shared/OrderView.tsx` and `src/shared/styles/order.css` (the page), `src/archway/pages/Order.tsx` and `src/herne-hill/pages/Order.tsx` (each restaurant's settings).
+
+## What's on
+
+`/herne-hill/whats-on/` and `/archway/whats-on/` list each restaurant's events from Sanity, soonest first. A page only exists while something is coming up:
+
+- **It appears when an event is published.** Publishing in Sanity rebuilds the sites, and the build makes the page, puts "What's on" in the bar, the phone menu and the footer, lists it in the sitemap and gives Google each event as `Event` data.
+- **It goes when the last event has passed.** Each event shows until the end of its day. The next morning's rebuild leaves the page out, and a missing restaurant page sends visitors to that restaurant's home page. Before that rebuild, the visitor's browser already knows the date: the links go, and anyone opening the page is taken home.
+- **Each event is a poster**: a photo in an arch with the date on a ticket, how soon it is ("Tonight", "Tomorrow", "This Saturday"), the time, price, description and booking link, or a "Sold out" stamp. Posters alternate sides down the page. A single event fills the page as its feature, and there's no limit on how many follow. Each event can name one of the restaurant's photos in Sanity; without one, the page uses a photo of the room, never one another event has chosen.
+- The page is in each restaurant's colours: Herne Hill's cream by day and night colours in the evening, Archway's chalkboard. It ends with private hire and the restaurant's Instagram.
+
+The home pages, Archway's private hire page and the main site still show what's coming up, with a link through to the full page.
+
+Code: `src/shared/WhatsOn.tsx` and `src/shared/styles/whatson.css` (the page), `src/shared/whats-on-page.ts` (when it exists), `src/herne-hill/pages/WhatsOn.tsx` and `src/archway/pages/WhatsOn.tsx` (each restaurant's settings).
 
 ## Accessibility and speed
 

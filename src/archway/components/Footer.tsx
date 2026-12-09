@@ -1,8 +1,11 @@
+import { useWhatsOn } from '../../shared/Events'
 import { SiteFooter } from '../../shared/SiteFooter'
+import { CONTENT } from '../data/content'
 import { HOURS_NOTE, HOURS_ROWS } from '../data/hours'
 import { site } from '../data/site'
 
 export function Footer() {
+  const on = useWhatsOn(CONTENT.events)
   return (
     <SiteFooter
       venue={site.name}
@@ -36,6 +39,7 @@ export function Footer() {
       ]}
       links={[
         ...(site.orders ? [{ to: '/order/', label: 'Order online' }] : []),
+        ...(on ? [{ to: '/whats-on/', label: 'What’s on' }] : []),
         { to: '/private-hire/', label: 'Private hire' },
         { to: '/book/', label: 'Book a table' },
       ]}

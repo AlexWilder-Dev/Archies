@@ -1,6 +1,6 @@
 // The documents editors work with.
 import { defineArrayMember, defineField, defineType } from '@sanity/types'
-import { DAYS, key, order, site, strings, text, time } from './fields'
+import { DAYS, PHOTOS, key, order, site, strings, text, time } from './fields'
 
 const groups = [
   { name: 'basics', title: 'Name & contact', default: true },
@@ -177,7 +177,8 @@ export const event = defineType({
   name: 'event',
   title: 'Event',
   type: 'document',
-  description: 'Supper clubs, pop-ups and parties. Shown on the restaurant’s home page and private hire page until the day has passed, and listed for Google.',
+  description:
+    'Supper clubs, pop-ups and parties. While there’s one coming up, the restaurant gets a What’s on page (with a link in the bar and footer), and the event shows there, on the home page and on the main site until its day has passed. Listed for Google too.',
   fields: [
     site,
     text('title', 'Title', 'e.g. MariArchie’s Latin American supper club', true),
@@ -186,6 +187,13 @@ export const event = defineType({
     time('end', 'Ends', undefined, false),
     text('price', 'Price', 'Optional, e.g. £45pp'),
     text('description', 'Description', undefined, true, 3),
+    defineField({
+      name: 'photo',
+      title: 'Photo',
+      type: 'string',
+      description: 'Optional. One of the restaurant’s photos, for the event’s poster on the What’s on page. Without one, the page picks a photo of the room.',
+      options: { list: PHOTOS },
+    }),
     defineField({ name: 'link', title: 'Booking link', type: 'url', description: 'Optional' }),
     text('linkText', 'Link text', 'Optional, e.g. Book tickets'),
     defineField({ name: 'soldOut', title: 'Sold out', type: 'boolean', initialValue: false }),

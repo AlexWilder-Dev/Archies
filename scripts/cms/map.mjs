@@ -103,7 +103,7 @@ const ORDER = {
   feast: ['id', 'kicker', 'title', 'price', 'pp', 'starters', 'mains', 'sidesLead', 'sides', 'dessert'],
   dish: ['id', 'name', 'desc', 'diet'],
   page: ['path', 'title', 'description'],
-  event: ['id', 'title', 'date', 'start', 'end', 'price', 'description', 'link', 'linkText', 'soldOut'],
+  event: ['id', 'title', 'date', 'start', 'end', 'price', 'description', 'photo', 'link', 'linkText', 'soldOut'],
   venue: ['name', 'area', 'tagline', 'address', 'corner', 'nearby', 'phone', 'email', 'links', 'hours', 'booking', 'hire', 'press', 'market', 'doings'],
   announcement: ['text', 'link', 'linkText', 'from', 'until'],
 }

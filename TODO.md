@@ -30,6 +30,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 
 - [ ] **Production build:** build for archieslondon.co.uk at the root (`SITE_BASE=/`, `VITE_ORIGIN=https://archieslondon.co.uk`) and re-run every check: pages, links, accessibility and speed. This catches anything still assuming `/Archies/`.
 - [ ] **Netlify setup:** build settings, plus caching so returning visitors load from their browser, plus security headers.
+  - A daily build (a scheduled build hook, early morning), so past events and the What's on page drop off and Storekit's dish photos refresh. GitHub's own morning build does this for the demo, but GitHub pauses scheduled builds after 60 days without a commit.
 - [ ] **Old addresses:** send archieslondon.co.uk's current pages to their new homes, so links in Google, Instagram bios and elsewhere keep working:
   - `/hire/` → `/archway/private-hire/`
   - `/menus/` → `/archway/menu/`
@@ -76,14 +77,15 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 
 ## 5. Worth another look (optional)
 
-- [ ] **Events:** add upcoming supper clubs and pop-ups in Sanity, with ticket links. Archway currently sells event tickets through OpenTable.
+- [ ] **Events:** add upcoming supper clubs and pop-ups in Sanity, with ticket links (Archway currently sells event tickets through OpenTable). The first one published brings each restaurant's What's on page.
 - [ ] **Your own list:**
 
 ## Done
 
 - [x] Three sites: main, Herne Hill, Archway. Every page is prerendered with search data.
 - [x] Content editable through Sanity (set up, waiting for an account).
-- [x] Online ordering through Storekit at both restaurants, in the site's own design.
+- [x] Online ordering through Storekit at both restaurants, in the site's own design, with Storekit's dish photos.
+- [x] What's on pages at both restaurants, there only while something is coming up.
 - [x] The demo kept out of search (noindex); indexable automatically on the real domain.
 - [x] Speed pass: lighter scripts and photos. Slow-phone scores are 96–100, and desktop scores 100 in every category apart from SEO, which noindex holds back on the demo.
 - [x] Visit alert script removed.

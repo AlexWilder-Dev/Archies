@@ -716,6 +716,9 @@
 .events__head .display {
   margin-bottom: 20px;
 }
+.events__more {
+  margin-top: 22px;
+}
 .events__list {
   list-style: none;
   margin: 0;

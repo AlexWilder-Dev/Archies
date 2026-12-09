@@ -1,3 +1,4 @@
+import { useWhatsOn } from '../../shared/Events'
 import { Logo } from '../../shared/Logo'
 import { SiteHeader } from '../../shared/SiteHeader'
 import { sitePath } from '../../shared/sites'
@@ -12,6 +13,8 @@ const NAV = [
   { to: '/menu/', label: 'Menus', hint: 'Brunch · lunch · dinner · drinks · kids' },
   // ordering happens on this site, skinned over Storekit
   ...(site.orders ? [{ to: '/order/', label: 'Order online', hint: 'Click & collect' }] : []),
+  // only while something's coming up
+  { to: '/whats-on/', label: 'What’s on', hint: 'Supper clubs, parties and nights out', whatsOn: true },
   { to: '/private-hire/', label: 'Private hire', hint: `Up to ${SMALL.limits.seated} upstairs · ${LARGE.limits.standing ?? LARGE.limits.seated} in the building` },
   { to: '/', label: 'Find us', hint: site.nearby, scrollTo: 'find-us' },
 ]
@@ -21,6 +24,7 @@ function groundFor(mode: Mode) {
   return (path: string, overHero: boolean) => {
     if (path === '/') return overHero ? 'photo' : mode === 'evening' ? 'night' : 'cream'
     if (path.startsWith('/menu')) return mode === 'evening' ? 'night' : 'feast'
+    if (path.startsWith('/whats-on')) return mode === 'evening' ? 'night' : 'cream'
     if (path.startsWith('/private-hire')) return 'wall'
     if (path.startsWith('/book') || path.startsWith('/order')) return 'board'
     return 'cream'
@@ -29,11 +33,13 @@ function groundFor(mode: Mode) {
 
 export function Header() {
   const { mode, now } = useMode()
+  const on = useWhatsOn(CONTENT.events)
+  const nav = NAV.filter((n) => on || !n.whatsOn).map(({ whatsOn: _w, ...n }) => n)
   return (
     <SiteHeader
       brand={<Logo className="top__logo" />}
       brandLabel={site.name}
-      nav={NAV}
+      nav={nav}
       outbound={[{ href: site.giftCards, label: 'Gift cards', hint: 'Bought online' }]}
       ground={groundFor(mode)}
       heroHome

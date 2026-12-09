@@ -112,7 +112,7 @@ export function PrivateHire() {
         </div>
       </section>
 
-      <Events events={CONTENT.events} ground="g-chalk" id="dates" title="The next supper clubs" />
+      <Events events={CONTENT.events} ground="g-chalk" id="dates" title="The next supper clubs" more={{ to: '/whats-on/', label: 'Everything that’s on' }} />
 
       <section className="enquire g-board" id="enquire" aria-labelledby="enquire-title">
         <div className="wrap enquire__inner">

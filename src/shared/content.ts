@@ -70,6 +70,8 @@ export interface EventContent {
   end?: string
   price?: string
   description: string
+  /** one of the site's photographs (media-manifest.json); the What's on page has its own otherwise */
+  photo?: string
   link?: string
   linkText?: string
   soldOut?: boolean

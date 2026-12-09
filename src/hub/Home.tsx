@@ -33,7 +33,8 @@ export function Home() {
         events={ALL_EVENTS}
         ground="g-cream"
         intro="Supper clubs, pop-ups and parties at both restaurants."
-        venueOf={(e) => (e.id.startsWith('archway:') ? { name: 'Archie’s Archway', href: sitePath('archway') } : { name: 'Archie’s Herne Hill', href: sitePath('herne-hill') })}
+        // each links to that restaurant's What's on page
+        venueOf={(e) => (e.id.startsWith('archway:') ? { name: 'Archie’s Archway', href: sitePath('archway', 'whats-on/') } : { name: 'Archie’s Herne Hill', href: sitePath('herne-hill', 'whats-on/') })}
       />
       <Parties />
     </div>
