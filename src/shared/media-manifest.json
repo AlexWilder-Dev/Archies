@@ -75,8 +75,8 @@
     "tone": "rgb(8,8,8)"
   },
   "aw-dining-room-hanging-plants": {
-    "w": 2560,
-    "h": 1707,
+    "w": 5760,
+    "h": 3840,
     "tone": "rgb(8,8,8)"
   },
   "aw-bar-chalkboards-plants": {
@@ -90,8 +90,8 @@
     "tone": "rgb(24,24,8)"
   },
   "aw-window-at-night": {
-    "w": 2560,
-    "h": 1707,
+    "w": 5479,
+    "h": 3653,
     "tone": "rgb(8,8,8)"
   },
   "aw-brunch-spread-overhead": {
@@ -115,8 +115,8 @@
     "tone": "rgb(56,56,24)"
   },
   "aw-salad-crispy-shallots": {
-    "w": 2048,
-    "h": 2560,
+    "w": 1280,
+    "h": 1600,
     "tone": "rgb(216,168,72)"
   },
   "aw-toast-avocado-poached-egg": {
@@ -158,5 +158,107 @@
     "w": 1707,
     "h": 2560,
     "tone": "rgb(8,8,8)"
+  },
+  "aw-shopfront-green-awning": {
+    "w": 5760,
+    "h": 3840,
+    "tone": "rgb(24,24,8)",
+    "xl": true
+  },
+  "aw-window-by-day": {
+    "w": 5664,
+    "h": 3776,
+    "tone": "rgb(232,232,232)"
+  },
+  "aw-busy-dining-room": {
+    "w": 6720,
+    "h": 4480,
+    "tone": "rgb(8,8,8)"
+  },
+  "aw-bar-black-and-white": {
+    "w": 5760,
+    "h": 3840,
+    "tone": "rgb(56,56,56)"
+  },
+  "aw-bartender-shaking": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,24)"
+  },
+  "aw-coffee-pastel-de-nata": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,24)"
+  },
+  "aw-pastel-de-nata": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(200,216,216)"
+  },
+  "aw-french-toast-blackberry": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(200,184,184)"
+  },
+  "aw-huevos-rancheros": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,8)"
+  },
+  "aw-steak-and-eggs": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(232,232,216)"
+  },
+  "aw-steak-club-focaccia": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,8)"
+  },
+  "aw-breakfast-burrito": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(56,40,24)"
+  },
+  "aw-full-english-burrito": {
+    "w": 900,
+    "h": 1600,
+    "tone": "rgb(216,184,136)"
+  },
+  "aw-hec-bun": {
+    "w": 900,
+    "h": 1600,
+    "tone": "rgb(24,24,24)"
+  },
+  "aw-lebanese-chicken-wrap": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(40,40,24)"
+  },
+  "aw-avocado-toast": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(184,152,120)"
+  },
+  "aw-matcha-latte": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(232,232,232)"
+  },
+  "aw-green-juice": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(24,24,8)"
+  },
+  "aw-brunch-spread-table": {
+    "w": 1280,
+    "h": 1600,
+    "tone": "rgb(56,40,8)"
+  },
+  "aw-shopfront-green-awning-tall": {
+    "w": 2880,
+    "h": 3840,
+    "tone": "rgb(24,24,8)",
+    "xl": true
   }
 }

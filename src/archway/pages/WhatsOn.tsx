@@ -10,7 +10,7 @@ const CONFIG: WhatsOnConfig = {
   ground: 'g-chalk',
   endGround: 'g-plaster',
   // the café after dark: for events without a photo of their own
-  photos: ['aw-taco-night-candles', 'aw-window-at-night', 'aw-spritzes-on-the-bar', 'aw-espresso-martini-yellow'],
+  photos: ['aw-taco-night-candles', 'aw-window-at-night', 'aw-bartender-shaking', 'aw-spritzes-on-the-bar', 'aw-espresso-martini-yellow'],
   hire: { to: '/private-hire/', title: 'Host your own', text: 'The whole café for a party, or a supper club of your own once we close.', label: 'Private hire' },
   follow: { href: site.instagram, title: 'Hear about the next one', text: 'Dates go up on Instagram first.', label: `Follow ${site.instagramHandle}` },
 }

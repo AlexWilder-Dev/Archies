@@ -131,10 +131,13 @@
 }
 
 /* ------------------------------------------------------------------
-   Hero: the corner, with what people come in for
+   Hero: the front of the café, with what people come in for
    ------------------------------------------------------------------ */
+/* darker in the bottom left too, where the words sit over the yellow door */
 .aw-hero .hero__shade {
-  background: linear-gradient(180deg, rgba(20, 24, 20, 0.55) 0, rgba(20, 24, 20, 0) 18%, rgba(20, 24, 20, 0) 40%, rgba(20, 24, 20, 0.88) 100%);
+  background:
+    radial-gradient(70% 55% at 0% 78%, rgba(20, 24, 20, 0.5) 0, rgba(20, 24, 20, 0) 100%),
+    linear-gradient(180deg, rgba(20, 24, 20, 0.55) 0, rgba(20, 24, 20, 0) 18%, rgba(20, 24, 20, 0) 40%, rgba(20, 24, 20, 0.88) 100%);
 }
 .aw-hero__lines {
   display: grid;

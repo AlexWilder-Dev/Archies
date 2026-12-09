@@ -57,7 +57,7 @@ function Hero() {
     <section className="hero aw-hero" aria-labelledby="hero-title">
       <div className="hero__media">
         <motion.div className="hero__layer" initial={{ scale: 1.05 }} animate={{ scale: 1 }} transition={{ duration: 2.6, ease }}>
-          <Photo name="aw-shopfront-yellow-columns" shape="none" eager sizes="100vw" position="50% 58%" />
+          <Photo name="aw-shopfront-green-awning" tall="aw-shopfront-green-awning-tall" shape="none" eager sizes="100vw" position="50% 5%" />
         </motion.div>
       </div>
       <div className="hero__shade" aria-hidden="true" />
@@ -124,9 +124,9 @@ const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: P
     menu: '/menu/breakfast/',
     rows: [
       { id: 'turkish-eggs', name: 'turkish eggs' },
-      { id: 'huevos-rancheros', name: 'huevos rancheros' },
-      { id: 'avocado-toast', name: 'avocado toast', photo: 'aw-brunch-spread-overhead', caption: 'Brunch for the table' },
-      { id: 'french-toast', name: 'crumble french toast' },
+      { id: 'huevos-rancheros', name: 'huevos rancheros', photo: 'aw-huevos-rancheros', caption: 'Huevos rancheros' },
+      { id: 'avocado-toast', name: 'avocado toast', photo: 'aw-avocado-toast', caption: 'Avocado toast' },
+      { id: 'french-toast', name: 'crumble french toast', photo: 'aw-french-toast-blackberry', caption: 'Blackberry crumble French toast' },
       { id: 'champions', name: 'breakfast of champions' },
       { id: 'bloody-mary', name: 'bloody mary', photo: 'aw-brunch-table-bloody-mary', caption: 'A Bloody Mary with brunch' },
     ],
@@ -140,7 +140,7 @@ const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: P
     menu: '/menu/lunch/',
     rows: [
       { id: 'smash-burger', name: 'cheese smash burger', photo: 'aw-burger-yellow-wall', caption: 'Lunch, against the yellow wall' },
-      { id: 'steak-club', name: 'steak club sandwich' },
+      { id: 'steak-club', name: 'steak club sandwich', photo: 'aw-steak-club-focaccia', caption: 'The steak club, in focaccia' },
       { id: 'vietnamese-salad', name: 'vietnamese salad', photo: 'aw-salad-crispy-shallots', caption: 'A salad with crispy shallots' },
       { id: 'halloumi-salad', name: 'hot honey halloumi' },
       { id: 'cheesecake', name: 'basque cheesecake', photo: 'aw-basque-cheesecake', caption: 'Burnt Basque cheesecake' },
@@ -151,16 +151,16 @@ const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: P
     tab: 'Coffee',
     title: 'coffee, tea & juice',
     note: 'Iced coffees, Canton tea, smoothies and juices on the drinks menu.',
-    photo: 'aw-dog-on-the-sofa',
-    caption: 'On the sofa',
+    photo: 'aw-coffee-pastel-de-nata',
+    caption: 'A coffee and a pastel de nata',
     menu: '/menu/drinks/',
     rows: [
       { id: 'double-espresso', name: 'double espresso' },
       { id: 'latte', name: 'latte' },
       { id: 'cappuccino', name: 'cappuccino' },
-      { id: 'iced-matcha', name: 'iced matcha' },
+      { id: 'matcha-latte', name: 'matcha latte', photo: 'aw-matcha-latte', caption: 'A matcha latte' },
       { id: 'chai', name: 'chai | dirty chai' },
-      { id: 'clean-green', name: 'clean green juice', photo: 'aw-brunch-for-two-tea', caption: 'Brunch for two, with a pot of tea' },
+      { id: 'clean-green', name: 'clean green juice', photo: 'aw-green-juice', caption: 'Clean green juice' },
     ],
   },
 }
@@ -286,7 +286,7 @@ function Gallery() {
         <div className="wall__board aw-gallery" ref={wall}>
           <Pinned wall={wall} className="is-framed" name="aw-dining-room-hanging-plants" caption="The dining room" r={-1.5} x="4%" y="2%" w="58%" ar="3 / 2" z={2} sizes="(max-width: 900px) 90vw, 36vw" />
           <Pinned wall={wall} className="is-framed" name="aw-pink-drink-green-sill" caption="By the window" r={2} x="68%" y="0%" w="28%" z={3} delay={0.08} />
-          <Pinned wall={wall} className="is-framed" name="aw-brunch-for-two-tea" caption="Brunch for two" r={-2} x="2%" y="46%" w="30%" z={3} delay={0.16} />
+          <Pinned wall={wall} className="is-framed" name="aw-brunch-spread-table" caption="Brunch for the table" r={-2} x="2%" y="46%" w="30%" z={3} delay={0.16} />
           <Pinned wall={wall} className="is-framed" name="aw-dog-on-the-sofa" caption="On the sofa" r={1.5} x="36%" y="44%" w="36%" ar="4 / 3" z={4} delay={0.24} />
           <Pinned wall={wall} className="is-framed" name="aw-dog-tea-outside" caption="Outside, on Highgate Hill" r={-2.5} x="74%" y="42%" w="24%" z={5} delay={0.3} />
         </div>

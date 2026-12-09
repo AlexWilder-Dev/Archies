@@ -35,14 +35,35 @@ export const ALT: Record<PhotoName, string> = {
   'aw-brunch-for-two-tea': 'Brunch for two from above, with a pot of tea, orange juice and a plant',
   'aw-dog-tea-outside': 'A black Scottish terrier at an outside table with tea and cakes',
   'aw-taco-night-candles': 'Tacos and a margarita by candlelight',
+  'aw-shopfront-green-awning': 'Archie’s Archway from across the road: the green awning reads Coffee, Brunch, Cocktails, with the yellow door open and folding tables and chairs on the grass outside',
+  'aw-shopfront-green-awning-tall': 'Archie’s Archway from across the road: the sign and green awning over the front window, with folding tables and chairs on the grass outside',
+  'aw-window-by-day': 'The front window by day, its green shutters open on the dining room under the hanging plants',
+  'aw-busy-dining-room': 'A busy lunchtime in the dining room: a waiter in an apron between the tables, framed prints on the wall',
+  'aw-bar-black-and-white': 'In black and white: a guest at the bar laughing with the bartender, under the pendant lamps',
+  'aw-bartender-shaking': 'In black and white: a bartender in an Archie’s T-shirt shaking a cocktail in front of the chalkboards',
+  'aw-coffee-pastel-de-nata': 'A woman drinking a coffee by the yellow columns, with a pastel de nata on the table',
+  'aw-pastel-de-nata': 'A hand setting down a pastel de nata on a white plate',
+  'aw-french-toast-blackberry': 'French toast with blackberry compote, nut crumble, sliced apple and blackberry labneh',
+  'aw-huevos-rancheros': 'Huevos rancheros: corn tortillas with a fried egg, pico de gallo, sour cream, smashed avocado and a charred corn rib',
+  'aw-steak-and-eggs': 'Steak and eggs: sliced steak, two fried eggs, thick-cut chips, salad and a pot of chimichurri',
+  'aw-steak-club-focaccia': 'The steak club sandwich in toasted focaccia, held together with a skewer',
+  'aw-breakfast-burrito': 'A grilled breakfast burrito cut in half on a blue plate',
+  'aw-full-english-burrito': 'The full English breakfast burrito cut in half, showing sausage, egg and pico de gallo',
+  'aw-hec-bun': 'The HEC bun held in two hands: hash brown, fried egg and melted cheddar in brioche, the yolk running',
+  'aw-lebanese-chicken-wrap': 'The Lebanese chicken wrap cut in half on a blue plate, with slaw and pickled chilli',
+  'aw-avocado-toast': 'Avocado toast on sourdough with slow-roasted cherry tomatoes on the vine, radish, pumpkin seeds and pea shoots',
+  'aw-matcha-latte': 'A matcha latte with a leaf drawn in the foam, from above',
+  'aw-green-juice': 'A glass of clean green juice on a wooden table under the plants',
+  'aw-brunch-spread-table': 'Brunch for the table: French toast, a salad, a burger, a breakfast plate and a green juice',
 }
 
-export const media = manifest as Record<PhotoName, { w: number; h: number; tone: string }>
+/** `xl`: the photo also comes 2400px wide, for one that fills a big, sharp screen */
+export const media = manifest as Record<PhotoName, { w: number; h: number; tone: string; xl?: boolean }>
 
 const BASE: string = (import.meta.env ?? {}).BASE_URL || '/Archies/'
 
-export type Width = 360 | 720 | 960 | 1440
-const WIDTHS: Width[] = [360, 720, 960, 1440]
+export type Width = 360 | 720 | 960 | 1440 | 2400
+const WIDTHS: Width[] = [360, 720, 960, 1440, 2400]
 
 export type Format = 'avif' | 'webp'
 
@@ -55,6 +76,11 @@ export function src(name: PhotoName, w: Width = 1440, format: Format = 'webp') {
    download the 1440 one. */
 export const PHONE = '(max-width: 480px)'
 
+/* Screens much taller than they are wide (a phone held upright, a tablet in
+   portrait), where a wide photo filling the screen would show only its middle
+   third, blown up. A photo can bring an upright crop of itself for them. */
+export const TALL = '(max-aspect-ratio: 4/5)'
+
 export interface Source {
   type: 'image/avif' | 'image/webp'
   media?: string
@@ -62,8 +88,15 @@ export interface Source {
 }
 
 /** A photo's <source>s, in the order the browser should try them: AVIF, then WebP for phones (the <img> carries the rest).
-    `min` is the smallest file offered: 720, or 360 for a photo shown small whose `sizes` allows for any cropping. */
-export function sources(name: PhotoName, min: Width = 720): Source[] {
+    `min` is the smallest file offered: 720, or 360 for a photo shown small whose `sizes` allows for any cropping.
+    With `tall`, they're the upright crop's, for tall screens only, in both formats and with no cap for phones
+    (it fills the screen's height, so it's shown wider than the screen). */
+export function sources(name: PhotoName, min: Width = 720, tall = false): Source[] {
+  if (tall)
+    return [
+      { type: 'image/avif', media: TALL, srcSet: srcSet(name, 'avif', Infinity, min) },
+      { type: 'image/webp', media: TALL, srcSet: srcSet(name, 'webp', Infinity, min) },
+    ]
   const capped = media[name].w > 960
   return [
     ...(capped ? [{ type: 'image/avif' as const, media: PHONE, srcSet: srcSet(name, 'avif', 960, min) }] : []),
@@ -84,11 +117,11 @@ export function preloads(name: PhotoName, sizes: string) {
   return avif.map((s) => ({ media: s.media ?? (avif.length > 1 ? `not all and ${PHONE}` : undefined), srcset: s.srcSet, sizes }))
 }
 
-/** 720, 960 and 1440 pixels wide (from `min`, up to `max`); small originals have fewer distinct sizes */
+/** 720, 960 and 1440 pixels wide, and 2400 for an `xl` photo (from `min`, up to `max`); small originals have fewer distinct sizes */
 export function srcSet(name: PhotoName, format: Format = 'webp', max = Infinity, min: Width = 720) {
   const m = media[name]
   const seen = new Set<number>()
-  return WIDTHS.filter((w) => w >= min && w <= max).flatMap((w) => {
+  return WIDTHS.filter((w) => w >= min && w <= max && (w <= 1440 || m.xl)).flatMap((w) => {
     const actual = Math.min(w, m.w)
     if (seen.has(actual)) return []
     seen.add(actual)

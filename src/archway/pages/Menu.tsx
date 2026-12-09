@@ -8,16 +8,16 @@ const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id
 
 const PINS: Record<string, [Pin, Pin]> = {
   breakfast: [
-    { name: 'aw-brunch-for-two-tea', caption: 'Brunch for two' },
-    { name: 'aw-brunch-table-bloody-mary', caption: 'With a Bloody Mary' },
+    { name: 'aw-huevos-rancheros', caption: 'Huevos rancheros' },
+    { name: 'aw-french-toast-blackberry', caption: 'Crumble French toast' },
   ],
   lunch: [
     { name: 'aw-burger-yellow-wall', caption: 'Lunch' },
-    { name: 'aw-salad-crispy-shallots', caption: 'A salad with crispy shallots' },
+    { name: 'aw-steak-club-focaccia', caption: 'The steak club' },
   ],
   drinks: [
     { name: 'aw-spritzes-on-the-bar', caption: 'Spritzes on the bar' },
-    { name: 'aw-pink-drink-green-sill', caption: 'By the window' },
+    { name: 'aw-matcha-latte', caption: 'A matcha latte' },
   ],
 }
 

@@ -114,6 +114,6 @@ npm run preview   # serve the build
 
 ### Media
 
-The Herne Hill photos came from the restaurant (`npm run media`). The Archway photos come from archieslondon.co.uk (`npm run media:archway`). Both scripts rename the photos by what they show, resize them to 360, 720, 960 and 1440px wide as AVIF and WebP, and build the link-preview images in `public/og/`. Originals are kept out of the repo in `intake/`.
+The Herne Hill photos came from the restaurant (`npm run media`). The Archway photos come from archieslondon.co.uk and the restaurant's own photography (`npm run media:archway`; it only makes the photos it hasn't made yet, and `npm run media:archway -- --all` makes every one again). Both scripts rename the photos by what they show, resize them to 360, 720, 960 and 1440px wide as AVIF and WebP, leave out the camera's metadata, and build the link-preview images in `public/og/`. The photo that fills Archway's first screen also comes 2400px wide for big screens, with an upright crop for phones and tablets held upright. Originals are kept out of the repo in `intake/`.
 
 Site by AlexWilder-Dev

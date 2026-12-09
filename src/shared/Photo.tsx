@@ -14,16 +14,18 @@ interface Props {
   style?: CSSProperties
   /** offer the 360px file too; only for a photo shown small, with `sizes` that allows for any cropping */
   small?: boolean
+  /** an upright crop of the same photo, shown instead on tall screens */
+  tall?: PhotoName
 }
 
-export function Photo({ name, sizes = '(max-width: 760px) 100vw, 50vw', className = '', shape = 'round', eager, priority = eager, alt, position, style, small }: Props) {
+export function Photo({ name, sizes = '(max-width: 760px) 100vw, 50vw', className = '', shape = 'round', eager, priority = eager, alt, position, style, small, tall }: Props) {
   const m = media[name]
   const min = small ? 360 : 720
   return (
     <div className={`photo ${shape !== 'none' ? `photo--${shape}` : ''} ${className}`} style={{ '--tone': m.tone, ...style } as CSSProperties}>
       {/* AVIF where the browser shows it, WebP otherwise; phones get no larger than the 960 size */}
       <picture>
-        {sources(name, min).map((s) => (
+        {[...(tall ? sources(tall, min, true) : []), ...sources(name, min)].map((s) => (
           <source key={s.type + (s.media ?? '')} type={s.type} media={s.media} srcSet={s.srcSet} sizes={sizes} />
         ))}
         <img

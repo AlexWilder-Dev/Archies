@@ -50,8 +50,8 @@ export function PrivateHire() {
           <div className="hire-hero__wall aw-gallery" ref={wall}>
             <Pinned eager wall={wall} className="is-framed" name="aw-window-at-night" caption="Through the window, at night" r={-1.5} x="2%" y="4%" w="60%" ar="3 / 2" z={2} sizes="(max-width: 900px) 80vw, 34vw" />
             <Pinned wall={wall} className="is-framed" name="aw-taco-night-candles" caption="A taco night" r={2.5} x="66%" y="0%" w="31%" z={3} delay={0.08} />
-            <Pinned wall={wall} className="is-framed" name="aw-spritzes-on-the-bar" caption="The cocktail bar" r={-2} x="6%" y="56%" w="26%" z={4} delay={0.16} />
-            <Pinned wall={wall} className="is-framed" name="aw-dining-room-hanging-plants" caption="Under the hanging plants" r={1.5} x="40%" y="58%" w="50%" ar="3 / 2" z={5} delay={0.24} />
+            <Pinned wall={wall} className="is-framed" name="aw-bartender-shaking" caption="The cocktail bar" r={-2} x="6%" y="56%" w="26%" z={4} delay={0.16} />
+            <Pinned wall={wall} className="is-framed" name="aw-busy-dining-room" caption="A full room" r={1.5} x="40%" y="58%" w="50%" ar="3 / 2" z={5} delay={0.24} />
           </div>
         </div>
       </section>
