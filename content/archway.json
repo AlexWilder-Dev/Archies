@@ -177,8 +177,8 @@
     ]
   },
   "menus": {
-    "serviceNote": "",
-    "dietKey": "v – vegetarian, vg – vegan, gf – gluten free, *gf – option",
+    "serviceNote": "Please let your server know about any allergies. A discretionary 12.5% service charge is added to your bill.",
+    "dietKey": "v – vegetarian, vg – vegan, gf – gluten free, *gf – gluten free option available",
     "list": [
       {
         "id": "breakfast",
@@ -217,7 +217,7 @@
                 "id": "french-toast",
                 "name": "Spiced Apple & Blackberry Crumble French Toast",
                 "price": "13.0",
-                "desc": "French toast with blackberry compote, nut crumble, sliced apple, blackberry labneh, spiced piloncillo syrup, and fresh mint.",
+                "desc": "French toast with spiced blackberry compote, nut crumble, sliced apple, blackberry labneh, and fresh mint.",
                 "diet": [
                   "v"
                 ]
@@ -323,11 +323,18 @@
                 "name": "Green Breakfast",
                 "price": "13.5",
                 "desc": "Hash browns, grilled herby mushrooms, smashed avocado, wilted spinach, slow-roasted tomatoes, smoky beans, beetroot chutney, and sourdough toast.",
+                "diet": [
+                  "vg",
+                  "gf*"
+                ],
                 "extras": [
                   "+ grilled halloumi 3.5",
                   "+ eggs any style 2.5"
                 ]
               }
+            ],
+            "footer": [
+              "No substitutes please. Additions will be charged as sides."
             ]
           },
           {
@@ -343,6 +350,61 @@
                 ]
               },
               {
+                "id": "gf-toast",
+                "name": "Gluten free seeded toast",
+                "price": "3.0",
+                "diet": [
+                  "gf",
+                  "vg"
+                ]
+              },
+              {
+                "id": "sausage",
+                "name": "Pork & leek sausage",
+                "price": "3.5"
+              },
+              {
+                "id": "streaky-bacon",
+                "name": "Smoked streaky bacon",
+                "price": "4.0"
+              },
+              {
+                "id": "hash-browns",
+                "name": "Hash browns",
+                "price": "4.0",
+                "diet": [
+                  "gf",
+                  "vg"
+                ]
+              },
+              {
+                "id": "eggs-any-style",
+                "name": "Eggs any style",
+                "price": "4.0",
+                "diet": [
+                  "gf",
+                  "v"
+                ]
+              },
+              {
+                "id": "grilled-halloumi",
+                "name": "Grilled halloumi",
+                "price": "4.0",
+                "diet": [
+                  "gf",
+                  "v"
+                ]
+              },
+              {
+                "id": "avocado-salsa",
+                "name": "Avocado salsa",
+                "price": "4.0",
+                "diet": [
+                  "gf",
+                  "vg"
+                ]
+              },
+              {
                 "id": "fries-am",
                 "name": "French fries",
                 "price": "4.0",
@@ -352,35 +414,12 @@
                 ]
               },
               {
-                "id": "sides-four",
-                "name": "Hash browns | Eggs any style | Grilled halloumi | Smashed avocado",
-                "price": "4.0"
-              },
-              {
-                "id": "streaky-bacon",
-                "name": "Smoked streaky bacon",
-                "price": "4.0"
-              },
-              {
-                "id": "sausage",
-                "name": "Pork & leek sausage",
-                "price": "3.5"
-              },
-              {
                 "id": "chilli-sauce",
                 "name": "House chilli sauce",
                 "price": "2.0",
                 "diet": [
                   "gf",
                   "vg"
-                ]
-              },
-              {
-                "id": "gf-toast",
-                "name": "Gluten free toast",
-                "price": "3.0",
-                "diet": [
-                  "gf"
                 ]
               }
             ]
@@ -401,7 +440,7 @@
               },
               {
                 "id": "kids-french-toast",
-                "name": "French toast with blueberries & maple syrup",
+                "name": "French toast with seasonal berries & maple syrup",
                 "price": "8.0"
               },
               {
@@ -428,18 +467,22 @@
           {
             "id": "sweets",
             "title": "Sweets",
+            "note": "Please see our counter for daily cakes and pastries.",
             "items": [
               {
                 "id": "pastry",
                 "name": "Pastry",
                 "price": "3.2",
-                "desc": "Pastel de nata"
+                "desc": "Pastel de nata",
+                "diet": [
+                  "v"
+                ]
               },
               {
                 "id": "cheesecake",
                 "name": "Cheesecake",
                 "price": "7.5",
-                "desc": "Burnt Basque cheesecake slice, raspberry coulis",
+                "desc": "Burnt Basque cheesecake slice, blackberry compote",
                 "diet": [
                   "v"
                 ]
@@ -503,8 +546,8 @@
                 "price": "13.5",
                 "desc": "Hot honey-glazed halloumi, Greek salad, beetroot tzatziki, spiced crispy chickpeas",
                 "diet": [
-                  "gf",
-                  "vg"
+                  "v",
+                  "gf"
                 ],
                 "extras": [
                   "+ grilled chorizo 3.0"
@@ -513,11 +556,10 @@
               {
                 "id": "vietnamese-salad",
                 "name": "Vietnamese Salad",
-                "price": "12.5",
+                "price": "11.0",
                 "desc": "Chinese cabbage, carrot, chilli, roasted cashews, crispy wonton, fried shallots, mint, basil, and chilli lime dressing.",
                 "diet": [
-                  "vg",
-                  "gf"
+                  "vg"
                 ],
                 "extras": [
                   "+ shredded chicken thigh 3.5"
@@ -535,50 +577,9 @@
         "food": false,
         "sections": [
           {
-            "id": "cocktails-fizz",
-            "title": "Cocktails | Fizz",
-            "items": [
-              {
-                "id": "mimosa",
-                "name": "Mimosa",
-                "price": "8.0",
-                "desc": "Prosecco, freshly squeezed orange juice"
-              },
-              {
-                "id": "bloody-mary",
-                "name": "Bloody | Virgin Mary",
-                "price": "12.0 | 6.0",
-                "desc": "*Vodka, tomato juice, horseradish, Tapatio hot sauce, Worcestershire sauce, olive brine (*Virgin Mary served without vodka)"
-              },
-              {
-                "id": "spicy-margarita",
-                "name": "Spicy Margarita",
-                "price": "13.0",
-                "desc": "House infused jalapeño and corriander El Tequileno tequila, triple sec, lime, agave, Tajin"
-              },
-              {
-                "id": "pentire-margarita",
-                "name": "Pentire Margarita (non alc)",
-                "price": "9.0",
-                "desc": "Pentire Adrift, lime, agave, Tajin"
-              },
-              {
-                "id": "aperol-spritz",
-                "name": "Aperol Spritz",
-                "price": "11.0",
-                "desc": "Aperol, prosecco, soda, orange"
-              },
-              {
-                "id": "hugo-spritz",
-                "name": "Hugo Spritz",
-                "price": "12.0",
-                "desc": "St Germain, elderflower liquor, prosecco, soda, mint"
-              }
-            ]
-          },
-          {
             "id": "coffee",
             "title": "Coffee",
+            "note": "By Workshop Coffee",
             "items": [
               {
                 "id": "double-espresso",
@@ -591,6 +592,21 @@
                 "price": "3.6"
               },
               {
+                "id": "macchiato",
+                "name": "Macchiato",
+                "price": "3.6"
+              },
+              {
+                "id": "piccolo-cortado",
+                "name": "Piccolo | Cortado",
+                "price": "3.8"
+              },
+              {
+                "id": "flat-white",
+                "name": "Flat White",
+                "price": "4.0"
+              },
+              {
                 "id": "latte",
                 "name": "Latte",
                 "price": "4.2 | 4.5"
@@ -599,46 +615,6 @@
                 "id": "cappuccino",
                 "name": "Cappuccino",
                 "price": "4.2 | 4.5"
-              },
-              {
-                "id": "mocha",
-                "name": "Mocha",
-                "price": "4.6"
-              },
-              {
-                "id": "chai",
-                "name": "Chai Latte | Dirty Chai",
-                "price": "4.2 | 4.6"
-              },
-              {
-                "id": "iced-latte",
-                "name": "Iced Latte",
-                "price": "4.4"
-              },
-              {
-                "id": "iced-mocha",
-                "name": "Iced Mocha",
-                "price": "4.8"
-              },
-              {
-                "id": "iced-flat-white",
-                "name": "Iced Flat White",
-                "price": "4.2"
-              },
-              {
-                "id": "iced-tea",
-                "name": "Iced Earl Grey & Peach tea",
-                "price": "4.0"
-              },
-              {
-                "id": "iced-matcha",
-                "name": "Iced Matcha",
-                "price": "4.4"
-              },
-              {
-                "id": "iced-chai",
-                "name": "Iced Chai | Dirty Chai",
-                "price": "4.4 | 4.8"
               }
             ]
           },
@@ -665,7 +641,130 @@
                 "id": "canton",
                 "name": "By Canton Tea Co.",
                 "price": "Cup 3.8 | Pot 4.0",
-                "desc": "English Breakfast, Earl Grey, Triple Mint, Green Boost, Camomile flower"
+                "desc": "English Breakfast, Earl Grey, Green Boost, Triple Mint"
+              }
+            ]
+          },
+          {
+            "id": "speciality",
+            "title": "Speciality",
+            "items": [
+              {
+                "id": "chai",
+                "name": "Chai Latte | Dirty Chai",
+                "price": "4.2 | 4.6"
+              },
+              {
+                "id": "matcha-latte",
+                "name": "Matcha Latte",
+                "price": "4.2"
+              },
+              {
+                "id": "mocha",
+                "name": "Mocha",
+                "price": "4.6"
+              }
+            ]
+          },
+          {
+            "id": "iced",
+            "title": "Iced",
+            "items": [
+              {
+                "id": "iced-flat-white",
+                "name": "Iced Flat White",
+                "price": "4.2"
+              },
+              {
+                "id": "iced-latte",
+                "name": "Iced Latte",
+                "price": "4.4"
+              },
+              {
+                "id": "iced-mocha",
+                "name": "Iced Mocha",
+                "price": "4.8"
+              },
+              {
+                "id": "iced-tea",
+                "name": "Iced Earl Grey & Peach tea",
+                "price": "4.0"
+              },
+              {
+                "id": "iced-matcha",
+                "name": "Iced Matcha",
+                "price": "4.4"
+              },
+              {
+                "id": "iced-chai",
+                "name": "Iced Chai | Dirty Chai",
+                "price": "4.4 | 4.8"
+              }
+            ]
+          },
+          {
+            "id": "cocktails-fizz",
+            "title": "Cocktails | Fizz",
+            "items": [
+              {
+                "id": "spicy-margarita",
+                "name": "Spicy Margarita",
+                "price": "13.0",
+                "desc": "House infused jalapeño and coriander El Tequileño tequila, triple sec, lime, agave, Tajín"
+              },
+              {
+                "id": "bloody-mary",
+                "name": "Bloody | Virgin Mary",
+                "price": "12.0 | 6.0",
+                "desc": "*Vodka, tomato juice, horseradish, Tapatio hot sauce, Worcestershire sauce, olive brine (*Virgin Mary served without vodka)"
+              },
+              {
+                "id": "aperol-spritz",
+                "name": "Aperol Spritz",
+                "price": "11.0",
+                "desc": "Aperol, prosecco, soda, orange"
+              },
+              {
+                "id": "hugo-spritz",
+                "name": "Hugo Spritz",
+                "price": "12.0",
+                "desc": "St Germain elderflower liqueur, prosecco, soda, mint"
+              },
+              {
+                "id": "mimosa",
+                "name": "Mimosa",
+                "price": "8.0",
+                "desc": "Prosecco, freshly squeezed orange juice"
+              },
+              {
+                "id": "pentire-margarita",
+                "name": "Pentire Margarita (non alc)",
+                "price": "9.0",
+                "desc": "Pentire Adrift, lime, agave, Tajín"
+              }
+            ]
+          },
+          {
+            "id": "smoothies",
+            "title": "Smoothies",
+            "items": [
+              {
+                "id": "green-goddess",
+                "name": "Green Goddess",
+                "price": "7.5",
+                "desc": "Spinach, cucumber, apple, pineapple, banana, fresh mint",
+                "diet": [
+                  "vg"
+                ]
+              },
+              {
+                "id": "berry-bliss",
+                "name": "Berry Bliss",
+                "price": "7.8",
+                "desc": "Strawberries, blueberries, raspberries, banana, yoghurt, milk, honey, chia seeds",
+                "diet": [
+                  "v"
+                ]
               }
             ]
           },
@@ -692,24 +791,6 @@
             ]
           },
           {
-            "id": "smoothies",
-            "title": "Smoothies",
-            "items": [
-              {
-                "id": "green-goddess",
-                "name": "Green Goddess",
-                "price": "7.5",
-                "desc": "spinach, cucumber, apple, pineapple, banana, fresh mint"
-              },
-              {
-                "id": "berry-bliss",
-                "name": "Berry Bliss",
-                "price": "7.8",
-                "desc": "Strawberries, blueberries, raspberries, banana, yoghurt, milk, honey, chia seeds"
-              }
-            ]
-          },
-          {
             "id": "soft-drinks",
             "title": "Soft drinks",
             "items": [
@@ -717,7 +798,7 @@
                 "id": "lemonaid",
                 "name": "LemonAID",
                 "price": "4.0",
-                "desc": "Passion Fruit | Lime | Blood Orange | Ginger"
+                "desc": "Passion Fruit | Blood Orange"
               },
               {
                 "id": "poppi",
@@ -747,7 +828,8 @@
           },
           {
             "id": "beer",
-            "title": "Beer",
+            "title": "Beer & cider",
+            "note": "330ml bottle",
             "items": [
               {
                 "id": "peroni",
@@ -771,7 +853,7 @@
               },
               {
                 "id": "daura",
-                "name": "Daura Damn Gluten Free (5.4)",
+                "name": "Daura Damn Gluten Free (5.4%)",
                 "price": "5.5"
               }
             ]
@@ -779,59 +861,124 @@
           {
             "id": "white-wine",
             "title": "White wine",
+            "columns": [
+              "175ml",
+              "Bottle"
+            ],
             "items": [
               {
                 "id": "les-genets",
                 "name": "Les Genets Colombard Sauvignon Blanc, France",
-                "price": "8.0 | 32.0"
+                "prices": [
+                  {
+                    "price": "8.0"
+                  },
+                  {
+                    "price": "32.0"
+                  }
+                ]
               },
               {
                 "id": "trajarinho",
                 "name": "Trajarinho Vinho Verde, Portugal",
-                "price": "36.0"
+                "prices": [
+                  {
+                    "price": ""
+                  },
+                  {
+                    "price": "36.0"
+                  }
+                ]
               }
             ]
           },
           {
             "id": "rose",
             "title": "Provence rosé",
+            "columns": [
+              "175ml",
+              "Bottle"
+            ],
             "items": [
               {
                 "id": "recital",
-                "name": "Recital Cote de Provence, France",
-                "price": "9.5 | 42.0"
+                "name": "Recital Côtes de Provence, France",
+                "prices": [
+                  {
+                    "price": "9.5"
+                  },
+                  {
+                    "price": "42.0"
+                  }
+                ]
               }
             ]
           },
           {
             "id": "red-wine",
             "title": "Red wine",
+            "columns": [
+              "175ml",
+              "Bottle"
+            ],
             "items": [
               {
                 "id": "de-chansac",
-                "name": "De Chansac ‘Old Vine’Carignan, France",
-                "price": "8.0 | 32.0"
+                "name": "De Chansac Carignan Vieilles Vignes, France",
+                "prices": [
+                  {
+                    "price": "8.0"
+                  },
+                  {
+                    "price": "32.0"
+                  }
+                ]
               },
               {
                 "id": "raza",
                 "name": "Raza Malbec Reserva, Argentina",
-                "price": "36.0"
+                "prices": [
+                  {
+                    "price": ""
+                  },
+                  {
+                    "price": "36.0"
+                  }
+                ]
               }
             ]
           },
           {
             "id": "fizz",
             "title": "Fizz",
+            "columns": [
+              "125ml",
+              "Bottle"
+            ],
             "items": [
               {
                 "id": "valento",
                 "name": "N.V Valento Prosecco, Italy",
-                "price": "8.0 | 38.0"
+                "prices": [
+                  {
+                    "price": "8.0"
+                  },
+                  {
+                    "price": "38.0"
+                  }
+                ]
               },
               {
                 "id": "cremant",
                 "name": "N.V Cremant de Bourgogne Brut, France",
-                "price": "9.5 | 46.0"
+                "prices": [
+                  {
+                    "price": "9.5"
+                  },
+                  {
+                    "price": "46.0"
+                  }
+                ]
               }
             ]
           }

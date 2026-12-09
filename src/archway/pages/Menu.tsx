@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom'
 import { useLive, useNow } from '../../shared/clock'
 import { MenuView, type Pin } from '../../shared/MenuView'
 import { partOfDay } from '../data/hours'
-import { DIET_LINE, MENUS } from '../data/menu'
+import { DIET_LINE, MENUS, SERVICE_NOTE } from '../data/menu'
 
 const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.served]))
 
@@ -35,7 +35,7 @@ export function Menu() {
       ground="g-green"
       served={SERVED}
       pins={PINS}
-      serviceNote=""
+      serviceNote={SERVICE_NOTE}
       dietKey={DIET_LINE}
       bookHref={(id) => (id === 'lunch' ? '/book/?service=lunch' : '/book/?service=morning')}
       hireHref="/private-hire/"
