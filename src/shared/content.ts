@@ -276,12 +276,17 @@ export function capacityText(seated: number, standing?: number) {
 export function usualStatus(v: VenueContent) {
   const open = v.hours.days.filter((d) => !d.closed)
   const earliest = open.map((d) => d.open).sort()[0] ?? '09:00'
-  // "from 8am Monday to Friday" when not every day opens that early
-  const early = open.filter((d) => d.open === earliest).map((d) => d.day)
+  // when the other days open later: "from 8:30am, 9am at weekends"
+  const later = open.filter((d) => d.open !== earliest)
+  const laterTimes = [...new Set(later.map((d) => d.open))]
+  const weekend = later.length === 2 && later.every((d) => d.day === 'saturday' || d.day === 'sunday')
+  let detail = `from ${fmtClock(earliest)}`
+  if (laterTimes.length === 1) detail += `, ${fmtClock(laterTimes[0])} ${weekend ? 'at weekends' : `on ${daysProse(later.map((d) => d.day))}`}`
+  else if (later.length) detail += ` ${daysProse(open.filter((d) => d.open === earliest).map((d) => d.day))}`
   return {
     open: false,
     label: open.length === 7 ? 'Open every day' : `Open ${daysLabel(open.map((d) => d.day))}`,
-    detail: `from ${fmtClock(earliest)}${early.length < open.length ? ` ${daysProse(early)}` : ''}`,
+    detail,
   }
 }
 

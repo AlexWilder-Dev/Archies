@@ -17,7 +17,8 @@ export const site = {
   },
   corner: VENUE.corner ?? '',
   nearby: VENUE.nearby,
-  phone: VENUE.phone ?? '',
+  // shown with non-breaking spaces, so the number never wraps across lines
+  phone: (VENUE.phone ?? '').replace(/ /g, '\u00a0'),
   // 0203 601 3830 → +442036013830
   tel: (VENUE.phone ?? '').replace(/\s/g, '').replace(/^0/, '+44'),
   email: VENUE.email,

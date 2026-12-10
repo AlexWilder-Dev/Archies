@@ -310,9 +310,9 @@ function FeastHire() {
           {WINDOWS.map((w, i) => (
             <motion.div key={w.title} className={`window ${w.tall ? 'window--tall' : ''}`} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -8% 0px' }} transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease }}>
               <Link to={w.to} state={w.scrollTo ? { scrollTo: w.scrollTo } : undefined} className="window__link">
-                <span className="window__frame arch">
+                <div className="window__frame arch">
                   <Photo name={w.photo} shape="none" sizes={coverSizes(w.photo, WINDOW_SLOTS)} />
-                </span>
+                </div>
                 <span className="window__title">{w.title}</span>
                 <span className="window__meta">{w.meta}</span>
               </Link>
