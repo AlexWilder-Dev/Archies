@@ -44,6 +44,7 @@ export function Footer() {
         { to: '/book/', label: 'Book a table' },
       ]}
       giftCards={site.giftCards}
+      newsletter={site.newsletter}
       giftLine="Brunch, coffee or a round of spritzes, bought online."
       others={[{ site: 'herne-hill', name: 'Archie’s Herne Hill', line: 'Latin American dining and cocktails at 319–321 Railton Road, SE24' }]}
       tagline="Archway"

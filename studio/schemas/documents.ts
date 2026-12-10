@@ -43,6 +43,12 @@ export const venue = defineType({
         defineField({ name: 'giftCards', title: 'Gift cards', type: 'url', validation: (r) => r.required() }),
         defineField({ name: 'maps', title: 'Directions (Google Maps)', type: 'url', validation: (r) => r.required() }),
         defineField({ name: 'orders', title: 'Order online', description: 'Optional', type: 'url' }),
+        defineField({
+          name: 'newsletter',
+          title: 'Newsletter sign-up (Mailchimp)',
+          description: 'Optional. In Mailchimp: Audience, Signup forms, Embedded form; copy the address in the form’s action, ending …list-manage.com/subscribe/post?u=…&id=…. Without it, the sign-up box is hidden.',
+          type: 'url',
+        }),
       ],
     }),
 
@@ -229,6 +235,21 @@ export const settings = defineType({
   name: 'settings',
   title: 'Main site settings',
   type: 'document',
-  fields: [site, defineField({ name: 'announcement', title: 'Announcement', type: 'announcement' })],
+  fields: [
+    site,
+    defineField({ name: 'announcement', title: 'Announcement', type: 'announcement' }),
+    defineField({
+      name: 'company',
+      title: 'Company',
+      description: 'The company that runs both restaurants, named on the privacy page. Leave blank until known.',
+      type: 'object',
+      fields: [
+        defineField({ name: 'name', title: 'Company name', description: 'e.g. Archie’s London Ltd', type: 'string' }),
+        defineField({ name: 'number', title: 'Company number', description: 'Optional', type: 'string' }),
+        defineField({ name: 'address', title: 'Registered address', description: 'On one line', type: 'string' }),
+        defineField({ name: 'ico', title: 'ICO registration number', description: 'Optional, e.g. ZA123456', type: 'string' }),
+      ],
+    }),
+  ],
   preview: { prepare: () => ({ title: 'Main site settings' }) },
 })

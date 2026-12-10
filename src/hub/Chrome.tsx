@@ -51,7 +51,8 @@ export function Footer() {
       <div className="wrap">
         <div className="footer__band">
           <div className="footer__news">
-            <Newsletter />
+            {/* (both restaurants sign people up to the same list) */}
+            <Newsletter action={hh.newsletter ?? aw.newsletter} />
           </div>
           <div className="footer__gift">
             <p className="label">Gift cards</p>
@@ -158,6 +159,9 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/careers/">Careers</Link>
+              </li>
+              <li>
+                <Link to="/privacy/">Privacy</Link>
               </li>
             </ul>
           </div>

@@ -5,6 +5,7 @@ import { usePageMeta, useScrollManagement } from '../shared/page'
 import { siteUrl } from '../shared/sites'
 import { Footer, Header, HubBar } from './Chrome'
 import { Careers } from './Careers'
+import { Privacy } from './Privacy'
 import { Home } from './Home'
 import { PAGES } from './pages'
 
@@ -30,6 +31,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/careers" element={<Careers />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

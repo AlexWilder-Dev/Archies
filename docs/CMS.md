@@ -10,14 +10,14 @@ For **each restaurant** (Herne Hill and Archway):
 
 | In the Studio | What it changes on the site |
 |---|---|
-| **Details, hours & private hire** | Name, address, phone, email, social links, gift card link. Opening hours for each day (with a first-table time, e.g. 10am on Sundays), lunch and dinner times. Booking rules (party size, times between tables). Private hire spaces, capacities, times of day, details, occasions and food choices, and who enquiries go to. The service-charge note and dietary key. |
+| **Details, hours & private hire** | Name, address, phone, email, social links, gift card link, and the Mailchimp sign-up address for the newsletter box (from Mailchimp's embedded form; without it the box is hidden). Opening hours for each day (with a first-table time, e.g. 10am on Sundays), lunch and dinner times. Booking rules (party size, times between tables). Private hire spaces, capacities, times of day, details, occasions and food choices, and who enquiries go to. The service-charge note and dietary key. |
 | **Menus** | Every menu, section, dish, price, description, dietary mark (v, vg, gf, gf*) and add-on, in order. The home page boards and the dietary filters follow automatically. |
 | **Feasting menus** (Herne Hill) | Both feasting menus and their prices. The private hire enquiry's estimate uses the price per person. |
 | **Events** | Supper clubs, pop-ups and parties, each with an optional photo picked from the restaurant's own. While there's one coming up, the restaurant has a What's on page, linked from the bar and footer, with each event as a poster. They also appear on the restaurant's home page (and Archway's private hire page) and on the main site, and are listed for Google's event search. Each one disappears after its date, and the What's on page goes with the last one. |
 | **Page titles & descriptions** | What Google and link previews show for each page. |
 | **Announcement** (under *Details → More*) | A strip along the top of every page, e.g. Christmas hours, with optional dates to show it from and until. |
 
-For the **main Archie's site**: its announcement and page titles.
+For the **main Archie's site**: its announcement, page titles, and the company that runs both restaurants (named on the privacy page).
 
 Everything that repeats a fact is worked out from these. Change Herne Hill's closing time and the hours table, the open-now line, the booking times, the evening look, the footer and Google's listing all follow. The same goes for prices and capacities.
 

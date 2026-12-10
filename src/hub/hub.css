@@ -541,3 +541,25 @@
     letter-spacing: 0.18em;
   }
 }
+
+/* ---- privacy: one readable column ------------------------------------ */
+.privacy__col {
+  max-width: 46rem;
+}
+.privacy__head {
+  padding-block: clamp(56px, 7vw, 112px) clamp(32px, 5vw, 56px);
+}
+.privacy__body {
+  padding-block: clamp(40px, 6vw, 72px) clamp(64px, 9vw, 112px);
+}
+.privacy__body h2 {
+  margin: 2.2em 0 0.5em;
+  font-size: clamp(20px, 2vw, 24px);
+}
+.privacy__body h2:first-child {
+  margin-top: 0;
+}
+.privacy__body p {
+  margin: 0 0 1em;
+  max-width: 42em;
+}

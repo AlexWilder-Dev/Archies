@@ -9,6 +9,11 @@
       "path": "/careers/",
       "title": "Careers · Archie's",
       "description": "Work at Archie’s in Herne Hill or Archway. We’re always looking for baristas, managers, chefs, bar and service staff to join our small and friendly team."
+    },
+    {
+      "path": "/privacy/",
+      "title": "Privacy · Archie’s",
+      "description": "How Archie’s Herne Hill and Archie’s Archway use your information: the newsletter, bookings, online orders, gift cards and emails, and what you can ask of us."
     }
   ],
   "events": [],

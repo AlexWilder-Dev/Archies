@@ -16,6 +16,8 @@ export interface FooterProps {
   links: { to: string; label: string }[]
   giftCards: string
   giftLine: string
+  /** the Mailchimp sign-up address; without it there's no sign-up box */
+  newsletter?: string
   /** the other Archie's, linked from every page */
   others: { site: SiteId; name: string; line: string }[]
   /** a word under the big wordmark, e.g. ARCHWAY */
@@ -29,7 +31,7 @@ export function SiteFooter(p: FooterProps) {
       <div className="wrap">
         <div className="footer__band">
           <div className="footer__news">
-            <Newsletter />
+            <Newsletter action={p.newsletter} />
           </div>
           <div className="footer__gift">
             <p className="label">Gift cards</p>
@@ -93,6 +95,9 @@ export function SiteFooter(p: FooterProps) {
               {/* one careers page, on the main site, for both restaurants */}
               <li>
                 <a href={sitePath('hub', 'careers/')}>Careers</a>
+              </li>
+              <li>
+                <a href={sitePath('hub', 'privacy/')}>Privacy</a>
               </li>
             </ul>
           </div>

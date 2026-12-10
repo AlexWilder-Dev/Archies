@@ -34,6 +34,7 @@ export function jsonLdFor(path: string): object[] {
     },
   ]
   if (path === '/careers/') return [...group, breadcrumbs([{ name: 'Archie’s', url: siteUrl('hub') }, { name: 'Careers', url: siteUrl('hub', 'careers/') }])]
+  if (path === '/privacy/') return [...group, breadcrumbs([{ name: 'Archie’s', url: siteUrl('hub') }, { name: 'Privacy', url: siteUrl('hub', 'privacy/') }])]
   return [
     ...group,
     HERNE_HILL(),

@@ -20,8 +20,8 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **SevenRooms:** does Herne Hill have its own SevenRooms venue? Its current site takes bookings through Wix's own "book online" page. If it has one, get its booking page link.
 - [ ] **Domain:** who holds the login for archieslondon.co.uk (where it was bought, and the DNS settings)?
 - [ ] **Domain:** where is archieslondon.co.uk's email hosted (Google Workspace, Microsoft 365, the web host)? hello@ and josh@ must keep working through the switch.
-- [ ] **Newsletter:** get the Mailchimp login, or an invite. The current site signs people up to a Mailchimp list. Should both restaurants share that one list?
-- [ ] **Privacy page:** the company's legal name and registered address, and its ICO registration number if it has one.
+- [ ] **Newsletter:** confirm the Mailchimp list the current site uses is the one for both restaurants (the new site assumes so), and whether they want signups tagged by restaurant. Tags need their embed code from Mailchimp.
+- [ ] **Privacy page:** the company's legal name and registered address, and its ICO registration number if it has one. They go in the Studio under Main site settings → Company, and the page names the company once they're in. Archie's should read the page and approve it.
 - [ ] **Netlify:** create the account and connect this GitHub repository.
 - [ ] **Sanity (content editing):** create the account and invite whoever at Archie's will edit menus, hours and events. Setup steps are in the README.
 - [ ] **Content sign-off:** someone at Archie's checks hours, menus and prices, hire details, email addresses and photos against how things really are now.
@@ -44,8 +44,8 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
   - Without: the site's booking page hands guests to SevenRooms' own page, carrying over date, time and party size where SevenRooms accepts them.
   - Either way, the "This is a demo" note goes.
 - [ ] **Hire enquiry form:** each enquiry is emailed to Josh through Netlify's form handling, with spam filtering. The email link stays as a backup. Herne Hill and Archway each have the form.
-- [ ] **Newsletter:** signups go to their Mailchimp list. Switched on in the live build only, so testing never adds fake subscribers.
-- [ ] **Privacy policy page:** required under UK GDPR once the site collects emails and enquiries. I'll draft it with blanks for the company details, they approve it, and it gets linked from every footer.
+- [x] **Newsletter:** the sign-up box on every footer adds people to the Mailchimp list the current site uses (the address is `links.newsletter` in each restaurant's content). It's live on the demo too, so a test signup there lands in their real list.
+- [x] **Privacy policy page:** `/privacy/` on the main site, linked from every footer and from the newsletter box. It covers the newsletter, bookings, orders, gift cards and emails, and says the site sets no cookies or trackers. Keep it in step if that changes (for example, adding analytics).
 - [ ] **Visitor stats:** without cookies, so no cookie banner is needed. Use Netlify's own analytics or Plausible; check costs first.
 - [ ] **README:** rewrite it from "demo" to "the live site": how to edit content, and who to call for what.
 

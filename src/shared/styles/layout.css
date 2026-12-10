@@ -408,6 +408,19 @@
 .news .field__error {
   margin-top: 10px;
 }
+.footer__band .news__note {
+  margin: 14px 0 0;
+}
+.news__note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Mailchimp's bot trap: off screen, never focused */
+.news__trap {
+  position: absolute;
+  left: -5000px;
+}
 .footer__other {
   display: grid;
   gap: 2px;

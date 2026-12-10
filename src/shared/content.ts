@@ -86,7 +86,7 @@ export interface VenueContent {
   nearby: string
   phone?: string
   email: string
-  links: { instagram: string; instagramHandle: string; facebook: string; giftCards: string; maps: string; orders?: string }
+  links: { instagram: string; instagramHandle: string; facebook: string; giftCards: string; maps: string; orders?: string; newsletter?: string }
   hours: {
     days: OpeningDay[]
     note?: string
@@ -117,6 +117,8 @@ export interface SiteContent {
   pages: PageMeta[]
   events: EventContent[]
   announcement?: Announcement | null
+  /** the main site only: the company that runs both restaurants, for the privacy page */
+  company?: { name?: string; number?: string; address?: string; ico?: string }
 }
 
 /* ---- helpers the sites use to turn content into working values ----- */

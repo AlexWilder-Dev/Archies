@@ -42,7 +42,14 @@ export function toDocs(content) {
     const c = content[site]
     if (!c) continue
     if (c.venue) docs.push(venueDoc(site, c))
-    else docs.push({ _id: `settings-${site}`, _type: 'settings', site, ...(c.announcement ? { announcement: { _type: 'announcement', ...c.announcement } } : {}) })
+    else
+      docs.push({
+        _id: `settings-${site}`,
+        _type: 'settings',
+        site,
+        ...(c.announcement ? { announcement: { _type: 'announcement', ...c.announcement } } : {}),
+        ...(c.company ? { company: c.company } : {}),
+      })
     ;(c.menus?.list ?? []).forEach((m, i) => docs.push({ _id: `menu-${site}-${m.id}`, _type: 'menu', site, order: i * 10, ...m, sections: keyed(m.sections.map(section), 'menuSection') }))
     ;(c.feasts ?? []).forEach((f, i) =>
       docs.push({
@@ -169,6 +176,8 @@ export function fromDocs(raw) {
       .sort((a, b) => (a.date + (a.start ?? '')).localeCompare(b.date + (b.start ?? '')))
     const ann = (venue ?? settings)?.announcement
     c.announcement = ann && ann.text ? ordered(tidy(clean(ann)), ORDER.announcement) : null
+    const company = settings?.company && tidy(clean(settings.company))
+    if (company && Object.keys(company).length) c.company = ordered(company, ['name', 'number', 'address', 'ico'])
     if (venue || settings || c.pages.length) out[site] = c
   }
   return out

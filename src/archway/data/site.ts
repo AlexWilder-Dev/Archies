@@ -29,6 +29,7 @@ export const site = {
   facebook: VENUE.links.facebook,
   giftCards: VENUE.links.giftCards,
   orders: VENUE.links.orders ?? '',
+  newsletter: VENUE.links.newsletter,
   maps: VENUE.links.maps,
   // their own words, from the home page
   doings: VENUE.doings ?? [],
