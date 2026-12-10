@@ -22,7 +22,7 @@
   },
   "cocktail-tajin-pineapple": {
     "w": 2560,
-    "h": 1920,
+    "h": 3200,
     "tone": "rgb(56,56,40)",
     "xl": true
   },
@@ -42,8 +42,8 @@
     "tone": "rgb(104,88,56)"
   },
   "steak-over-flames": {
-    "w": 3840,
-    "h": 4800,
+    "w": 2560,
+    "h": 3200,
     "tone": "rgb(72,56,40)",
     "xl": true
   },

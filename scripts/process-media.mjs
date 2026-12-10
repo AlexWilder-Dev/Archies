@@ -41,10 +41,11 @@ const photos = [
   ['hire3.jpg', 'arched-roof-dining-room'],
   ['ot.jpg', 'fascia-awning'],
 ]
-// The restaurant's own files for the steak (960px) and the cocktail (1280px)
+// The restaurant's largest files of the steak and the Picante cocktail (1280px
+// wide, from their Herne Hill photography folder: IG_GRID 070 and Picante)
 // are too small to stay sharp across a big screen, so p09-enlarged and
-// p05-enlarged are those files enlarged 4× and 2×. When the full-size
-// originals come, put them in as p09.jpg and p05.jpg and point these at them.
+// p05-enlarged are those files enlarged 2×. If full-size originals come, put
+// them in as p09.jpg and p05.jpg and point these at them.
 
 const MANIFEST = 'src/shared/media-manifest.json'
 // keep the other sites' photos already in the shared manifest
