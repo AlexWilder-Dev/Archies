@@ -55,10 +55,10 @@
   color: var(--orange);
 }
 
-/* Lily, hiding below the sign's bottom edge, in front of the I */
+/* the Scottie, hiding below the sign's bottom edge, in front of the I */
 .front__sign {
-  --lily-w: max(18cqw, 64px);
-  --lily-x: 67.4cqw; /* the middle of the I, across the sign */
+  --scottie-w: max(18cqw, 64px);
+  --scottie-x: 67.4cqw; /* the middle of the I, across the sign */
   position: relative;
   container-type: inline-size;
   touch-action: manipulation;
@@ -66,48 +66,52 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.lily {
+.scottie {
   position: absolute;
-  inset: calc(-1 * var(--lily-w)) 0 0;
+  inset: calc(-1 * var(--scottie-w)) 0 0;
   overflow: hidden;
   pointer-events: none;
 }
-.lily__dog {
+.scottie__pop {
   position: absolute;
   bottom: 0;
-  left: calc(var(--lily-x) - var(--lily-w) / 2);
+  left: calc(var(--scottie-x) - var(--scottie-w) / 2);
   display: block;
-  width: var(--lily-w);
+  width: var(--scottie-w);
   transform: translateY(105%);
 }
-.lily__dog svg {
+.scottie__pop svg {
   display: block;
   width: 100%;
   height: auto;
   filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.12));
 }
-.lily__eye,
-.lily__ear {
+/* a black dog on the evening's dark ground: a faint rim of light */
+:root[data-mode='evening'] .scottie__pop svg {
+  filter: drop-shadow(0 0 0.7px rgb(244 233 216 / 0.55)) drop-shadow(0 0 10px rgb(244 233 216 / 0.16));
+}
+.scottie__eye,
+.scottie__ear {
   transform-box: fill-box;
 }
-.lily__eye {
+.scottie__eye {
   transform-origin: 50% 50%;
 }
-.lily__ear--l {
+.scottie__ear--l {
   transform-origin: 60% 100%;
 }
-.lily__ear--r {
+.scottie__ear--r {
   transform-origin: 40% 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-up .lily__eye {
-    animation: lily-blink 2.6s 0.9s infinite;
+  .is-up .scottie__eye {
+    animation: scottie-blink 2.6s 0.9s infinite;
   }
-  .is-up .lily__ear--r {
-    animation: lily-twitch 0.5s 0.5s 2;
+  .is-up .scottie__ear--r {
+    animation: scottie-twitch 0.5s 0.5s 2;
   }
 }
-@keyframes lily-blink {
+@keyframes scottie-blink {
   0%,
   92%,
   100% {
@@ -117,16 +121,16 @@
     transform: scaleY(0.1);
   }
 }
-@keyframes lily-twitch {
+@keyframes scottie-twitch {
   50% {
     transform: rotate(12deg);
   }
 }
-.lily__woof {
+.scottie__woof {
   position: absolute;
   z-index: 2;
-  left: calc(var(--lily-x) + var(--lily-w) * 0.34);
-  bottom: calc(var(--lily-w) * 0.78);
+  left: calc(var(--scottie-x) + var(--scottie-w) * 0.34);
+  bottom: calc(var(--scottie-w) * 0.78);
   padding: 0.6em 0.9em;
   border-radius: 1em 1em 1em 0.2em;
   background: var(--ink);

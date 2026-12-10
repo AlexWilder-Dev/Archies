@@ -15,7 +15,7 @@ import { coverScale, type PhotoName } from '../shared/media'
 import { Events } from '../shared/Events'
 import { Photo } from '../shared/Photo'
 import { sitePath, type SiteId } from '../shared/sites'
-import { Lily, LilyWoof, useKnock } from './Lily'
+import { Scottie, ScottieWoof, useKnock } from './Scottie'
 import { VENUES } from './venues'
 import { statusText } from '../shared/time'
 
@@ -58,7 +58,7 @@ function Front() {
     <section className="front g-cream" aria-labelledby="hub-title">
       <div className="wrap">
         <p className="front__kicker sign">Two restaurants in London</p>
-        {/* tap the sign five times in a second (see Lily.tsx) */}
+        {/* tap the sign five times in a second (see Scottie.tsx) */}
         <div className="front__sign" onPointerDown={knock}>
           <h1 id="hub-title" className="front__mark">
             <span className="sr-only">Archie’s: two restaurants in London, in Herne Hill and Archway</span>
@@ -67,8 +67,8 @@ function Front() {
               <Logo className="front__logo" title="" />
             </span>
           </h1>
-          <Lily up={up} />
-          <LilyWoof up={up} />
+          <Scottie up={up} />
+          <ScottieWoof up={up} />
         </div>
         <div className="front__doors" id="venues">
           {VENUES.map((v, i) => {

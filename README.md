@@ -79,7 +79,7 @@ Speed and smoothness:
 
 ## Easter egg
 
-Tap the big ARCHIE'S sign at the top of the main page five times within a second, and Lily the pomsky pops up in place of the I to say woof.
+Tap the big ARCHIE'S sign at the top of the main page five times within a second, and a little black Scottie, the dog from the Archway photos, pops up in place of the I to say woof.
 
 ## Editing content
 
