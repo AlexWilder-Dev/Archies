@@ -2,7 +2,7 @@
   "venue": {
     "name": "Archie's Archway",
     "area": "Archway",
-    "tagline": "Brunch, coffee and plants on Highgate Hill",
+    "tagline": "All-day brunch, coffee and cocktails on Highgate Hill",
     "address": {
       "street": "36 Highgate Hill",
       "locality": "Archway",
@@ -26,27 +26,27 @@
       "days": [
         {
           "day": "monday",
-          "open": "08:00",
+          "open": "08:30",
           "close": "16:00"
         },
         {
           "day": "tuesday",
-          "open": "08:00",
+          "open": "08:30",
           "close": "16:00"
         },
         {
           "day": "wednesday",
-          "open": "08:00",
+          "open": "08:30",
           "close": "16:00"
         },
         {
           "day": "thursday",
-          "open": "08:00",
+          "open": "08:30",
           "close": "16:00"
         },
         {
           "day": "friday",
-          "open": "08:00",
+          "open": "08:30",
           "close": "16:00"
         },
         {
@@ -95,14 +95,6 @@
           "detail": "Up to 60 standing, with the cocktail bar"
         },
         {
-          "id": "brunch",
-          "label": "Brunch",
-          "detail": "From the brunch menu",
-          "sittings": [
-            "daytime"
-          ]
-        },
-        {
           "id": "supper-club",
           "label": "A supper club",
           "detail": "A set menu for the night"
@@ -125,19 +117,6 @@
           "seated": 35,
           "standing": 60,
           "sittings": [
-            {
-              "id": "daytime",
-              "label": "Daytime",
-              "days": [
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday",
-                "saturday",
-                "sunday"
-              ]
-            },
             {
               "id": "evening",
               "label": "Evening",
@@ -990,8 +969,8 @@
   "pages": [
     {
       "path": "/",
-      "title": "Archie's Archway · Brunch, coffee and plants on Highgate Hill",
-      "description": "A neighbourhood restaurant, plant shop and event space at 36 Highgate Hill, a few minutes from Archway station. Brunch, lunch, coffee and cocktails, seven days a week."
+      "title": "Archie’s Archway · All-day brunch, coffee and cocktails",
+      "description": "A neighbourhood restaurant and event space at 36 Highgate Hill, a few minutes from Archway station. All-day brunch, lunch, coffee and cocktails, seven days a week."
     },
     {
       "path": "/menu/",

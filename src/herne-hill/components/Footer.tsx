@@ -42,7 +42,7 @@ export function Footer() {
       giftCards={site.giftCards}
       newsletter={site.newsletter}
       giftLine="Brunch, dinner or a round of margaritas, bought online."
-      others={[{ site: 'archway', name: 'Archie’s Archway', line: 'Brunch, coffee and plants at 36 Highgate Hill, N19' }]}
+      others={[{ site: 'archway', name: 'Archie’s Archway', line: 'All-day brunch, coffee and cocktails at 36 Highgate Hill, N19' }]}
       tagline="Herne Hill"
     />
   )

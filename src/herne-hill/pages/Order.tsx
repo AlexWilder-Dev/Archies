@@ -18,6 +18,7 @@ const CONFIG: OrderConfig = {
   bookHref: '/book/',
   // dish photos, read from Storekit at each build
   photos: sitePath('hub', 'storekit/herne-hill.json'),
+  hours: sitePath('hub', 'storekit/herne-hill-hours.json'),
   storageKey: 'archies-herne-hill-order',
   // Herne Hill takes orders while it's open, to collect as soon as they're ready
   asap: true,

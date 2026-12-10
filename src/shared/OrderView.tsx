@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { arrowKeys, useRoving, useStepFocus } from './a11y'
 import { useLive, useNow } from './clock'
 import { AMono } from './Marks'
-import { lineId, loadPhotos, money, photoOf, photoSrc, storekit, type Pence, type SkCategory, type SkDay, type SkDetail, type SkFulfillment, type SkGroup, type SkItem, type SkMenu, type SkPhotos, type SkSlot } from './storekit'
+import { lineId, loadHours, loadPhotos, money, photoOf, photoSrc, servedNow, storekit, type Pence, type SkCategory, type SkDay, type SkDetail, type SkFulfillment, type SkGroup, type SkItem, type SkHours, type SkMenu, type SkPhotos, type SkSlot } from './storekit'
 import { DAY_NAMES, DAY_SHORT, addDays, fmtTime, formatKey, monthShort, parseKey } from './time'
 import './styles/order.css'
 
@@ -38,6 +38,8 @@ export interface OrderConfig {
   categoryOrder?: RegExp[]
   /** the dish photos from the last build (public/storekit/{site}.json) */
   photos?: string
+  /** the serving hours of sections Storekit only serves at certain times, from the last build */
+  hours?: string
   /** the venue takes orders to collect as soon as they're ready, not for a chosen time.
    *  Only for the words drawn before Storekit answers: its own answer decides. */
   asap?: boolean
@@ -130,6 +132,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
   const [menu, setMenu] = useState<SkMenu | null>(null)
   const [ful, setFul] = useState<SkFulfillment | null>(null)
   const [photos, setPhotos] = useState<SkPhotos>({})
+  const [hours, setHours] = useState<SkHours>({})
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
@@ -169,11 +172,13 @@ export function OrderView({ c }: { c: OrderConfig }) {
     setFailed(false)
     // the photos come with the menu, so the rows don't shift when they arrive; but never hold it up
     const pics = Promise.race([loadPhotos(c.photos, ac.signal), new Promise<SkPhotos>((r) => window.setTimeout(() => r({}), 4000))])
-    Promise.all([sk.menu(ac.signal), sk.fulfillment(ac.signal), pics])
-      .then(([m, f, p]) => {
+    const times = Promise.race([loadHours(c.hours, ac.signal), new Promise<SkHours>((r) => window.setTimeout(() => r({}), 4000))])
+    Promise.all([sk.menu(ac.signal), sk.fulfillment(ac.signal), pics, times])
+      .then(([m, f, p, h]) => {
         setMenu(m)
         setFul(f)
         setPhotos(p)
+        setHours(h)
       })
       .catch((e) => {
         if (!ac.signal.aborted) {
@@ -182,7 +187,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
         }
       })
     return () => ac.abort()
-  }, [live, sk, attempt, c.photos])
+  }, [live, sk, attempt, c.photos, c.hours])
 
   // the basket from earlier, in this browser
   useEffect(() => {
@@ -347,6 +352,19 @@ export function OrderView({ c }: { c: OrderConfig }) {
     }
   }
 
+  // a dish Storekit only takes on its own page: carry the order so far there (or just open the menu)
+  const toStorekit = async () => {
+    if (!lines.length) return window.location.assign(c.orders)
+    try {
+      const r = await sk.cart(lines.map((l) => ({ id: lineId(l.itemId, l.options.map((o) => o.id)), quantity: l.qty })))
+      save(c.storageKey, { v: 1, at: Date.now(), lines, sent: Date.now() })
+      setSentBefore(true)
+      window.location.assign(r.url)
+    } catch {
+      window.location.assign(c.orders)
+    }
+  }
+
   const startAgain = () => {
     setLines([])
     setSentBefore(false)
@@ -471,20 +489,26 @@ export function OrderView({ c }: { c: OrderConfig }) {
                 <p className="order-paper__served">Collect from {c.pickupFrom}</p>
                 <span className="menu-arch__rule" aria-hidden="true" />
                 <div className="ocats">
-                  {categories.map((k) => (
-                    <section key={k.slug} id={`c-${k.slug}`} className="ocat" aria-labelledby={`c-${k.slug}-h`}>
-                      <h3 id={`c-${k.slug}-h`} className="ocat__title" tabIndex={-1}>
-                        {k.title}
-                      </h3>
-                      <ul className={`oitems ${k.items.some((it) => photoOf(photos, it)) ? 'oitems--pics' : ''}`}>
-                        {k.items.map((it) => (
-                          <li key={it.id ?? it.key}>
-                            <ItemRow it={it} photo={photoOf(photos, it)} n={it.id ? (inBasket.get(it.id) ?? 0) : 0} orders={c.orders} onOpen={openItem} />
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
+                  {categories.map((k) => {
+                    // a section Storekit only serves at certain times, as it has them
+                    const served = k.items[0] ? servedNow(hours, k.items[0].category, now.weekday, now.mins) : null
+                    const off = !!served && !served.open
+                    return (
+                      <section key={k.slug} id={`c-${k.slug}`} className={`ocat ${off ? 'is-off' : ''}`} aria-labelledby={`c-${k.slug}-h`}>
+                        <h3 id={`c-${k.slug}-h`} className="ocat__title" tabIndex={-1}>
+                          {k.title}
+                        </h3>
+                        {served && <p className="ocat__served">{off ? (served.today ? `Served ${served.today} today, so not just now` : 'Not served today') : `Served ${served.today} today`}</p>}
+                        <ul className={`oitems ${k.items.some((it) => photoOf(photos, it)) ? 'oitems--pics' : ''}`}>
+                          {k.items.map((it) => (
+                            <li key={it.id ?? it.key}>
+                              <ItemRow it={it} photo={photoOf(photos, it)} n={it.id ? (inBasket.get(it.id) ?? 0) : 0} orders={c.orders} onOpen={openItem} off={off} />
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )
+                  })}
                 </div>
                 <footer className="menu-arch__foot order-paper__foot">
                   <p>
@@ -693,7 +717,16 @@ export function OrderView({ c }: { c: OrderConfig }) {
         </aside>
       </div>
 
-      <ItemSheet item={open} photo={open ? photoOf(photos, open) : undefined} orders={c.orders} load={(it) => loadDetail(sk, details.current, it)} onClose={closeItem} onAdd={add} />
+      <ItemSheet
+        item={open}
+        photo={open ? photoOf(photos, open) : undefined}
+        orders={c.orders}
+        load={(it) => loadDetail(sk, details.current, it)}
+        onClose={closeItem}
+        onAdd={add}
+        basket={lines.reduce((n, l) => n + l.qty, 0)}
+        onStorekit={toStorekit}
+      />
     </div>
   )
 }
@@ -796,7 +829,7 @@ function Pic({ id, w, h, className, eager }: { id: string; w: number; h: number;
   )
 }
 
-function ItemRow({ it, photo, n, orders, onOpen }: { it: SkItem; photo?: string; n: number; orders: string; onOpen: (it: SkItem, el: HTMLElement) => void }) {
+function ItemRow({ it, photo, n, onOpen, off }: { it: SkItem; photo?: string; n: number; orders: string; onOpen: (it: SkItem, el: HTMLElement) => void; off?: boolean }) {
   const body = (
     <>
       <span className="oitem__name">{it.name}</span>
@@ -805,18 +838,8 @@ function ItemRow({ it, photo, n, orders, onOpen }: { it: SkItem; photo?: string;
       {photo && <Pic key={photo} id={photo} w={88} h={108} className="oitem__pic" />}
     </>
   )
-  if (!it.id)
-    return (
-      <a className="oitem" href={orders} target="_blank" rel="noreferrer">
-        {body}
-        <span className="oitem__note">Added on Storekit’s own page ↗</span>
-        <span className="oitem__add" aria-hidden="true">
-          ↗
-        </span>
-      </a>
-    )
   return (
-    <button type="button" className={`oitem ${n ? 'is-in' : ''}`} disabled={!it.available} aria-haspopup="dialog" onClick={(e) => onOpen(it, e.currentTarget)}>
+    <button type="button" className={`oitem ${n ? 'is-in' : ''}`} disabled={!it.available || off} aria-haspopup="dialog" onClick={(e) => onOpen(it, e.currentTarget)}>
       {body}
       {!it.available && <span className="oitem__note">Sold out today</span>}
       {n > 0 && <span className="sr-only">, {n} in your order</span>}
@@ -853,7 +876,28 @@ function Lines({ lines, onQty, compact }: { lines: Line[]; onQty: (key: string, 
 }
 
 /** A dish and its choices, in a sheet over the page. */
-function ItemSheet({ item, photo, orders, load, onClose, onAdd }: { item: SkItem | null; photo?: string; orders: string; load: (it: SkItem) => Promise<SkDetail>; onClose: () => void; onAdd: (d: SkDetail, options: Choice[], unit: Pence, qty: number) => void }) {
+function ItemSheet({
+  item,
+  photo,
+  orders,
+  load,
+  onClose,
+  onAdd,
+  basket,
+  onStorekit,
+}: {
+  item: SkItem | null
+  photo?: string
+  orders: string
+  load: (it: SkItem) => Promise<SkDetail>
+  onClose: () => void
+  onAdd: (d: SkDetail, options: Choice[], unit: Pence, qty: number) => void
+  /** how many things are in the order so far */
+  basket: number
+  /** carry on at Storekit, with the order so far, for a dish only Storekit's page can add */
+  onStorekit: () => void
+}) {
+  const [going, setGoing] = useState(false)
   const ref = useRef<HTMLDialogElement>(null)
   const [d, setD] = useState<SkDetail | null>(null)
   const [err, setErr] = useState(false)
@@ -874,6 +918,7 @@ function ItemSheet({ item, photo, orders, load, onClose, onAdd }: { item: SkItem
   useEffect(() => {
     if (!item) return
     let on = true
+    setGoing(false)
     setD(null)
     setErr(false)
     setQty(1)
@@ -983,10 +1028,8 @@ function ItemSheet({ item, photo, orders, load, onClose, onAdd }: { item: SkItem
           )}
           {d?.onPageOnly && (
             <p className="enq__nudge">
-              This one is added on Storekit’s own page.{' '}
-              <a className="text-link" href={orders} target="_blank" rel="noreferrer">
-                Open Storekit
-              </a>
+              Storekit adds this dish on its own page.
+              {basket > 0 ? ' We’ll take your order there, so you can add it, choose a time and pay.' : ' Add it there, then choose a time and pay.'}
             </p>
           )}
           {d &&
@@ -1036,22 +1079,38 @@ function ItemSheet({ item, photo, orders, load, onClose, onAdd }: { item: SkItem
             })}
         </div>
 
-        <footer className="osheet__foot">
-          <div className="oqty oqty--lg" role="group" aria-label="How many">
-            <button type="button" className="oqty__btn" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="One fewer">
-              −
+        {d?.onPageOnly ? (
+          <footer className="osheet__foot">
+            <button
+              type="button"
+              className="btn osheet__add"
+              disabled={going}
+              onClick={() => {
+                setGoing(true)
+                onStorekit()
+              }}
+            >
+              {going ? 'Opening Storekit…' : basket > 0 ? 'Add it on Storekit, with your order' : 'Add it on Storekit'}
             </button>
-            <span className="oqty__n" aria-live="polite">
-              {qty}
-            </span>
-            <button type="button" className="oqty__btn" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} disabled={qty >= MAX_QTY} aria-label="One more">
-              +
+          </footer>
+        ) : (
+          <footer className="osheet__foot">
+            <div className="oqty oqty--lg" role="group" aria-label="How many">
+              <button type="button" className="oqty__btn" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="One fewer">
+                −
+              </button>
+              <span className="oqty__n" aria-live="polite">
+                {qty}
+              </span>
+              <button type="button" className="oqty__btn" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} disabled={qty >= MAX_QTY} aria-label="One more">
+                +
+              </button>
+            </div>
+            <button type="submit" className="btn osheet__add" disabled={!d || d.onPageOnly || !d.available}>
+              Add {qty > 1 ? `${qty} ` : ''}to order{unit > 0 ? ` · ${money(unit * qty)}` : ''}
             </button>
-          </div>
-          <button type="submit" className="btn osheet__add" disabled={!d || d.onPageOnly || !d.available}>
-            Add {qty > 1 ? `${qty} ` : ''}to order{unit > 0 ? ` · ${money(unit * qty)}` : ''}
-          </button>
-        </footer>
+          </footer>
+        )}
       </form>
     </dialog>
   )

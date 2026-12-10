@@ -302,6 +302,11 @@
   flex: 1;
   text-align: center;
 }
+/* the page's script hasn't started yet */
+.btn.is-waiting {
+  opacity: 0.55;
+  cursor: progress;
+}
 /* not ready yet: an outline, still readable */
 .btn.is-soft {
   background: transparent;

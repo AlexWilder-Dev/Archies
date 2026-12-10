@@ -18,7 +18,7 @@ export function Header() {
       nav={[{ to: '/', label: 'Private hire', hint: 'Three rooms, two neighbourhoods', scrollTo: 'hire' }]}
       cross={[
         { href: sitePath('herne-hill'), label: 'Herne Hill', hint: 'Latin American dining and cocktails, SE24' },
-        { href: sitePath('archway'), label: 'Archway', hint: 'Brunch, coffee and plants, N19' },
+        { href: sitePath('archway'), label: 'Archway', hint: 'All-day brunch, coffee and cocktails, N19' },
       ]}
       outbound={[{ href: hh.giftCards, label: 'Gift cards', hint: 'Bought online' }]}
       ground={() => 'cream'}

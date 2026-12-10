@@ -76,11 +76,14 @@ interface State {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+/** a space with only one time of day has it chosen already */
+const onlySitting = (sp?: { sittings: { id: string }[] }) => (sp && sp.sittings.length === 1 ? sp.sittings[0].id : undefined)
+
 export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string; n: number } | null }) {
   const now = useNow()
   const single = c.spaces.length === 1
   const STEPS = single ? ALL_STEPS.filter((s) => s.id !== 'space') : ALL_STEPS
-  const blank = (): State => ({ space: single ? c.spaces[0].id : undefined, guests: c.startGuests ?? 12, format: 'seated', occasionOther: '', name: '', email: '', phone: '', notes: '' })
+  const blank = (): State => ({ space: single ? c.spaces[0].id : undefined, sitting: single ? onlySitting(c.spaces[0]) : undefined, guests: c.startGuests ?? 12, format: 'seated', occasionOther: '', name: '', email: '', phone: '', notes: '' })
   const [step, setStep] = useState<Step>(STEPS[0].id)
   const [dir, setDir] = useState(1)
   const [done, setDone] = useState(false)
@@ -88,6 +91,12 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
   const [s, setS] = useState<State>(blank)
   const top = useRef<HTMLDivElement>(null)
   const focus = useStepFocus()
+  // until the page's script has started, taps do nothing, so say so rather than look ready
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  // a second tap while the next step slides in would skip a step, or send before the summary is seen
+  const settle = useRef(0)
+  const settling = () => Date.now() < settle.current
   useRoving(top, done)
 
   useEffect(() => {
@@ -95,7 +104,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
       focus.arm()
       const sp = c.spaces.find((x) => x.id === preset.id)
       if (!sp) return
-      setS((x) => ({ ...x, space: preset.id, sitting: undefined, date: undefined, menu: undefined, guests: Math.min(x.guests, sp.limits.seated), format: 'seated' }))
+      setS((x) => ({ ...x, space: preset.id, sitting: onlySitting(sp), date: undefined, menu: undefined, guests: Math.min(x.guests, sp.limits.seated), format: 'seated' }))
       setDir(1)
       setStep('date')
     }
@@ -120,6 +129,8 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
   const idx = STEPS.findIndex((x) => x.id === step)
 
   const go = (to: Step) => {
+    // (longer before the summary, so it's read before anything is sent)
+    settle.current = Date.now() + (to === 'summary' ? 900 : 450)
     const t = STEPS.findIndex((x) => x.id === to)
     setDir(t > idx ? 1 : -1)
     focus.arm()
@@ -128,6 +139,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
     top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   const next = () => {
+    if (settling()) return
     if (!valid[step]) {
       setTouched(true)
       return
@@ -147,7 +159,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
     }
     go(STEPS[idx + 1].id)
   }
-  const back = () => idx > 0 && go(STEPS[idx - 1].id)
+  const back = () => !settling() && idx > 0 && go(STEPS[idx - 1].id)
 
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((x) => ({ ...x, [k]: v }))
 
@@ -227,7 +239,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
                       role="radio"
                       aria-checked={s.space === x.id}
                       className={`opt-card ${s.space === x.id ? 'is-on' : ''}`}
-                      onClick={() => setS((st) => ({ ...st, space: x.id, sitting: undefined, date: undefined, guests: Math.min(st.guests, x.limits.standing ?? x.limits.seated), menu: undefined }))}
+                      onClick={() => setS((st) => ({ ...st, space: x.id, sitting: onlySitting(x), date: undefined, guests: Math.min(st.guests, x.limits.standing ?? x.limits.seated), menu: undefined }))}
                     >
                       <Photo name={x.photo} shape="none" sizes="160px" />
                       <span className="opt-card__text">
@@ -317,7 +329,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
                       type="button"
                       className="linkish"
                       onClick={() => {
-                        setS((st) => ({ ...st, space: c.bigger!.to, sitting: undefined, date: undefined, menu: undefined }))
+                        setS((st) => ({ ...st, space: c.bigger!.to, sitting: onlySitting(c.spaces.find((y) => y.id === c.bigger!.to)), date: undefined, menu: undefined }))
                         // the bigger space has its own days, so choose again
                         go('date')
                       }}
@@ -443,7 +455,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
             {step === 'date' ? 'Choose a time of day and a date.' : step === 'contact' ? 'Add your name and a valid email.' : 'Pick one to continue.'}
           </p>
         )}
-        <button type="button" className={`btn ${valid[step] ? '' : 'is-soft'}`} onClick={next}>
+        <button type="button" className={`btn ${valid[step] ? '' : 'is-soft'} ${ready ? '' : 'is-waiting'}`} onClick={next} disabled={!ready} aria-busy={!ready}>
           {step === 'summary' ? 'Send enquiry' : 'Continue'}
         </button>
       </div>

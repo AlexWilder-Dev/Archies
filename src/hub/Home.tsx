@@ -116,7 +116,7 @@ const CHOICES: [string, SiteId, string][] = [
   [`Dinner and cocktails, ${HH_DINNER_DAYS} evenings`, 'herne-hill', 'menu/dinner/'],
   [`Breakfast from ${AW_WEEKDAY_OPEN} on a weekday`, 'archway', ''],
   [`A feasting menu for a party, ${HH_FEAST_PRICES.replace(' and ', ' or ')}`, 'herne-hill', 'menu/feasting/'],
-  ['A plant for the windowsill with your coffee', 'archway', ''],
+  ['A spritz with a late brunch', 'archway', 'menu/drinks/'],
   ['Sunday brunch by Brockwell Park', 'herne-hill', 'menu/brunch/'],
   ['Coffee and a laptop on a weekday', 'archway', 'menu/drinks/'],
   [`A party for ${HH_LARGE.limits.standing ?? HH_LARGE.limits.seated}, with a DJ`, 'herne-hill', 'private-hire/'],
@@ -132,7 +132,7 @@ function Choose() {
           <h2 id="choose-title" className="display d-l">
             Which one?
           </h2>
-          <p className="lede">Herne Hill stays open into the evening for dinner and cocktails, {HH_DINNER_DAYS}. Archway is a daytime room of coffee, brunch and plants, with supper clubs after hours.</p>
+          <p className="lede">Herne Hill stays open into the evening for dinner and cocktails, {HH_DINNER_DAYS}. Archway is a daytime room of all-day brunch, coffee and cocktails, with supper clubs and private parties after hours.</p>
         </div>
         <ul className="choose__rows">
           {CHOICES.map(([what, where, sub], i) => (

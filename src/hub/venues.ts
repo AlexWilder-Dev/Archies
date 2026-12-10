@@ -51,7 +51,7 @@ export const VENUES: Venue[] = [
     area: 'Archway',
     postcode: 'N19',
     name: 'Archie’s Archway',
-    line: 'Brunch, coffee and a plant shop on the corner of Highgate Hill',
+    line: 'All-day brunch, coffee and cocktails on the corner of Highgate Hill',
     photo: 'aw-shopfront-green-awning',
     position: '50% 40%',
     window: 'aw-dining-room-hanging-plants',

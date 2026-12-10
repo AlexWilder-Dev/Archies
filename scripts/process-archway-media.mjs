@@ -105,7 +105,7 @@ const NIGHT = '#15100B'
     <rect width="1200" height="630" fill="url(#g)"/>
     ${mark(70, 452, 560, YELLOW)}
     ${text(SIGN, 'ARCHWAY', 690, 515, 30, 11, '#F7F3EA')}
-    ${text(TEXT, 'Brunch, coffee and plants · 36 Highgate Hill, N19', 690, 560, 26, 0, '#E6E9D2')}
+    ${text(TEXT, 'All-day brunch, coffee and cocktails · N19', 690, 560, 26, 0, '#E6E9D2')}
   </svg>`
   await sharp(photo).composite([{ input: Buffer.from(overlay) }]).jpeg({ quality: 80, mozjpeg: true }).toFile('public/og/archway.jpg')
   console.log('og archway', (await sharp('public/og/archway.jpg').metadata()).size)

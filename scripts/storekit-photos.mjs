@@ -8,6 +8,11 @@
 // Storekit; a new or changed photo shows after the next build (every
 // morning, and whenever content is published).
 //
+// It also writes public/storekit/{site}-hours.json: the hours of any section
+// Storekit only serves at certain times (Archway's lunch, say), so the order
+// page can grey it out when it isn't being served. Storekit's live menu doesn't
+// say, so these come from the same data.
+//
 // If Storekit can't be reached, the files from the last build stay as they are.
 //
 //   node scripts/storekit-photos.mjs
@@ -24,22 +29,38 @@ async function json(url) {
   return res.json()
 }
 
-async function photosFor(slug) {
+async function storekitFor(slug) {
   const { venue } = await json(`${API}/venues/${encodeURIComponent(slug)}`)
   if (!Array.isArray(venue?.menu) || !venue.menu.length) throw new Error('no menus listed for ' + slug)
   const photos = {}
+  const hours = {}
   for (const m of venue.menu) {
-    const { categories } = await json(`${API}/categories/${encodeURIComponent(m.id)}?showAll=false&lang=en`)
+    // every section, including any not being served as the build runs
+    const { categories } = await json(`${API}/categories/${encodeURIComponent(m.id)}?showAll=true&lang=en`)
     if (!Array.isArray(categories)) throw new Error('no categories in menu ' + m.id)
-    for (const c of categories)
+    for (const c of categories) {
+      // Storekit's days run 1 (Monday) to 7 (Sunday)
+      if (c.alwaysOpen === false && Array.isArray(c.hours) && c.hours.length)
+        hours[String(c.name).trim()] = c.hours
+          .map((h) => (h.openAllDay ? { day: h.day, open: '00:00', close: '24:00' } : { day: h.day, open: String(h.openTime).slice(0, 5), close: String(h.closeTime).slice(0, 5) }))
+          .sort((a, b) => a.day - b.day || a.open.localeCompare(b.open))
       for (const p of c.products ?? []) {
         const id = UPLOADCARE.exec(p.image ?? '')?.[1]
         // plu is the id the live menu gives each dish; one without (which can only
         // be added on Storekit's own page) goes by its name
         if (id) photos[p.plu || 'name:' + String(p.name).trim()] = id
       }
+    }
   }
-  return photos
+  return { photos, hours }
+}
+
+/** Writes a file only when it has changed; says what happened. */
+async function keep(file, data) {
+  const next = JSON.stringify(data) + '\n'
+  const before = await readFile(file, 'utf8').catch(() => '')
+  if (before !== next) await writeFile(file, next)
+  return before === next ? '' : ' (updated)'
 }
 
 await mkdir('public/storekit', { recursive: true })
@@ -52,12 +73,11 @@ for (const site of SITES) {
     continue
   }
   try {
-    const photos = await photosFor(slug)
+    const { photos, hours } = await storekitFor(slug)
     const sorted = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => a.localeCompare(b)))
-    const next = JSON.stringify(sorted) + '\n'
-    const before = await readFile(file, 'utf8').catch(() => '')
-    if (before !== next) await writeFile(file, next)
-    console.log(`${site}: ${Object.keys(sorted).length} dish photos from Storekit${before === next ? '' : ' (updated)'}.`)
+    const a = await keep(file, sorted)
+    const b = await keep(`public/storekit/${site}-hours.json`, Object.fromEntries(Object.entries(hours).sort(([x], [y]) => x.localeCompare(y))))
+    console.log(`${site}: ${Object.keys(sorted).length} dish photos${a}, ${Object.keys(hours).length} sections with serving hours${b}, from Storekit.`)
   } catch (e) {
     console.warn(`${site}: couldn't read Storekit's photos (${e.message}); keeping the last ones.`)
   }

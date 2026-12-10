@@ -14,7 +14,7 @@ export const RESTAURANT = () =>
   restaurant({
     site: 'archway',
     name: 'Archie’s Archway',
-    description: 'A neighbourhood restaurant, plant shop and event space at 36 Highgate Hill, a few minutes from Archway station.',
+    description: 'A neighbourhood restaurant and event space at 36 Highgate Hill, a few minutes from Archway station, for all-day brunch, coffee and cocktails.',
     street: site.address.line1,
     postcode: site.address.postcode,
     telephone: site.tel,

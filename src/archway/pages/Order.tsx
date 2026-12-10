@@ -18,6 +18,7 @@ const CONFIG: OrderConfig = {
   bookHref: '/book/',
   // dish photos, read from Storekit at each build
   photos: sitePath('hub', 'storekit/archway.json'),
+  hours: sitePath('hub', 'storekit/archway-hours.json'),
   storageKey: 'archies-archway-order',
   // the page is already Highgate Hill's
   categoryTitle: (t) => t.replace(/\s*\(Highgate Hill\)\s*$/i, ''),

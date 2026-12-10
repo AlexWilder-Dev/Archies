@@ -233,9 +233,9 @@
       ]
     },
     "press": {
-      "quote": "For brunch: Archie’s",
-      "source": "Country & Town House",
-      "context": "Local guide to Herne Hill"
+      "quote": "Chargrilled, juicy, and deeply satisfying.",
+      "source": "On In London",
+      "context": "reviewing the weekend asado"
     },
     "market": {
       "name": "Herne Hill Market",
@@ -1928,10 +1928,9 @@
       "id": "taco-tuesday",
       "title": "Taco Tuesday",
       "date": "2026-12-15",
-      "start": "12:00",
-      "end": "16:00",
       "repeat": "weekly",
-      "description": "Tacos for lunch, every Tuesday.",
+      "price": "All tacos £2.50",
+      "description": "Every taco on the menu is £2.50, every Tuesday.",
       "photo": "tacos-pickled-onion"
     }
   ],

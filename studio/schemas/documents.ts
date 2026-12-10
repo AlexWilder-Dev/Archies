@@ -125,7 +125,7 @@ export const venue = defineType({
       fields: [text('serviceNote', 'Service charge note', 'Printed at the foot of each menu. Optional.', false, 2), text('dietKey', 'Dietary key', 'e.g. v = vegetarian, vg = vegan…', true)],
     }),
     defineField({ name: 'announcement', title: 'Announcement', type: 'announcement', group: 'more' }),
-    defineField({ name: 'press', title: 'Press quote', type: 'object', group: 'more', fields: [text('quote', 'Quote'), text('source', 'Publication'), text('context', 'Where it appeared')] }),
+    defineField({ name: 'press', title: 'Press quote', type: 'object', group: 'more', fields: [text('quote', 'Quote', 'Word for word, and short: it sits on a clipping on the home page'), text('source', 'Publication'), text('context', 'Where it appeared', 'Follows the publication, e.g. “reviewing the weekend asado”')] }),
     defineField({
       name: 'market',
       title: 'Local market',

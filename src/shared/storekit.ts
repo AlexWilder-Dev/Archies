@@ -307,10 +307,11 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
 
   /** Hand the basket to Storekit; the answer is its checkout, filled in. Without a day and
    *  time, the order is to collect as soon as it's ready. */
-  async function cart(lines: { id: string; quantity: number }[], f: { method: string; day?: string; time?: string }): Promise<SkCart> {
+  /** A basket on Storekit, and the link that opens it there; without `f`, the customer picks the time on Storekit. */
+  async function cart(lines: { id: string; quantity: number }[], f?: { method: string; day?: string; time?: string }): Promise<SkCart> {
     const r = await call<{ continue_url?: string; totals?: { type: string; amount: number }[]; messages?: { type?: string; code?: string; content?: string; path?: string }[] }>('create_cart', {
       meta: { 'ucp-agent': { profile: opts.profile } },
-      cart: { line_items: lines.map((l) => ({ item: { id: l.id }, quantity: l.quantity })), fulfillment: f },
+      cart: { line_items: lines.map((l) => ({ item: { id: l.id }, quantity: l.quantity })), ...(f ? { fulfillment: f } : {}) },
     })
     if (!r.continue_url) throw new StorekitError('No checkout link')
     const problems = (r.messages ?? [])
@@ -361,6 +362,41 @@ export async function loadPhotos(url: string | undefined, signal?: AbortSignal):
     return Object.fromEntries(Object.entries(all as Record<string, unknown>).filter((e): e is [string, string] => typeof e[1] === 'string' && PHOTO_ID.test(e[1])))
   } catch {
     return {}
+  }
+}
+
+/** The sections Storekit only serves at certain times: day 1 (Monday) to 7 (Sunday), "HH:mm" */
+export type SkHours = Record<string, { day: number; open: string; close: string }[]>
+
+export async function loadHours(url: string | undefined, signal?: AbortSignal): Promise<SkHours> {
+  if (!url) return {}
+  try {
+    const res = await fetch(url, { signal })
+    if (!res.ok) return {}
+    const all = (await res.json()) as unknown
+    if (!all || typeof all !== 'object') return {}
+    const ok = (h: unknown) => !!h && typeof h === 'object' && typeof (h as { day: unknown }).day === 'number' && /^\d\d:\d\d$/.test(String((h as { open: unknown }).open)) && /^\d\d:\d\d$/.test(String((h as { close: unknown }).close))
+    return Object.fromEntries(Object.entries(all as Record<string, unknown>).filter((e): e is [string, SkHours[string]] => Array.isArray(e[1]) && e[1].every(ok)))
+  } catch {
+    return {}
+  }
+}
+
+/** Whether a section is being served at this moment, and its hours today ("8am–3:15pm"); null when it's always served. */
+export function servedNow(hours: SkHours, category: string, weekday: number, mins: number) {
+  const list = hours[category.trim()]
+  if (!list) return null
+  const day = weekday === 0 ? 7 : weekday
+  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5))
+  const today = list.filter((h) => h.day === day)
+  const clock = (t: string) => {
+    const x = m(t) % (24 * 60)
+    const h = Math.floor(x / 60)
+    return `${h % 12 || 12}${x % 60 ? ':' + String(x % 60).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`
+  }
+  return {
+    open: today.some((h) => mins >= m(h.open) && mins < m(h.close)),
+    today: today.map((h) => `${clock(h.open)}–${clock(h.close)}`).join(', '),
   }
 }
 

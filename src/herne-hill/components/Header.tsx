@@ -51,7 +51,7 @@ export function Header() {
       book={{ to: '/book/', label: 'Book a table', hint: 'Brunch, lunch or dinner' }}
       notice={CONTENT.announcement}
       others={[
-        { href: sitePath('archway'), label: 'Archie’s Archway', hint: 'Brunch, coffee and plants on Highgate Hill' },
+        { href: sitePath('archway'), label: 'Archie’s Archway', hint: 'All-day brunch, coffee and cocktails' },
         { href: sitePath('hub'), label: 'All Archie’s', hint: 'Herne Hill and Archway' },
       ]}
     />

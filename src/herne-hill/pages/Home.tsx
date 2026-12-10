@@ -255,11 +255,12 @@ function Wall() {
             viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 110, damping: 15, delay: 0.36 }}
           >
+            {/* from the content: a real review, quoted word for word */}
             <blockquote>
-              <p>“For brunch: Archie’s”</p>
+              <p>“{site.press.quote}”</p>
             </blockquote>
             <figcaption>
-              {site.press.source}, in its local guide to Herne Hill
+              {site.press.source}, {site.press.context}
             </figcaption>
           </motion.figure>
           <AnimatePresence mode="wait" initial={false}>

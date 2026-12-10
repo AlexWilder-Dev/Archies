@@ -93,7 +93,7 @@ function Hero() {
           </p>
         </motion.div>
         <h1 id="hero-title" className="hero__mark">
-          <span className="sr-only">Archie’s Archway: brunch, coffee and plants on Highgate Hill</span>
+          <span className="sr-only">Archie’s Archway: all-day brunch, coffee and cocktails on Highgate Hill</span>
           <motion.span className="hero__mark-in" initial={{ y: '104%' }} animate={{ y: '0%' }} transition={{ duration: 1.3, delay: 0.15, ease }}>
             <Logo className="hero__logo" title="" />
           </motion.span>
@@ -263,9 +263,9 @@ function Gallery() {
         <div className="wall__text">
           <p className="label">On the corner of Highgate Hill and Waterlow Road</p>
           <h2 id="wall-title" className="display d-l">
-            Coffee, brunch and a plant shop
+            All-day brunch, coffee and cocktails
           </h2>
-          <p className="lede">A neighbourhood restaurant with yellow columns outside, and inside, hanging plants, a gallery wall and a counter full of plants for sale.</p>
+          <p className="lede">A neighbourhood restaurant with yellow columns outside and, inside, hanging plants, a gallery wall and a cocktail bar.</p>
           <ul className="aw-doings">
             {site.doings.map((d, i) => (
               <motion.li key={d} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease }}>
@@ -298,8 +298,8 @@ function Gallery() {
 /* ---- supper clubs and private hire, in the arch ---------------------- */
 
 const WINDOWS = [
-  { photo: 'aw-window-at-night' as PhotoName, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/' },
-  { photo: 'aw-taco-night-candles' as PhotoName, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', tall: true, scrollTo: 'supper-clubs' },
+  { photo: 'aw-taco-night-candles' as PhotoName, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', scrollTo: 'supper-clubs' },
+  { photo: 'aw-window-at-night' as PhotoName, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/', tall: true },
   { photo: 'aw-spritzes-on-the-bar' as PhotoName, title: 'The cocktail bar', meta: 'A separate bar, a commercial kitchen and a music system', to: '/private-hire/' },
 ]
 
@@ -330,9 +330,6 @@ function AfterHours() {
           <Link to="/private-hire/" state={{ scrollTo: 'enquire' }} className="btn btn--ink">
             Plan a party
           </Link>
-          <a href={site.instagram} className="link" target="_blank" rel="noreferrer">
-            The next supper club: {site.instagramHandle}
-          </a>
         </div>
         <p className="feasthire__email">
           Every enquiry goes to {site.hireContact}:{' '}

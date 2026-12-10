@@ -24,6 +24,10 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **Privacy page:** the company's legal name and registered address, and its ICO registration number if it has one. They go in the Studio under Main site settings → Company, and the page names the company once they're in. Archie's should read the page and approve it.
 - [ ] **Netlify:** create the account and connect this GitHub repository.
 - [ ] **Sanity (content editing):** create the account and invite whoever at Archie's will edit menus, hours and events. Setup steps are in the README.
+- [ ] **Archway cheesecake photo:** the chalkboard's cheesecake photo is the wrong cake. Find the right one (it looks a bit like a Jackson Pollock painting) and it goes in as `aw-basque-cheesecake`.
+- [ ] **Storekit, Herne Hill:** set the brunch section's hours in Storekit. It's marked "always open", so brunch can be ordered in the evening. The order page greys out any section outside its Storekit hours, from the next build.
+- [ ] **Storekit, Archway:** the lunch section is called "LUNCH (FROM 12pm)" but its hours are 8am–3:15pm; and it's in a second Storekit menu that Storekit's ordering connection doesn't share, so lunch dishes never reach the site's order page. Move them into the main menu (with the right hours) to fix both.
+- [ ] **Storekit, Archway:** give the Spiced Blackberry & Apple French Toast an order code (PLU). Without one, Storekit only lets it be added on its own page, so the site's order page sends customers there for it.
 - [ ] **Content sign-off:** someone at Archie's checks hours, menus and prices, hire details, email addresses and photos against how things really are now.
 
 ## 2. Building (Dev)
@@ -77,7 +81,6 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 
 ## 5. Worth another look (optional)
 
-- [ ] **Remove the example Taco Tuesday** at Herne Hill (it's there to show the What's on page) before launch, unless they really run one. Delete it in the Studio, or from `events` in `content/herne-hill.json`.
 - [ ] **Events:** add upcoming supper clubs and pop-ups in Sanity, with ticket links (Archway currently sells event tickets through OpenTable). The first one published brings each restaurant's What's on page.
 - [ ] **Your own list:**
 
