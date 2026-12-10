@@ -77,6 +77,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 
 ## 5. Worth another look (optional)
 
+- [ ] **Remove the example Taco Tuesday** at Herne Hill (it's there to show the What's on page) before launch, unless they really run one. Delete it in the Studio, or from `events` in `content/herne-hill.json`.
 - [ ] **Events:** add upcoming supper clubs and pop-ups in Sanity, with ticket links (Archway currently sells event tickets through OpenTable). The first one published brings each restaurant's What's on page.
 - [ ] **Your own list:**
 
