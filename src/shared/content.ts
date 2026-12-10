@@ -249,11 +249,13 @@ export function upcoming(events: EventContent[], todayKey: string) {
     .sort((a, b) => (a.date + (a.start ?? '')).localeCompare(b.date + (b.start ?? '')))
 }
 
-declare const __BUILD_DAY__: string | undefined
+export { BUILD_DAY } from './build-day'
 
-/** The build date: what prerendered pages (and the first render in the browser) treat as
-    today, so both agree; once the page is live it uses the visitor's own date. */
-export const BUILD_DAY: string = typeof __BUILD_DAY__ === 'string' ? __BUILD_DAY__ : new Date().toISOString().slice(0, 10)
+/** The upcoming events to describe to search engines as events: one-off nights like supper
+    clubs. A weekly deal (Taco Tuesday) is a promotion, which Google's event listings exclude. */
+export function listedEvents(events: EventContent[], todayKey: string) {
+  return upcoming(events, todayKey).filter((e) => e.repeat !== 'weekly')
+}
 
 /* ---- phrases for copy, so every fact on a page comes from content ---- */
 

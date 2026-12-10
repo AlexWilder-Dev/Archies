@@ -1,0 +1,115 @@
+# Netlify: builds the three sites for archieslondon.co.uk (see docs/HOSTING.md).
+# vercel.json holds the same settings for Vercel; each host reads only its own.
+
+[build]
+  command = "npm run build && npm run cms:check"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_URL = "https://archieslondon.co.uk/"
+
+# only the live site is listed in search; previews of changes stay out
+[context.production.environment]
+  SITE_INDEX = "true"
+
+# www and the old Herne Hill domain all land on archieslondon.co.uk
+[[redirects]]
+  from = "https://www.archieslondon.co.uk/*"
+  to = "https://archieslondon.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://archieshernehill.co.uk/home"
+  to = "https://archieslondon.co.uk/herne-hill/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://archieshernehill.co.uk/private-hire"
+  to = "https://archieslondon.co.uk/herne-hill/private-hire/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://archieshernehill.co.uk/book-online"
+  to = "https://archieslondon.co.uk/herne-hill/book/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://archieshernehill.co.uk/menu"
+  to = "https://archieslondon.co.uk/herne-hill/menu/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://archieshernehill.co.uk/event-list"
+  to = "https://archieslondon.co.uk/herne-hill/whats-on/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://archieshernehill.co.uk/*"
+  to = "https://archieslondon.co.uk/herne-hill/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.archieshernehill.co.uk/*"
+  to = "https://archieshernehill.co.uk/:splat"
+  status = 301
+  force = true
+
+# the old archieslondon.co.uk pages
+[[redirects]]
+  from = "/bookings"
+  to = "/archway/book/"
+  status = 301
+[[redirects]]
+  from = "/menus"
+  to = "/archway/menu/"
+  status = 301
+[[redirects]]
+  from = "/hire"
+  to = "/archway/private-hire/"
+  status = 301
+[[redirects]]
+  from = "/events"
+  to = "/archway/private-hire/"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/archway/"
+  status = 301
+[[redirects]]
+  from = "/iframe-test"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/herne-hill/menu/lunch-dinner/"
+  to = "/herne-hill/menu/dinner/"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.list-manage.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ucarecdn.com; font-src 'self'; connect-src 'self' https://order.storekit.com; form-action 'self' https://*.list-manage.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+[[headers]]
+  for = "/storekit/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

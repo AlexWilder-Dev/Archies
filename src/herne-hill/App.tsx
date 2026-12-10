@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ClockProvider } from '../shared/clock'
 import { Motion } from '../shared/Motion'
 import { MobileBar } from '../shared/MobileBar'
-import { sectionKey, usePageMeta, useScrollManagement } from '../shared/page'
+import { sectionKey, useMainRef, usePageMeta, useScrollManagement } from '../shared/page'
 import { siteUrl } from '../shared/sites'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -34,12 +34,14 @@ export function App() {
 function Shell() {
   const loc = useLocation()
   useScrollManagement()
+  const mainRef = useMainRef()
   usePageMeta(PAGES, url)
   return (
     <>
       <Header />
       <AnimatePresence mode="wait" initial={false}>
-        <motion.main id="main" tabIndex={-1} key={sectionKey(loc.pathname)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
+        {/* the new section arrives once the old one has faded: the keyboard starts on it */}
+        <motion.main ref={mainRef} id="main" tabIndex={-1} key={sectionKey(loc.pathname)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
           <Routes location={loc}>
             <Route path="/" element={<Home />} />
             <Route path="/menu/:tab?" element={<Menu />} />

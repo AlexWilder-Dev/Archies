@@ -1,7 +1,7 @@
 import { useWhatsOn } from '../../shared/Events'
 import { SiteFooter } from '../../shared/SiteFooter'
 import { CONTENT } from '../data/content'
-import { DINNER_FROM, LUNCH_FROM } from '../data/facts'
+import { DINNER_DAYS_TEXT, DINNER_FROM, LUNCH_FROM } from '../data/facts'
 import { HOURS_ROWS } from '../data/hours'
 import { site } from '../data/site'
 
@@ -13,7 +13,7 @@ export function Footer() {
       address={site.address.twoLines}
       maps={site.maps}
       hours={HOURS_ROWS}
-      hoursNote={`Lunch from ${LUNCH_FROM} · dinner from ${DINNER_FROM}`}
+      hoursNote={`Lunch from ${LUNCH_FROM} · dinner ${DINNER_DAYS_TEXT} from ${DINNER_FROM}`}
       contact={
         <>
           <p>

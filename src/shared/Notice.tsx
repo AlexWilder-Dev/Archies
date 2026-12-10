@@ -71,6 +71,8 @@ export function Notice({ notice }: { notice?: Announcement | null }) {
         aria-label="Dismiss the announcement"
         onClick={() => {
           setHidden(true)
+          // the notice goes, and the keyboard carries on from the start of the page
+          requestAnimationFrame(() => document.querySelector<HTMLElement>('.top__brand')?.focus())
           try {
             sessionStorage.setItem(KEY, notice.text)
           } catch {

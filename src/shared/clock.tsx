@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { BUILD_DAY } from './build-day'
 import { londonNow, type LondonNow } from './time'
 
 interface Clock {
@@ -45,5 +46,4 @@ export function useYear() {
   return live ? now.y : Number(BUILD_YEAR)
 }
 
-declare const __BUILD_DAY__: string | undefined
-const BUILD_YEAR = (typeof __BUILD_DAY__ === 'string' ? __BUILD_DAY__ : new Date().toISOString()).slice(0, 4)
+const BUILD_YEAR = BUILD_DAY.slice(0, 4)

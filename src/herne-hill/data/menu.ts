@@ -1,7 +1,7 @@
 // Herne Hill's menus, from the content file: brunch, lunch, dinner, the
 // feasting menus, drinks, dessert and kids, kept as printed.
 
-import { findIn, type FeastMenu, type Menu, type MenuItem, type MenuSection } from '../../shared/menu'
+import { findIn, type FeastMenu, type Menu, type MenuItem, type MenuSection, menuOf } from '../../shared/menu'
 import { CONTENT } from './content'
 
 export type { Diet, FeastMenu, Menu, MenuItem, MenuSection } from '../../shared/menu'
@@ -26,4 +26,13 @@ export const MENUS: Menu[] = CONTENT.menus!.list.map((m) => (m.feasts ? { ...m, 
 
 export function findItem(id: string): MenuItem | undefined {
   return findIn(MENUS, id)
+}
+
+/** The menu page a dish is on, e.g. /menu/drinks/ for a cocktail: the board's own menu
+    (`prefer`, e.g. /menu/dinner/) when the dish is on it, otherwise the first that has it. */
+export function menuPathOf(id: string, prefer: string) {
+  const own = MENUS.find((m) => `/menu/${m.id}/` === prefer)
+  if (own && findIn([own], id)) return prefer
+  const m = menuOf(MENUS, id)
+  return m ? `/menu/${m}/` : prefer
 }

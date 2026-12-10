@@ -1,9 +1,11 @@
-import { m as motion } from 'framer-motion'
-import { MARKET } from '../data/facts'
+import { m as motion, useReducedMotion } from 'framer-motion'
+import { MARKET, MARKET_DAYS } from '../data/facts'
 
 /* A plain line map, not to scale: out of Herne Hill station and a minute up
    Railton Road to the corner, with Brockwell Park over the road. */
 export function WalkMap({ sunday }: { sunday: boolean }) {
+  // drawn at once for anyone who has asked for less motion
+  const still = useReducedMotion()
   const walk = 'M466 328 C 450 320, 436 304, 430 286 L 424 240 C 421 226, 404 217, 390 214'
   return (
     <svg className="map" viewBox="0 0 600 460" role="img" aria-labelledby="map-title map-desc">
@@ -68,14 +70,14 @@ export function WalkMap({ sunday }: { sunday: boolean }) {
         ))}
       </g>
       <text x="400" y="276" textAnchor="end" className="map__label map__label--small">
-        {sunday ? 'Market today' : 'Sunday market'}
+        {sunday ? 'Market today' : `${MARKET_DAYS.replace(/s$/, '')} market`}
       </text>
 
       {/* the walk */}
       <motion.path
         className="map__walk"
         d={walk}
-        initial={{ pathLength: 0 }}
+        initial={{ pathLength: still ? 1 : 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={{ once: true, margin: '-15%' }}
         transition={{ duration: 1.6, ease: 'easeInOut', delay: 0.2 }}

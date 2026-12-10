@@ -5,3 +5,7 @@ intake
 .DS_Store
 *.tsbuildinfo
 dist-ssr
+
+# local settings and keys (Sanity Studio and any others)
+.env
+.env.*

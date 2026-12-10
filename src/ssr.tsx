@@ -34,6 +34,7 @@ const LIST: Site[] = [
 ]
 
 /** Herne Hill's evening rule, for the early script in its page template */
+export { BUILD_DAY } from './shared/build-day'
 export const evening = { days: DINNER_DAYS.map((d) => DAY_SHORT[d]), from: SERVICE.eveningFrom }
 
 /** Herne Hill's home photograph for each time of day, for the same script to fetch early */
@@ -59,7 +60,7 @@ export function head(id: SiteId, path: string) {
   return headTags({
     title: m.title,
     description: m.description,
-    url: siteUrl(id, m.redirect ?? path),
+    url: siteUrl(id, m.redirect ?? m.canonical ?? path),
     // same host, so the move works wherever the build is served
     redirectTo: m.redirect ? sitePath(id, m.redirect) : undefined,
     siteName: SITES[id].name.replace(/’/g, "'"),

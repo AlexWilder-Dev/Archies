@@ -20,9 +20,9 @@ The main site links to both restaurants, and every page of each restaurant links
 - **`sitemap.xml` and `robots.txt`** list all pages of all three sites. Search engines are allowed large image previews. Moved pages redirect and are kept out of the index, and a missing page under a restaurant sends people to that restaurant's home page.
 - Links from the earlier one-site demo (`#/menu?tab=drinks`, `#/book`…) redirect to the matching Herne Hill page.
 
-For production the structure works best as **folders of one domain** (for example `archieslondon.co.uk/`, `/herne-hill/`, `/archway/`), so all three share one domain's authority. Set `SITE_BASE` (the path) and `VITE_ORIGIN` (the domain) when building. `robots.txt` only counts at a domain's root, so it takes effect there and not under the GitHub Pages project path.
+For production the structure works best as **folders of one domain** (for example `archieslondon.co.uk/`, `/herne-hill/`, `/archway/`), so all three share one domain's authority. The build takes one setting for where it's published, `SITE_URL` (for example `https://archieslondon.co.uk/`); without it, it builds this demo. Moving to the real domain, step by step: [`docs/HOSTING.md`](docs/HOSTING.md). `robots.txt` only counts at a domain's root, so it takes effect there and not under the GitHub Pages project path.
 
-**This demo stays out of search.** Built for a `github.io` address, every page carries `noindex` and `robots.txt` lists no sitemap, so the preview never competes with the restaurant's real site. Built with `VITE_ORIGIN` set to the restaurant's own domain, the pages are indexable and the sitemap is listed, with nothing else to change. `VITE_INDEX=true` or `VITE_INDEX=false` overrides it either way.
+**This demo stays out of search.** Built for a `github.io` address, every page carries `noindex` and `robots.txt` lists no sitemap, so the preview never competes with the restaurant's real site. Pages are only listed in search when the build is made with `SITE_INDEX=true` as well, which belongs on the real domain's production builds alone: previews of changes stay out of search too.
 
 ## What's in each
 

@@ -2,8 +2,8 @@ import { AnimatePresence, m as motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar } from './Calendar'
-import { useNow } from './clock'
-import { arrowKeys, useRoving, useStepFocus } from './a11y'
+import { useLive, useNow } from './clock'
+import { arrowKeys, smooth, useRoving, useStepFocus } from './a11y'
 import { AMono } from './Marks'
 import type { PhotoName } from './media'
 import { Photo } from './Photo'
@@ -81,6 +81,7 @@ const onlySitting = (sp?: { sittings: { id: string }[] }) => (sp && sp.sittings.
 
 export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string; n: number } | null }) {
   const now = useNow()
+  const live = useLive()
   const single = c.spaces.length === 1
   const STEPS = single ? ALL_STEPS.filter((s) => s.id !== 'space') : ALL_STEPS
   const blank = (): State => ({ space: single ? c.spaces[0].id : undefined, sitting: single ? onlySitting(c.spaces[0]) : undefined, guests: c.startGuests ?? 12, format: 'seated', occasionOther: '', name: '', email: '', phone: '', notes: '' })
@@ -136,7 +137,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
     focus.arm()
     setStep(to)
     setTouched(false)
-    top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    top.current?.scrollIntoView({ behavior: smooth(), block: 'start' })
   }
   const next = () => {
     if (settling()) return
@@ -154,7 +155,7 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
       }
       focus.arm()
       setDone(true)
-      top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      top.current?.scrollIntoView({ behavior: smooth(), block: 'start' })
       return
     }
     go(STEPS[idx + 1].id)
@@ -272,7 +273,12 @@ export function Enquiry({ c, preset }: { c: EnquiryConfig; preset?: { id: string
                   ))}
                 </div>
                 {s.sitting && sitting ? (
-                  <Calendar label="Choose a date" value={s.date} minKey={minKey} maxKey={maxKey} allowed={(w) => sitting.days.includes(w)} onChange={(k) => set('date', k)} />
+                  // the dates depend on today, so the calendar waits for the visitor's own clock
+                  live ? (
+                    <Calendar key={minKey} label="Choose a date" value={s.date} minKey={minKey} maxKey={maxKey} allowed={(w) => sitting.days.includes(w)} onChange={(k) => set('date', k)} />
+                  ) : (
+                    <div className="cal cal--wait" aria-hidden="true" />
+                  )
                 ) : (
                   <p className="enq__nudge">Pick a time of day to see available dates.</p>
                 )}

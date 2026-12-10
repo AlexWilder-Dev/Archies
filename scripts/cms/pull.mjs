@@ -26,7 +26,19 @@ const host = token ? 'api.sanity.io' : 'apicdn.sanity.io'
 const base = process.env.SANITY_API_URL || `https://${projectId}.${host}`
 const url = `${base}/${version}/data/query/${dataset}?query=${encodeURIComponent(query)}&perspective=published`
 
-const res = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+// a slow or flaky answer gets three tries, 20 seconds each, before the build gives up
+async function get() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {}, signal: AbortSignal.timeout(20000) })
+      if (r.ok || r.status < 500 || attempt === 3) return r
+    } catch (e) {
+      if (attempt === 3) throw e
+    }
+    await new Promise((ok) => setTimeout(ok, attempt * 3000))
+  }
+}
+const res = await get()
 if (!res.ok) {
   console.error(`Sanity answered ${res.status} ${res.statusText}: ${(await res.text()).slice(0, 300)}`)
   process.exit(1)

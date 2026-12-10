@@ -13,7 +13,8 @@
 // page can grey it out when it isn't being served. Storekit's live menu doesn't
 // say, so these come from the same data.
 //
-// If Storekit can't be reached, the files from the last build stay as they are.
+// If Storekit can't be reached, or answers with a menu that looks half-loaded, the
+// files already here (committed with the code) stay as they are.
 //
 //   node scripts/storekit-photos.mjs
 
@@ -75,6 +76,12 @@ for (const site of SITES) {
   try {
     const { photos, hours } = await storekitFor(slug)
     const sorted = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => a.localeCompare(b)))
+    // an answer with far fewer photos than last time is a half-loaded menu, not a new one
+    const had = Object.keys(JSON.parse((await readFile(file, 'utf8').catch(() => '')) || '{}')).length
+    if (Object.keys(sorted).length < had / 2) {
+      console.warn(`${site}: Storekit answered with ${Object.keys(sorted).length} dish photos (${had} last time); keeping the last ones.`)
+      continue
+    }
     const a = await keep(file, sorted)
     const b = await keep(`public/storekit/${site}-hours.json`, Object.fromEntries(Object.entries(hours).sort(([x], [y]) => x.localeCompare(y))))
     console.log(`${site}: ${Object.keys(sorted).length} dish photos${a}, ${Object.keys(hours).length} sections with serving hours${b}, from Storekit.`)

@@ -1,4 +1,4 @@
-import { BUILD_DAY, upcoming } from '../shared/content'
+import { BUILD_DAY, listedEvents } from '../shared/content'
 import { breadcrumbs, eventSchema, menuSchema, restaurant } from '../shared/schema'
 import { siteUrl } from '../shared/sites'
 import { HOURS } from './data/hours'
@@ -41,7 +41,7 @@ export function jsonLdFor(path: string): object[] {
     out.push(breadcrumbs(trail))
   }
   // upcoming events, for Google's event listings
-  if (path === '/' || path === '/whats-on/') for (const e of upcoming(CONTENT.events, BUILD_DAY)) out.push(eventSchema('herne-hill', { name: site.name, street: site.address.line1, postcode: site.address.postcode }, e, IMAGE))
+  if (path === '/' || path === '/whats-on/') for (const e of listedEvents(CONTENT.events, BUILD_DAY)) out.push(eventSchema('herne-hill', { name: site.name, street: site.address.line1, postcode: site.address.postcode }, e, IMAGE))
   const tab = path.match(/^\/menu\/([a-z-]+)\/$/)?.[1]
   const menus = tab ? MENUS.filter((m) => m.id === tab) : path === '/menu/' ? MENUS : []
   for (const m of menus) if (m.id !== 'feasting') out.push(menuSchema('herne-hill', m, `menu/${m.id}/`))

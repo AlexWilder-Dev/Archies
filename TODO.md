@@ -33,7 +33,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 ## 2. Building (Dev)
 
 - [ ] **GitHub Pages (the demo):** in the repository's Settings → Pages, set Source to "GitHub Actions". While it's "Deploy from a branch", GitHub also publishes the raw branch on every push, and if that lands after the built site the demo shows unbuilt pages (it happened on 10 December).
-- [ ] **Production build:** build for archieslondon.co.uk at the root (`SITE_BASE=/`, `VITE_ORIGIN=https://archieslondon.co.uk`) and re-run every check: pages, links, accessibility and speed. This catches anything still assuming `/Archies/`.
+- [ ] **Production build:** build for archieslondon.co.uk at the root (`SITE_URL=https://archieslondon.co.uk/`, plus `SITE_INDEX=true` for production only) and re-run every check: pages, links, accessibility and speed. This catches anything still assuming `/Archies/`.
 - [ ] **Netlify setup:** build settings, plus caching so returning visitors load from their browser, plus security headers.
   - A daily build (a scheduled build hook, early morning), so past events and the What's on page drop off and Storekit's dish photos refresh. GitHub's own morning build does this for the demo, but GitHub pauses scheduled builds after 60 days without a commit.
 - [ ] **Old addresses:** send archieslondon.co.uk's current pages to their new homes, so links in Google, Instagram bios and elsewhere keep working:

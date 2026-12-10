@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build && npm run cms:check",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.archieslondon.co.uk" }], "destination": "https://archieslondon.co.uk/:path*", "permanent": true },
+
+    { "source": "/home{/}?", "has": [{ "type": "host", "value": "(www\\.)?archieshernehill\\.co\\.uk" }], "destination": "https://archieslondon.co.uk/herne-hill/", "permanent": true },
+    { "source": "/private-hire{/}?", "has": [{ "type": "host", "value": "(www\\.)?archieshernehill\\.co\\.uk" }], "destination": "https://archieslondon.co.uk/herne-hill/private-hire/", "permanent": true },
+    { "source": "/book-online{/}?", "has": [{ "type": "host", "value": "(www\\.)?archieshernehill\\.co\\.uk" }], "destination": "https://archieslondon.co.uk/herne-hill/book/", "permanent": true },
+    { "source": "/menu{/}?", "has": [{ "type": "host", "value": "(www\\.)?archieshernehill\\.co\\.uk" }], "destination": "https://archieslondon.co.uk/herne-hill/menu/", "permanent": true },
+    { "source": "/event-list{/}?", "has": [{ "type": "host", "value": "(www\\.)?archieshernehill\\.co\\.uk" }], "destination": "https://archieslondon.co.uk/herne-hill/whats-on/", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "(www\\.)?archieshernehill\\.co\\.uk" }], "destination": "https://archieslondon.co.uk/herne-hill/", "permanent": true },
+
+    { "source": "/bookings{/}?", "destination": "/archway/book/", "permanent": true },
+    { "source": "/menus{/}?", "destination": "/archway/menu/", "permanent": true },
+    { "source": "/hire{/}?", "destination": "/archway/private-hire/", "permanent": true },
+    { "source": "/events{/}?", "destination": "/archway/private-hire/", "permanent": true },
+    { "source": "/contact{/}?", "destination": "/archway/", "permanent": true },
+    { "source": "/iframe-test{/}?", "destination": "/", "permanent": true },
+    { "source": "/herne-hill/menu/lunch-dinner/", "destination": "/herne-hill/menu/dinner/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.list-manage.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ucarecdn.com; font-src 'self'; connect-src 'self' https://order.storekit.com; form-action 'self' https://*.list-manage.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+        }
+      ]
+    },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
+    { "source": "/og/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
+    { "source": "/storekit/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] }
+  ]
+}

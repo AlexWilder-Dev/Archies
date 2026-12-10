@@ -86,7 +86,11 @@
   --line-2: rgba(244, 233, 216, 0.32);
 }
 .g-night,
-:root[data-mode='evening'] .g-board {
+:root[data-mode='evening'] .g-board,
+/* Herne Hill's menus are prerendered by day; an evening visitor's page is already
+   marked evening before it draws, so they open in the evening colours, not yellow */
+:root[data-site='herne-hill'][data-mode='evening'] .menu-page.g-feast,
+:root[data-site='herne-hill'][data-mode='evening'] .top.g-feast {
   --bg: var(--night);
   --ink: #f4e9d8;
   --soft: #c9b393;
@@ -195,16 +199,20 @@ h4 {
 abbr[title] {
   text-decoration: none;
 }
+/* the ring is drawn in the ground's own text colour, so it shows on every
+   ground (orange disappears on the yellows and creams) */
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--ink, currentColor);
   outline-offset: 3px;
 }
-/* focus moves to the page after navigation, and to each new step of a
-   form; headings it lands on need no ring */
+/* focus moves to the page after navigation, to each new step of a form, and
+   to a section a link jumps to; what it lands on needs no ring */
 #main:focus,
 legend[tabindex='-1']:focus,
 h2[tabindex='-1']:focus,
-h3[tabindex='-1']:focus {
+h3[tabindex='-1']:focus,
+section[tabindex='-1']:focus,
+div[tabindex='-1'][id]:focus {
   outline: none;
 }
 ::selection {
@@ -610,6 +618,11 @@ textarea.field__input {
    with shadows, and the filled "chosen" states, get real system colours
    ------------------------------------------------------------------ */
 @media (forced-colors: active) {
+  /* the menu button's three bars would take the page colour and vanish */
+  .burger span[aria-hidden] {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
   .btn,
   .field__input,
   .chip,

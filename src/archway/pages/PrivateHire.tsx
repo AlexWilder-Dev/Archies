@@ -1,20 +1,23 @@
-import { m as motion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { Enquiry } from '../../shared/Enquiry'
 import { AMono, Pinned } from '../../shared/Marks'
 import { Photo } from '../../shared/Photo'
 import { HangingPlant } from '../components/HangingPlant'
 import { SEATED, SEATS, STANDING } from '../data/facts'
-import { ENQUIRY, FACTS, OCCASIONS, ROOM_BLURB } from '../data/hire'
+import { ENQUIRY, FACTS, OCCASIONS, ROOM, ROOM_BLURB } from '../data/hire'
 import { Events } from '../../shared/Events'
 import { CONTENT } from '../data/content'
 import { hireMailto, site } from '../data/site'
+import { jumpTo } from '../../shared/a11y'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 export function PrivateHire() {
+  // the supper club photo is shown whole for anyone who has asked for less motion
+  const still = useReducedMotion()
   const wall = useRef<HTMLDivElement>(null)
-  const enquire = () => document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const enquire = () => jumpTo('enquire')
 
   return (
     <div className="hire page">
@@ -59,7 +62,7 @@ export function PrivateHire() {
       <section className="aw-room g-yellow" aria-labelledby="room-title">
         <motion.div className="arch aw-room__arch g-paper" initial={{ y: 60, opacity: 0.6 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: '0px 0px -5% 0px' }} transition={{ duration: 1, ease }}>
           <AMono />
-          <p className="label">Exclusive hire · Monday to Sunday</p>
+          <p className="label">Exclusive hire · {ROOM.availability}</p>
           <h2 id="room-title" className="print aw-room__title">
             The whole restaurant
           </h2>
@@ -106,7 +109,7 @@ export function PrivateHire() {
               </button>
             </div>
           </div>
-          <motion.figure className="aw-clubs__photo arch" initial={{ clipPath: 'inset(12% 0% 0% 0% round 999px 999px 0 0)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)' }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>
+          <motion.figure className="aw-clubs__photo arch" initial={{ clipPath: `inset(${still ? 0 : 12}% 0% 0% 0% round 999px 999px 0 0)` }} whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)' }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>
             <Photo name="aw-taco-night-candles" shape="none" sizes="(max-width: 900px) 90vw, 40vw" />
           </motion.figure>
         </div>

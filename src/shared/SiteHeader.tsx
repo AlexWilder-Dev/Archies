@@ -109,17 +109,18 @@ export function SiteHeader(p: SiteHeaderProps) {
               {o.label}
             </a>
           ))}
-          {p.nav.map((n) => (
-            <NavLink
-              key={n.label}
-              to={n.to}
-              state={n.scrollTo ? { scrollTo: n.scrollTo } : undefined}
-              end={n.to === '/'}
-              className={({ isActive }) => `top__link sign ${isActive && !n.scrollTo ? 'is-active' : ''}`}
-            >
-              {n.label}
-            </NavLink>
-          ))}
+          {p.nav.map((n) =>
+            n.scrollTo ? (
+              // a section of a page: a real #link, so it works in a new tab too, and never "the current page"
+              <Link key={n.label} to={{ pathname: n.to, hash: n.scrollTo }} state={{ scrollTo: n.scrollTo }} className="top__link sign">
+                {n.label}
+              </Link>
+            ) : (
+              <NavLink key={n.label} to={n.to} end={n.to === '/'} className={({ isActive }) => `top__link sign ${isActive ? 'is-active' : ''}`}>
+                {n.label}
+              </NavLink>
+            ),
+          )}
           {p.outbound?.map((o) => (
             <a key={o.label} className="top__link sign" href={o.href} target="_blank" rel="noreferrer">
               {o.label}
@@ -128,7 +129,7 @@ export function SiteHeader(p: SiteHeaderProps) {
         </nav>
         <div className="top__right">
           {p.right}
-          <Link to={p.book.to} state={p.book.scrollTo ? { scrollTo: p.book.scrollTo } : undefined} className="btn btn--sm top__book">
+          <Link to={p.book.scrollTo ? { pathname: p.book.to, hash: p.book.scrollTo } : p.book.to} state={p.book.scrollTo ? { scrollTo: p.book.scrollTo } : undefined} className="btn btn--sm top__book">
             {p.book.label}
           </Link>
           <button ref={burger} type="button" className={`burger ${open ? 'is-open' : ''}`} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
@@ -150,7 +151,7 @@ export function SiteHeader(p: SiteHeaderProps) {
             <nav className="sheet__nav" aria-label="Mobile">
               {[{ to: '/', label: 'Home' } as NavItem, ...p.nav, { to: p.book.to, label: p.book.label, hint: p.book.hint, scrollTo: p.book.scrollTo }].map((n, i) => (
                 <motion.div key={n.label} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 + i * 0.04, duration: 0.4 }}>
-                  <Link to={n.to} state={n.scrollTo ? { scrollTo: n.scrollTo } : undefined} className="sheet__link" onClick={() => setOpen(false)}>
+                  <Link to={n.scrollTo ? { pathname: n.to, hash: n.scrollTo } : n.to} state={n.scrollTo ? { scrollTo: n.scrollTo } : undefined} className="sheet__link" onClick={() => setOpen(false)}>
                     <span className="display">{n.label}</span>
                     {n.hint && <span className="sheet__hint">{n.hint}</span>}
                   </Link>

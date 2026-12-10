@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { jumpTo } from './a11y'
 
 interface Props {
   /** pages where the bar offers an enquiry instead of the menus */
@@ -17,7 +18,7 @@ export function MobileBar({ hirePath, menuLabel = 'Menus' }: Props) {
         {onHire ? 'Book a table' : menuLabel}
       </Link>
       {onHire ? (
-        <button type="button" className="mobile-bar__primary" onClick={() => document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+        <button type="button" className="mobile-bar__primary" onClick={() => jumpTo('enquire')}>
           Enquire
         </button>
       ) : (

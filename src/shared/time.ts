@@ -110,11 +110,15 @@ export function openStatusFor(hours: WeekHours, now: LondonNow, milestones: Mile
     if (left <= 45) detail = `closes at ${fmtTime(h.close)}`
     return { open: true, label: 'Open now', detail }
   }
-  if (now.mins < h.open) {
+  if (now.mins < h.open && h.close > h.open) {
     return { open: false, label: 'Opens today', detail: `at ${fmtTime(h.open)}` }
   }
-  const next = ((now.weekday + 1) % 7) as Weekday
-  return { open: false, label: 'Closed now', detail: `opens tomorrow ${fmtTime(hours[next].open)}` }
+  // the next day that opens at all, skipping any closed all day
+  for (let ahead = 1; ahead <= 7; ahead++) {
+    const w = ((now.weekday + ahead) % 7) as Weekday
+    if (hours[w].close > hours[w].open) return { open: false, label: 'Closed now', detail: `opens ${ahead === 1 ? 'tomorrow' : DAY_NAMES[w]} ${fmtTime(hours[w].open)}` }
+  }
+  return { open: false, label: 'Closed now', detail: 'for now' }
 }
 
 /** "Open now until 11pm", "Open now · lunch from 12pm", "Opens today at 9am" */

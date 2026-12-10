@@ -9,7 +9,7 @@ import { hireMailto, site } from '../data/site'
 import { FEAST_FROM, FEAST_PRICES, LARGE, SMALL, seats } from '../data/facts'
 import { numberWord } from '../../shared/content'
 import { FeastCard } from '../../shared/MenuView'
-import { useFlicker } from '../../shared/a11y'
+import { jumpTo, useFlicker } from '../../shared/a11y'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -28,7 +28,7 @@ export function PrivateHire() {
   const flicker = useFlicker()
   const enquire = (id?: SpaceId) => {
     if (id) setPreset((p) => ({ id, n: (p?.n ?? 0) + 1 }))
-    document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    jumpTo('enquire')
   }
 
   return (

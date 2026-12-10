@@ -392,6 +392,10 @@
 .cal {
   max-width: 400px;
 }
+/* its space, until the calendar knows today's date */
+.cal--wait {
+  aspect-ratio: 10 / 9;
+}
 .cal__head {
   display: flex;
   align-items: center;

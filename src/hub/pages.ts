@@ -1,4 +1,6 @@
 import type { PageMeta } from '../shared/page'
+import { hubPages } from '../shared/site-pages'
 import { CONTENT } from './content'
 
-export const PAGES: PageMeta[] = CONTENT.pages
+// with its fixed pages made sure of, should the CMS lose one
+export const PAGES: PageMeta[] = hubPages(CONTENT)

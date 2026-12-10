@@ -49,6 +49,8 @@ function ask(form: URL, email: string): Promise<Answer> {
     }
     const timer = window.setTimeout(() => {
       end()
+      // a late answer can still arrive: let it land quietly rather than throw
+      w[name] = () => delete w[name]
       reject(new Error('timeout'))
     }, 12000)
     w[name] = (a: Answer) => {

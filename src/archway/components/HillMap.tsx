@@ -1,8 +1,10 @@
-import { m as motion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 
 /* A plain line map, not to scale: from Archway station a few minutes up
    Highgate Hill, north-west, to Archie's on the corner of Waterlow Road. */
 export function HillMap() {
+  // drawn at once for anyone who has asked for less motion
+  const still = useReducedMotion()
   const walk = 'M450 372 C 404 340, 368 312, 328 280 C 300 258, 278 238, 258 218'
   return (
     <svg className="map" viewBox="0 0 600 460" role="img" aria-labelledby="hill-map-title hill-map-desc">
@@ -34,7 +36,7 @@ export function HillMap() {
       <motion.path
         className="map__walk"
         d={walk}
-        initial={{ pathLength: 0 }}
+        initial={{ pathLength: still ? 1 : 0 }}
         whileInView={{ pathLength: 1 }}
         viewport={{ once: true, margin: '-15%' }}
         transition={{ duration: 1.6, ease: 'easeInOut', delay: 0.2 }}

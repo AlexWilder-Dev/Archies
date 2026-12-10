@@ -313,7 +313,8 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
       meta: { 'ucp-agent': { profile: opts.profile } },
       cart: { line_items: lines.map((l) => ({ item: { id: l.id }, quantity: l.quantity })), ...(f ? { fulfillment: f } : {}) },
     })
-    if (!r.continue_url) throw new StorekitError('No checkout link')
+    // only ever send people on to a secure Storekit page
+    if (!r.continue_url || !safeCheckout(r.continue_url)) throw new StorekitError('No checkout link')
     const problems = (r.messages ?? [])
       .filter((m) => m.type === 'error')
       .map((m) => {
@@ -324,6 +325,16 @@ export function storekit(opts: { orderUrl: string; profile: string; source: stri
   }
 
   return { ok: !!endpoint, menu, detail, fulfillment, days, slots, cart }
+}
+
+/** A checkout link we'll open: https, on Storekit's own domain. */
+export function safeCheckout(url: string) {
+  try {
+    const u = new URL(url)
+    return u.protocol === 'https:' && (u.hostname === 'storekit.com' || u.hostname.endsWith('.storekit.com'))
+  } catch {
+    return false
+  }
 }
 
 /** Storekit's checkout link, credited to this website in the venue's own reports. */

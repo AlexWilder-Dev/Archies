@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { buildSlots, groupSlots, type SlotRules } from './booking'
 import { useLive, useNow } from './clock'
-import { arrowKeys, useRoving, useStepFocus } from './a11y'
+import { arrowKeys, smooth, useRoving, useStepFocus } from './a11y'
 import { AMono } from './Marks'
 import { DAY_SHORT, addDays, fmtTime, formatKey, londonNow, monthShort, parseKey, type DayHours } from './time'
 
@@ -72,12 +72,19 @@ export function BookView({ c }: { c: BookingConfig }) {
   useEffect(() => {
     const el = strip.current
     const on = el?.querySelector<HTMLElement>('[aria-checked="true"]')
-    if (el && on) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' })
+    if (el && on) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: smooth() })
   }, [date])
 
-  // left open past midnight: move on from a day that has gone
+  // left open past midnight: move on from a day that has gone. A booking already made
+  // stays as it was; one being filled in goes back to choosing, never to another day.
   useEffect(() => {
-    if (date < now.key) setDate(firstDateFor(want))
+    if (date >= now.key || stage === 'done') return
+    setDate(firstDateFor(want))
+    if (stage === 'details') {
+      setTime(null)
+      setGone(true)
+      toStage('pick')
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [now.key])
 
@@ -97,7 +104,7 @@ export function BookView({ c }: { c: BookingConfig }) {
   const toStage = (st: typeof stage) => {
     focus.arm()
     setStage(st)
-    window.setTimeout(() => top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40)
+    window.setTimeout(() => top.current?.scrollIntoView({ behavior: smooth(), block: 'start' }), 40)
   }
 
   const submit = (e: FormEvent) => {
@@ -186,12 +193,13 @@ export function BookView({ c }: { c: BookingConfig }) {
                       const p = parseKey(k)
                       const h = c.rules.hours[p.weekday]
                       const none = !slotsFor(k).some((s) => !s.past)
+                      const closed = h.close <= h.open
                       return (
-                        <button key={k} type="button" role="radio" aria-checked={k === date} className={`day ${h.late ? 'day--late' : ''}`} disabled={none} onClick={() => setDate(k)} aria-label={`${formatKey(k)}, open until ${fmtTime(h.close)}${none ? ', fully past' : ''}`}>
+                        <button key={k} type="button" role="radio" aria-checked={k === date} className={`day ${h.late ? 'day--late' : ''}`} disabled={none} onClick={() => setDate(k)} aria-label={`${formatKey(k)}, ${closed ? 'closed' : `open until ${fmtTime(h.close)}${none ? ', fully past' : ''}`}`}>
                           <span className="day__dow">{i === 0 ? 'Today' : i === 1 ? 'Tmrw' : DAY_SHORT[p.weekday]}</span>
                           <span className="day__num">{p.d}</span>
                           <span className="day__mon">{monthShort(k)}</span>
-                          <span className="day__till">{c.dayTill(h)}</span>
+                          <span className="day__till">{closed ? 'closed' : c.dayTill(h)}</span>
                         </button>
                       )
                     })}

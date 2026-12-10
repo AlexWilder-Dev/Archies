@@ -69,6 +69,11 @@ export function findIn(menus: Menu[], id: string): MenuItem | undefined {
   return undefined
 }
 
+/** The id of the menu a dish is on, e.g. "drinks" for a cocktail. */
+export function menuOf(menus: Menu[], id: string): string | undefined {
+  return menus.find((m) => m.sections.some((s) => s.items.some((i) => i.id === id)))?.id
+}
+
 export function itemPrice(i: MenuItem): string {
   if (i.price) return i.price
   if (i.prices) return i.prices.filter((p) => p.price).map((p) => (p.label ? `${p.label} – ${p.price}` : p.price)).join(' | ')

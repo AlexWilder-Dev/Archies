@@ -7,7 +7,7 @@ import { AMono, Pinned } from '../../shared/Marks'
 import { Photo } from '../../shared/Photo'
 import { HOURS_ROWS, openStatus } from '../data/hours'
 import { BOARD_SLOTS, coverSizes, WINDOW_SLOTS, type PhotoName } from '../../shared/media'
-import { findItem, itemPrice } from '../data/menu'
+import { findItem, itemPrice, menuPathOf } from '../data/menu'
 import { DINNER_DAYS_TEXT, DINNER_FROM, DINNER_TIMES, FEAST_COUNT, FEAST_PRICES, FEAST_SEASON, FIRST_TABLE_NOTE, LARGE, LATE_CLOSE, LUNCH_FROM, MARKET, MARKET_DAYS, OPEN_FROM, SMALL, USUALLY, hireDays, seats } from '../data/facts'
 import { hireMailto, site } from '../data/site'
 import { numberWord, weekday } from '../../shared/content'
@@ -81,7 +81,9 @@ function Hero() {
               </AnimatePresence>
             </span>
           </p>
-          <p className="hero__where sign">319–321 Railton Road · Herne Hill SE24</p>
+          <p className="hero__where sign">
+            {site.address.line1} · Herne Hill {site.address.postcode.split(' ')[0]}
+          </p>
         </motion.div>
         <h1 id="hero-title" className="hero__mark">
           <span className="sr-only">Archie’s Herne Hill: all-day Latin American dining</span>
@@ -181,7 +183,7 @@ function Board() {
                 if (!item || price === null) return null
                 return (
                   <motion.li key={r.id} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '0px 0px -10% 0px' }} transition={{ duration: 0.7, delay: i * 0.06, ease }}>
-                    <Link to={`${b.menu}`} className={`board__row ${hover?.id === r.id ? 'is-on' : ''}`} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}>
+                    <Link to={menuPathOf(r.id, b.menu)} className={`board__row ${hover?.id === r.id ? 'is-on' : ''}`} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}>
                       <span className="board__name display">{r.name}</span>
                       <span className="board__price">{price}</span>
                       {item?.desc && <span className="board__desc">{item.desc}</span>}
@@ -224,7 +226,7 @@ function Wall() {
     <section className="wall g-wall" aria-labelledby="wall-title" id="the-room">
       <div className="wall__inner">
         <div className="wall__text">
-          <p className="label">319–321 Railton Road · Herne Hill</p>
+          <p className="label">{site.address.line1} · Herne Hill</p>
           <h2 id="wall-title" className="display d-l">
             Artwork, neon, plants and Latin American food, all day
           </h2>

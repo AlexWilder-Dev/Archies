@@ -56,6 +56,10 @@
   opacity: 0;
   pointer-events: none;
 }
+/* but never an invisible place for the keyboard to land */
+.top.is-over-hero .top__brand:focus-visible {
+  opacity: 1;
+}
 .top.is-over-hero .top__nav {
   margin-left: -184px;
 }
@@ -328,6 +332,10 @@
   display: none;
 }
 @media (max-width: 900px) {
+  /* whatever the keyboard moves to scrolls clear of the bar */
+  html {
+    scroll-padding-bottom: calc(56px + env(safe-area-inset-bottom) + 16px);
+  }
   .mobile-bar {
     position: fixed;
     left: 0;

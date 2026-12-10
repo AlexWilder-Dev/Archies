@@ -1,7 +1,7 @@
 import { LayoutGroup, m as motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { arrowKeys, useRoving, useStepFocus } from './a11y'
+import { arrowKeys, smooth, useRoving, useStepFocus } from './a11y'
 import { useLive, useNow } from './clock'
 import { AMono } from './Marks'
 import { lineId, loadHours, loadPhotos, money, photoOf, photoSrc, servedNow, storekit, type Pence, type SkCategory, type SkDay, type SkDetail, type SkFulfillment, type SkGroup, type SkItem, type SkHours, type SkMenu, type SkPhotos, type SkSlot } from './storekit'
@@ -76,7 +76,6 @@ type Notice = { text: string; link?: { href: string; label: string } }
 const KEEP_FOR = 12 * 60 * 60 * 1000
 const MAX_QTY = 20
 
-const smooth = (): ScrollBehavior => (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 const minsOf = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number)
   return h * 60 + (m || 0)
@@ -151,6 +150,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
   const [slots, setSlots] = useState<{ day: string; list: SkSlot[] } | null>(null)
   const [time, setTime] = useState<string | null>(null)
   const [slotsFailed, setSlotsFailed] = useState(false)
+  const [timesFailed, setTimesFailed] = useState(false)
   const [refresh, setRefresh] = useState(0)
   const [sending, setSending] = useState(false)
 
@@ -289,6 +289,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
   useEffect(() => {
     if (!checkout || !method || !day || asapOnly) return
     const ac = new AbortController()
+    setTimesFailed(false)
     sk.slots(method.method, day, size.current.subtotal, size.current.count, ac.signal)
       .then((s) => {
         setSlots({ day, list: s })
@@ -297,7 +298,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
       .catch((e) => {
         if (!ac.signal.aborted) {
           console.warn('Storekit times:', e)
-          setSlotsFailed(true)
+          setTimesFailed(true)
         }
       })
     return () => ac.abort()
@@ -344,6 +345,8 @@ export function OrderView({ c }: { c: OrderConfig }) {
     const l = lines.find((x) => x.key === key)
     if (!l) return
     if (qty <= 0) {
+      // the last one out at checkout: the menu comes back, and the keyboard goes to its heading
+      if (checkout && lines.length === 1) focus.arm()
       setLines((ls) => ls.filter((x) => x.key !== key))
       setSaid(`Removed ${l.name} from your order.`)
     } else {
@@ -372,7 +375,8 @@ export function OrderView({ c }: { c: OrderConfig }) {
     setSaid('Your order is empty.')
   }
 
-  const timed = !!day && !!time
+  // only a time offered on the chosen day counts, never one left over from another day
+  const timed = !!day && !!time && slots?.day === day && slots.list.some((s) => s.time === time)
   const ready = checkout && accepting && (asapOnly || timed) && short === 0 && !sending
 
   const submit = async (e: FormEvent) => {
@@ -598,7 +602,11 @@ export function OrderView({ c }: { c: OrderConfig }) {
                         {days.map((d) => {
                           const p = parseKey(d.day)
                           return (
-                            <button key={d.day} type="button" role="radio" aria-checked={d.day === day} className="day" onClick={() => setDay(d.day)} aria-label={`${formatKey(d.day)}, ${plural(d.count, 'pickup time')}`}>
+                            <button key={d.day} type="button" role="radio" aria-checked={d.day === day} className="day" onClick={() => {
+                                if (d.day === day) return
+                                setDay(d.day)
+                                setTime(null)
+                              }} aria-label={`${formatKey(d.day)}, ${plural(d.count, 'pickup time')}`}>
                               <span className="day__dow">{dayLabel(d.day)}</span>
                               <span className="day__num">{p.d}</span>
                               <span className="day__mon">{monthShort(d.day)}</span>
@@ -633,7 +641,7 @@ export function OrderView({ c }: { c: OrderConfig }) {
                       <span className="enq__n">03</span> What time?
                     </legend>
                     {day && <p className="book-step__date">{formatKey(day)}</p>}
-                    {day && daySlots === null && !slotsFailed ? (
+                    {day && daySlots === null && !timesFailed ? (
                       <p className="small muted" role="status">
                         Finding times…
                       </p>
@@ -650,6 +658,13 @@ export function OrderView({ c }: { c: OrderConfig }) {
                       </div>
                     ) : day && daySlots ? (
                       <p className="enq__nudge">No times left on this day. Pick another.</p>
+                    ) : day && timesFailed ? (
+                      <p className="enq__nudge">
+                        We couldn’t get the times for this day just now.{' '}
+                        <button type="button" className="linkish" onClick={() => setRefresh((n) => n + 1)}>
+                          Try again
+                        </button>
+                      </p>
                     ) : null}
                   </fieldset>
                 </>
@@ -851,16 +866,24 @@ function ItemRow({ it, photo, n, onOpen, off }: { it: SkItem; photo?: string; n:
 }
 
 function Lines({ lines, onQty, compact }: { lines: Line[]; onQty: (key: string, qty: number) => void; compact?: boolean }) {
+  const list = useRef<HTMLUListElement>(null)
+  // removing a line takes its buttons away: keep the keyboard on the line that takes its place
+  const less = (l: Line, i: number) => {
+    const items = list.current ? [...list.current.children] : []
+    const next = l.qty === 1 ? (items[i + 1] ?? items[i - 1]) : undefined
+    onQty(l.key, l.qty - 1)
+    if (next) requestAnimationFrame(() => next.querySelector<HTMLButtonElement>('.oqty__btn')?.focus())
+  }
   return (
-    <ul className={`olines ${compact ? 'olines--compact' : ''}`}>
-      {lines.map((l) => (
+    <ul className={`olines ${compact ? 'olines--compact' : ''}`} ref={list}>
+      {lines.map((l, i) => (
         <li key={l.key} className="oline">
           <div className="oline__main">
             <p className="oline__name">{l.name}</p>
             {l.options.length > 0 && <p className="oline__opts">{l.options.map((o) => o.name).join(', ')}</p>}
           </div>
           <div className="oqty" role="group" aria-label={`${l.name}, quantity`}>
-            <button type="button" className="oqty__btn" onClick={() => onQty(l.key, l.qty - 1)} aria-label={l.qty === 1 ? `Remove ${l.name}` : `One fewer ${l.name}`}>
+            <button type="button" className="oqty__btn" onClick={() => less(l, i)} aria-label={l.qty === 1 ? `Remove ${l.name}` : `One fewer ${l.name}`}>
               {l.qty === 1 ? '×' : '−'}
             </button>
             <span className="oqty__n">{l.qty}</span>
@@ -898,6 +921,12 @@ function ItemSheet({
   onStorekit: () => void
 }) {
   const [going, setGoing] = useState(false)
+  // back from Storekit with the browser's back button: the button works again
+  useEffect(() => {
+    const on = (e: PageTransitionEvent) => e.persisted && setGoing(false)
+    window.addEventListener('pageshow', on)
+    return () => window.removeEventListener('pageshow', on)
+  }, [])
   const ref = useRef<HTMLDialogElement>(null)
   const [d, setD] = useState<SkDetail | null>(null)
   const [err, setErr] = useState(false)

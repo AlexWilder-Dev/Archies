@@ -1,7 +1,20 @@
 import { useReducedMotion } from 'framer-motion'
-import { useCallback, useEffect, useRef, type KeyboardEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, type KeyboardEvent, type RefObject, useMemo } from 'react'
 
 /** Arrow keys move through a group of radio buttons (or tabs) and choose the one they land on. */
+/** 'smooth', or 'auto' for anyone who has asked their device for less motion */
+export const smooth = (): ScrollBehavior => (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
+
+/** Scrolls to a section of the page and moves the keyboard there too, so the next
+    Tab carries on from it rather than from wherever focus was before. */
+export function jumpTo(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: smooth(), block: 'start' })
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+  el.focus({ preventScroll: true })
+}
+
 export function arrowKeys(e: KeyboardEvent<HTMLElement>) {
   const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
   const step = keys[e.key]
@@ -65,5 +78,6 @@ export function useStepFocus() {
       el.focus({ preventScroll: true })
     }
   }, [])
-  return { arm, ref }
+  // the same object every render, so effects can depend on it without running again
+  return useMemo(() => ({ arm, ref }), [arm, ref])
 }

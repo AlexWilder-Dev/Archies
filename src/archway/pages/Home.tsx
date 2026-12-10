@@ -13,7 +13,7 @@ import { HillMap } from '../components/HillMap'
 import { BREAKFAST_SERVED, LUNCH_SERVED, SEATS, USUALLY } from '../data/facts'
 import { ROOM } from '../data/hire'
 import { HOURS_NOTE, HOURS_ROWS, openStatus, partOfDay } from '../data/hours'
-import { findItem } from '../data/menu'
+import { findItem, menuPathOf } from '../data/menu'
 import { itemPrice } from '../../shared/menu'
 import { Events } from '../../shared/Events'
 import { CONTENT, VENUE } from '../data/content'
@@ -169,11 +169,13 @@ function Chalkboard() {
   const now = useNow()
   const live = useLive()
   const [board, setBoard] = useState<Board>('morning')
-  // once the visitor's time is known, the board shows lunch after twelve
+  // once the visitor's time is known, the board shows lunch after twelve, and turns
+  // over at twelve while the page is open, unless they've picked a board themselves
+  const picked = useRef(false)
+  const part = live ? partOfDay(now) : null
   useEffect(() => {
-    if (live) setBoard(partOfDay(now))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live])
+    if (part && !picked.current) setBoard(part)
+  }, [part])
   const [hover, setHover] = useState<Row | null>(null)
   const b = BOARDS[board]
   const shown = hover?.photo ? { photo: hover.photo, caption: hover.caption ?? '' } : { photo: b.photo, caption: b.caption }
@@ -203,7 +205,10 @@ function Chalkboard() {
                 aria-controls="chalk-panel"
                 tabIndex={k === board ? 0 : -1}
                 className={`chalk__tab sign ${k === board ? 'is-on' : ''}`}
-                onClick={() => setBoard(k)}
+                onClick={() => {
+                  picked.current = true
+                  setBoard(k)
+                }}
               >
                 {BOARDS[k].tab}
               </button>
@@ -219,7 +224,7 @@ function Chalkboard() {
                   if (!item) return null
                   return (
                     <motion.li key={r.id} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.05, ease }}>
-                      <Link to={b.menu} className={`chalk__row ${hover?.id === r.id ? 'is-on' : ''}`} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}>
+                      <Link to={menuPathOf(r.id, b.menu)} className={`chalk__row ${hover?.id === r.id ? 'is-on' : ''}`} onMouseEnter={() => setHover(r)} onFocus={() => setHover(r)} onBlur={() => setHover(null)}>
                         <span className="chalk__name">{r.name}</span>
                         <span className="chalk__dots" aria-hidden="true" />
                         <span className="chalk__price">{itemPrice(item)}</span>
@@ -261,7 +266,9 @@ function Gallery() {
       <HangingPlant className="aw-wall__plant aw-wall__plant--b" delay={1.4} />
       <div className="wall__inner">
         <div className="wall__text">
-          <p className="label">On the corner of Highgate Hill and Waterlow Road</p>
+          <p className="label">
+            On the corner of {site.address.line1.replace(/^[\d–-]+\s*/, '')} and {site.corner}
+          </p>
           <h2 id="wall-title" className="display d-l">
             All-day brunch, coffee and cocktails
           </h2>

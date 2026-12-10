@@ -4,7 +4,7 @@ import { RESTAURANT as HERNE_HILL } from '../herne-hill/seo'
 import { site as hh } from '../herne-hill/data/site'
 import { CONTENT as AW_CONTENT } from '../archway/data/content'
 import { CONTENT as HH_CONTENT } from '../herne-hill/data/content'
-import { BUILD_DAY, upcoming } from '../shared/content'
+import { BUILD_DAY, listedEvents } from '../shared/content'
 import { ORG_ID, breadcrumbs, eventSchema, restaurantId } from '../shared/schema'
 import { siteUrl } from '../shared/sites'
 
@@ -39,7 +39,7 @@ export function jsonLdFor(path: string): object[] {
     ...group,
     HERNE_HILL(),
     ARCHWAY(),
-    ...upcoming(HH_CONTENT.events, BUILD_DAY).map((e) => eventSchema('herne-hill', { name: hh.name, street: hh.address.line1, postcode: hh.address.postcode }, e, IMAGE)),
-    ...upcoming(AW_CONTENT.events, BUILD_DAY).map((e) => eventSchema('archway', { name: aw.name, street: aw.address.line1, postcode: aw.address.postcode }, e, IMAGE)),
+    ...listedEvents(HH_CONTENT.events, BUILD_DAY).map((e) => eventSchema('herne-hill', { name: hh.name, street: hh.address.line1, postcode: hh.address.postcode }, e, IMAGE)),
+    ...listedEvents(AW_CONTENT.events, BUILD_DAY).map((e) => eventSchema('archway', { name: aw.name, street: aw.address.line1, postcode: aw.address.postcode }, e, IMAGE)),
   ]
 }

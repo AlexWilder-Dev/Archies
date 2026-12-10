@@ -172,7 +172,8 @@ export interface EventInput {
 
 /** schema.org Event, so supper clubs can appear in Google's event listings */
 export function eventSchema(site: SiteId, venue: { name: string; street: string; postcode: string }, e: EventInput, image: string) {
-  const ps = e.price ? prices(e.price) : []
+  // a ticket price only when the price line is one ("£45pp", "From £35"), never a deal like "All tacos £2.50"
+  const ps = e.price && /^(from\s+)?£/i.test(e.price.trim()) ? prices(e.price) : []
   return {
     '@context': 'https://schema.org',
     '@type': 'Event',

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { AMono, Pinned } from './Marks'
 import type { PhotoName } from './media'
 import { DIET_KEY, type Diet, type FeastMenu, type Menu, type MenuItem, type MenuSection } from './menu'
+import { jumpTo, smooth } from './a11y'
 
 type Filter = 'v' | 'vg' | 'gf'
 
@@ -77,10 +78,15 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
     const el = panel.current
     if (!el) return
     const top = el.getBoundingClientRect().top + window.scrollY - 140
-    if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' })
+    if (window.scrollY > top) window.scrollTo({ top, behavior: smooth() })
   }, [active.id])
 
   const toggleFilter = (f: Filter) => setFilters((fs) => (fs.includes(f) ? fs.filter((x) => x !== f) : [...fs, f]))
+  // "Clear" goes away with the filters: the keyboard moves to the first filter
+  const clearFilters = () => {
+    setFilters([])
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.filter')?.focus())
+  }
   const isFeasts = !!feasts && active.id === feasts.tab
 
   const visible = useMemo(() => {
@@ -153,7 +159,7 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
                     {filters.length > 0 && (
                       <p className="menu-count" role="status">
                         Dishes that don’t match are faded.{' '}
-                        <button type="button" className="linkish" onClick={() => setFilters([])}>
+                        <button type="button" className="linkish" onClick={clearFilters}>
                           Clear
                         </button>
                       </p>
@@ -178,7 +184,7 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
                     <p className="menu-count" role="status">
                       Showing {visible.shown} of {visible.total} · {filters.map((f) => FILTERS.find((x) => x.id === f)!.label.toLowerCase()).join(', ')}
                       {filters.includes('gf') ? ', including gluten-free options (gf*)' : ''}{' '}
-                      <button type="button" className="linkish" onClick={() => setFilters([])}>
+                      <button type="button" className="linkish" onClick={clearFilters}>
                         Clear
                       </button>
                     </p>
@@ -196,7 +202,7 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
                             className="sign"
                             onClick={(e) => {
                               e.preventDefault()
-                              document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                              jumpTo(s.id)
                             }}
                           >
                             {s.title}
@@ -226,7 +232,7 @@ export function MenuView({ venue, menus, active, tabHref, ground, served, pins, 
                   ) : (
                     <div className="menu-empty">
                       <p>Nothing on this menu matches every filter you’ve chosen.</p>
-                      <button type="button" className="linkish" onClick={() => setFilters([])}>
+                      <button type="button" className="linkish" onClick={clearFilters}>
                         Clear the filters
                       </button>
                     </div>
