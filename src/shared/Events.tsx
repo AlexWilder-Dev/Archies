@@ -25,6 +25,8 @@ export function eventDate(e: EventContent) {
     time: e.start ? (e.end ? timeRange(e.start, e.end) : `from ${fmtClock(e.start)}`) : '',
     /** for <time dateTime> */
     iso: e.start ? `${e.date}T${e.start}` : e.date,
+    /** "Tuesday 15 December", or "Every Tuesday" for a weekly event (dated its next time) */
+    on: (month: string) => (e.repeat === 'weekly' ? `Every ${dayName.format(at)}` : `${dayName.format(at)} ${d.d} ${month}`),
   }
 }
 
@@ -86,7 +88,7 @@ export function Events({ events, title = 'What’s on', intro, ground, id = 'wha
                   <h3 className="event__title">{e.title}</h3>
                   <p className="event__meta">
                     <time dateTime={w.iso}>
-                      {w.weekday} {w.day} {w.month}
+                      {w.on(w.month)}
                       {w.time ? `, ${w.time}` : ''}
                     </time>
                     {e.price && <span> · {e.price}</span>}

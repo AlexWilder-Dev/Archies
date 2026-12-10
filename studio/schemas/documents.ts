@@ -184,13 +184,28 @@ export const event = defineType({
   title: 'Event',
   type: 'document',
   description:
-    'Supper clubs, pop-ups and parties. While there’s one coming up, the restaurant gets a What’s on page (with a link in the bar and footer), and the event shows there, on the home page and on the main site until its day has passed. Listed for Google too.',
+    'Supper clubs, pop-ups and parties. While there’s one coming up, the restaurant gets a What’s on page (with a link in the bar and footer), and the event shows there, on the home page and on the main site until its day has passed (a weekly one, until its last week). Listed for Google too.',
   fields: [
     site,
     text('title', 'Title', 'e.g. MariArchie’s Latin American supper club', true),
     defineField({ name: 'date', title: 'Date', type: 'date', options: { dateFormat: 'dddd D MMMM YYYY' }, validation: (r) => r.required() }),
     time('start', 'Starts', undefined, false),
     time('end', 'Ends', undefined, false),
+    defineField({
+      name: 'repeat',
+      title: 'Repeats',
+      type: 'string',
+      description: 'Optional. For something on every week, like a Taco Tuesday: the date above is the first one, and it shows once, as “Every Tuesday”.',
+      options: { list: [{ title: 'Every week, on the same day', value: 'weekly' }], layout: 'radio' },
+    }),
+    defineField({
+      name: 'until',
+      title: 'Until',
+      type: 'date',
+      description: 'Optional. The last week it runs; leave empty to keep it going.',
+      options: { dateFormat: 'dddd D MMMM YYYY' },
+      hidden: ({ parent }) => (parent as { repeat?: string } | undefined)?.repeat !== 'weekly',
+    }),
     text('price', 'Price', 'Optional, e.g. £45pp'),
     text('description', 'Description', undefined, true, 3),
     defineField({

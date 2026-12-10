@@ -166,6 +166,8 @@ export interface EventInput {
   photo?: string
   link?: string
   soldOut?: boolean
+  repeat?: 'weekly'
+  until?: string
 }
 
 /** schema.org Event, so supper clubs can appear in Google's event listings */
@@ -181,6 +183,20 @@ export function eventSchema(site: SiteId, venue: { name: string; street: string;
     startDate: when(e.date, e.start),
     // an end before the start is after midnight
     ...(e.end ? { endDate: when(e.start && e.end < e.start ? nextDay(e.date) : e.date, e.end) } : {}),
+    ...(e.repeat === 'weekly'
+      ? {
+          eventSchedule: {
+            '@type': 'Schedule',
+            repeatFrequency: 'P1W',
+            byDay: `https://schema.org/${new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${e.date}T12:00:00Z`))}`,
+            startDate: e.date,
+            ...(e.until ? { endDate: e.until } : {}),
+            ...(e.start ? { startTime: `${e.start}:00` } : {}),
+            ...(e.end ? { endTime: `${e.end}:00` } : {}),
+            scheduleTimezone: 'Europe/London',
+          },
+        }
+      : {}),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     // the event's own photo, or the restaurant's

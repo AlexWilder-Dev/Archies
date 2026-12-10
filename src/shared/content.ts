@@ -5,7 +5,7 @@
 import type { FeastMenu, Menu } from './menu'
 import type { PageMeta } from './page'
 import type { PhotoName } from './media'
-import { t, type DayHours, type Weekday, type WeekHours } from './time'
+import { addDays, parseKey, t, type DayHours, type Weekday, type WeekHours } from './time'
 
 export type DayName = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
 
@@ -75,6 +75,10 @@ export interface EventContent {
   link?: string
   linkText?: string
   soldOut?: boolean
+  /** 'weekly': on the same day every week, from `date` (the first one) until `until` (if given) */
+  repeat?: 'weekly'
+  /** a weekly event's last date, "2027-01-26" */
+  until?: string
 }
 
 export interface VenueContent {
@@ -222,8 +226,27 @@ export function inWindow(a: { from?: string; until?: string }, todayKey: string)
 }
 
 /** Events from today on, soonest first. */
+/** An event's next date from `todayKey` on: its own date, or a weekly event's next one. None once it's over. */
+export function nextDate(e: EventContent, todayKey: string): string | null {
+  if (e.repeat !== 'weekly') return e.date >= todayKey ? e.date : null
+  let d = e.date
+  if (d < todayKey) {
+    const a = parseKey(d)
+    const b = parseKey(todayKey)
+    const gap = (Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000
+    d = addDays(d, Math.ceil(gap / 7) * 7)
+  }
+  return !e.until || d <= e.until ? d : null
+}
+
+/** Events from `todayKey` on, soonest first; a weekly event appears once, dated its next time. */
 export function upcoming(events: EventContent[], todayKey: string) {
-  return events.filter((e) => e.date >= todayKey).sort((a, b) => (a.date + (a.start ?? '')).localeCompare(b.date + (b.start ?? '')))
+  return events
+    .flatMap((e) => {
+      const date = nextDate(e, todayKey)
+      return date ? [{ ...e, date }] : []
+    })
+    .sort((a, b) => (a.date + (a.start ?? '')).localeCompare(b.date + (b.start ?? '')))
 }
 
 declare const __BUILD_DAY__: string | undefined

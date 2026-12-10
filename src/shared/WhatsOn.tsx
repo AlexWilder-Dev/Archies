@@ -26,6 +26,14 @@ export interface WhatsOnConfig {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
+/** "One date coming up", "Three dates coming up, and every week", "Every week" */
+function count(list: EventContent[]) {
+  const dates = list.filter((e) => e.repeat !== 'weekly').length
+  const weekly = list.length > dates
+  if (!dates) return 'Every week'
+  return `${dates === 1 ? 'One date' : `${cap(numberWord(dates))} dates`} coming up${weekly ? ', and every week' : ''}`
+}
+
 /** "Tonight", "Tomorrow", "This Friday": how soon, while it's within the week. */
 function soon(e: EventContent, today: string) {
   const evening = !!e.start && e.start >= '17:00'
@@ -59,7 +67,7 @@ export function WhatsOn({ c }: { c: WhatsOnConfig }) {
               What’s on
             </h1>
             <p className="lede">{c.intro}</p>
-            <p className="wo__count sign">{list.length === 1 ? 'One date coming up' : `${cap(numberWord(list.length))} dates coming up`}</p>
+            <p className="wo__count sign">{count(list)}</p>
           </motion.header>
 
           <ol className="wo__list">
@@ -100,7 +108,7 @@ export function WhatsOn({ c }: { c: WhatsOnConfig }) {
                     <h2 className="display d-l wo-event__title">{e.title}</h2>
                     <p className="wo-event__when">
                       <time dateTime={w.iso}>
-                        {w.weekday} {w.day} {w.monthLong}
+                        {w.on(w.monthLong)}
                         {w.time ? `, ${w.time}` : ''}
                       </time>
                       {e.price && <span className="wo-event__price"> · {e.price}</span>}

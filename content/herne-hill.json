@@ -1923,6 +1923,17 @@
       "description": "Order brunch, tacos, coffee and cocktails from Archie’s Herne Hill online and collect from 319–321 Railton Road when it’s ready. Live menu, every option, pay securely."
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "taco-tuesday",
+      "title": "Taco Tuesday",
+      "date": "2026-12-15",
+      "start": "12:00",
+      "end": "16:00",
+      "repeat": "weekly",
+      "description": "Tacos for lunch, every Tuesday.",
+      "photo": "tacos-pickled-onion"
+    }
+  ],
   "announcement": null
 }
