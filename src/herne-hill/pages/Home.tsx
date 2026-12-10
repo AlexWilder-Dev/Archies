@@ -260,7 +260,8 @@ function Wall() {
               <p>“{site.press.quote}”</p>
             </blockquote>
             <figcaption>
-              {site.press.source}, {site.press.context}
+              {site.press.source}
+              {site.press.context && `, ${site.press.context}`}
             </figcaption>
           </motion.figure>
           <AnimatePresence mode="wait" initial={false}>

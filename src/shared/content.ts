@@ -109,7 +109,7 @@ export interface VenueContent {
     food: FoodOption[]
     spaces: SpaceContent[]
   }
-  press?: { quote: string; source: string; context: string }
+  press?: { quote: string; source: string; context?: string }
   market?: { name: string; day: DayName; hours: string }
   doings?: string[]
 }
