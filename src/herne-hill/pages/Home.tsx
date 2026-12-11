@@ -16,6 +16,7 @@ import { Events } from '../../shared/Events'
 import { CONTENT } from '../data/content'
 import { useMode, type Mode } from '../lib/mode'
 import { HERO } from '../data/hero'
+import { spot } from '../data/spots'
 import { useFlicker } from '../../shared/a11y'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -115,18 +116,33 @@ function rowPrice(r: Row) {
   return itemPrice(item)
 }
 
+/** a pinned print's photo, caption and crop, from its spot */
+const pin = (key: string, caption?: string) => {
+  const s = spot(key, caption)
+  return { name: s.name!, caption: s.caption, position: s.position }
+}
+
+// each board's photo, and its dishes' photos, are editable spots (data/spots.ts)
+const big = (key: string) => {
+  const s = spot(key)
+  return { photo: s.name!, caption: s.caption }
+}
+const row = (key: string) => {
+  const s = spot(key)
+  return s.name ? { photo: s.name, caption: s.caption } : {}
+}
+
 const BOARD: Record<Mode, { label: string; photo: PhotoName; caption: string; rows: Row[]; book: string; bookLabel: string; menu: string; menuLabel: string; note: string }> = {
   evening: {
     label: `Tonight · from ${DINNER_FROM}`,
-    photo: 'cocktail-tajin-pineapple',
-    caption: 'From the bar',
+    ...big('home_board_evening'),
     rows: [
-      { id: 'choclitos', name: 'Choclitos', photo: 'choclitos-corn-ribs', caption: 'Choclitos: fried corn ribs, Tajín, lime' },
-      { id: 'pork-belly-tacos', name: 'Pork belly tacos', photo: 'tacos-pickled-onion', caption: 'Tacos, from the lunch and dinner menu' },
-      { id: 'tuna-ceviche', name: 'Tuna ceviche' },
-      { id: 'pollo-a-la-brasa', name: 'Pollo a la brasa' },
-      { id: 'grilled-picanha', name: 'Picanha, 600g', size: '600g', photo: 'steak-over-flames', caption: 'From the grill' },
-      { id: 'picante', name: 'Picante', photo: 'cocktail-tajin-pineapple', caption: 'From the bar' },
+      { id: 'choclitos', name: 'Choclitos', ...row('home_board_evening_choclitos') },
+      { id: 'pork-belly-tacos', name: 'Pork belly tacos', ...row('home_board_evening_pork_belly_tacos') },
+      { id: 'tuna-ceviche', name: 'Tuna ceviche', ...row('home_board_evening_tuna_ceviche') },
+      { id: 'pollo-a-la-brasa', name: 'Pollo a la brasa', ...row('home_board_evening_pollo_a_la_brasa') },
+      { id: 'grilled-picanha', name: 'Picanha, 600g', size: '600g', ...row('home_board_evening_grilled_picanha') },
+      { id: 'picante', name: 'Picante', ...row('home_board_evening_picante') },
     ],
     book: '/book/?service=dinner',
     bookLabel: 'Book dinner',
@@ -136,15 +152,14 @@ const BOARD: Record<Mode, { label: string; photo: PhotoName; caption: string; ro
   },
   day: {
     label: `Brunch · from ${OPEN_FROM}${FIRST_TABLE_NOTE ? `, ${FIRST_TABLE_NOTE}` : ''}`,
-    photo: 'eggs-green-red-salsa',
-    caption: 'Eggs in green and red salsa, black beans, crumbled cheese',
+    ...big('home_board_day'),
     rows: [
-      { id: 'huevos-rancheros', name: 'Huevos rancheros', photo: 'eggs-green-red-salsa', caption: 'Eggs in green and red salsa, black beans, crumbled cheese' },
-      { id: 'breakfast-burrito', name: 'Breakfast burrito' },
-      { id: 'avocado-toast', name: 'Avocado toast' },
-      { id: 'breakfast-bun', name: 'Archie’s breakfast bun' },
-      { id: 'bloody-mary', name: 'Bloody Maria', photo: 'brunch-eggs-bloody-mary', caption: 'Eggs in the pan, and a Bloody Maria' },
-      { id: 'flat-white', name: 'Flat white' },
+      { id: 'huevos-rancheros', name: 'Huevos rancheros', ...row('home_board_day_huevos_rancheros') },
+      { id: 'breakfast-burrito', name: 'Breakfast burrito', ...row('home_board_day_breakfast_burrito') },
+      { id: 'avocado-toast', name: 'Avocado toast', ...row('home_board_day_avocado_toast') },
+      { id: 'breakfast-bun', name: 'Archie’s breakfast bun', ...row('home_board_day_breakfast_bun') },
+      { id: 'bloody-mary', name: 'Bloody Maria', ...row('home_board_day_bloody_mary') },
+      { id: 'flat-white', name: 'Flat white', ...row('home_board_day_flat_white') },
     ],
     book: '/book/?service=brunch',
     bookLabel: 'Book brunch',
@@ -245,11 +260,11 @@ function Wall() {
         </div>
 
         <div className="wall__board" ref={wall}>
-          <Pinned wall={wall} name="private-dining-room-mural" caption="Upstairs, the private dining room" r={-4} x="14%" y="0%" w="37%" z={2} />
-          <Pinned wall={wall} name="banquette-candlelight" caption="The banquette, after dark" r={4} x="55%" y="3%" w="30%" z={3} delay={0.08} />
-          <Pinned wall={wall} name="choclitos-corn-ribs" caption="Choclitos, fried corn ribs" r={-6} x="73%" y="49%" w="26%" z={5} ar="1 / 1.05" delay={0.16} />
-          <Pinned wall={wall} name="arched-roof-dining-room" caption="Downstairs, under the arched roof" r={2.5} x="37%" y="55%" w="33%" z={4} ar="4 / 4" delay={0.24} />
-          <Pinned wall={wall} name="fascia-awning" r={-2} x="1%" y="60%" w="33%" z={3} ar="16 / 10" position="50% 40%" delay={0.3} />
+          <Pinned wall={wall} {...pin('home_wall_1')} r={-4} x="14%" y="0%" w="37%" z={2} />
+          <Pinned wall={wall} {...pin('home_wall_2')} r={4} x="55%" y="3%" w="30%" z={3} delay={0.08} />
+          <Pinned wall={wall} {...pin('home_wall_3')} r={-6} x="73%" y="49%" w="26%" z={5} ar="1 / 1.05" delay={0.16} />
+          <Pinned wall={wall} {...pin('home_wall_4')} r={2.5} x="37%" y="55%" w="33%" z={4} ar="4 / 4" delay={0.24} />
+          <Pinned wall={wall} {...pin('home_wall_5')} r={-2} x="1%" y="60%" w="33%" z={3} ar="16 / 10" delay={0.3} />
           <motion.figure
             className="clipping"
             initial={{ opacity: 0, rotate: 9, y: -20 }}
@@ -292,7 +307,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 const WINDOWS = [
   { photo: SMALL.photo, title: SMALL.name.replace(/^The /, ''), meta: `${cap(seats(SMALL))} · ${hireDays(SMALL.id)}`, to: '/private-hire/', scrollTo: SMALL.id },
-  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
+  { photo: spot('home_arch_feasting').name!, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
   { photo: LARGE.photo, title: 'The whole building', meta: `${cap(seats(LARGE))}, with DJ and sound system`, to: '/private-hire/', scrollTo: LARGE.id },
 ]
 
@@ -397,7 +412,7 @@ function FindUs() {
             <p className="label findus__dome">A minute from the station</p>
             <WalkMap sunday={marketToday} />
           </div>
-          <Pinned name="shopfront-railton-road" caption="On the corner, at dusk" r={5} className="findus__pin" ar="4 / 5" sizes="(max-width: 900px) 40vw, 220px" />
+          <Pinned {...pin('home_findus')} r={5} className="findus__pin" ar="4 / 5" sizes="(max-width: 900px) 40vw, 220px" />
         </div>
       </div>
     </section>

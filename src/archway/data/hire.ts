@@ -1,5 +1,7 @@
 import { daysLabel, weekday } from '../../shared/content'
 import type { EnquiryConfig, HireSpace } from '../../shared/Enquiry'
+import type { PhotoName } from '../../shared/media'
+import { photoName } from '../../shared/spots'
 import { VENUE } from './content'
 
 const HIRE = VENUE.hire
@@ -11,7 +13,8 @@ export const ROOM: HireSpace = {
   where: s.where,
   capacity: s.capacity,
   availability: s.availability,
-  photo: s.photo,
+  // a photo that hasn't been made yet shows the dining room
+  photo: photoName(s.photo) ?? ('aw-dining-room-hanging-plants' as PhotoName),
   sittings: s.sittings.map((x) => ({ id: x.id, label: x.label, days: x.days.map(weekday), daysLabel: daysLabel(x.days, true) })),
   limits: { seated: s.seated, ...(s.standing ? { standing: s.standing } : {}) },
 }

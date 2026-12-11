@@ -23,8 +23,8 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **Newsletter:** confirm the Mailchimp list the current site uses is the one for both restaurants (the new site assumes so), and whether they want signups tagged by restaurant. Tags need their embed code from Mailchimp.
 - [ ] **Privacy page:** the company's legal name and registered address, and its ICO registration number if it has one. They go in the Studio under Main site settings → Company, and the page names the company once they're in. Archie's should read the page and approve it.
 - [ ] **Netlify:** create the account and connect this GitHub repository.
-- [ ] **Sanity (content editing):** create the account and invite whoever at Archie's will edit menus, hours and events. Setup steps are in the README.
-- [ ] **Archway cheesecake photo:** the chalkboard's cheesecake photo is the wrong cake. Find the right one (it looks a bit like a Jackson Pollock painting) and it goes in as `aw-basque-cheesecake`.
+- [ ] **Sanity (content editing):** at go-live, create the account and invite whoever at Archie's will edit menus, hours, events and photos. Setup steps are in docs/CMS.md. Set `SANITY_STUDIO_SITE_URL` to the real domain so the Studio's photo previews come from there.
+- [ ] **Archway cheesecake photo:** the chalkboard's cheesecake photo is the wrong cake. Once Sanity is set up, they can upload the right one themselves (Photos → Lunch board: Basque cheesecake).
 - [ ] **Storekit, Herne Hill:** set the brunch section's hours in Storekit. It's marked "always open", so brunch can be ordered in the evening. The order page greys out any section outside its Storekit hours, from the next build.
 - [ ] **Storekit, Archway:** the lunch section is called "LUNCH (FROM 12pm)" but its hours are 8am–3:15pm; and it's in a second Storekit menu that Storekit's ordering connection doesn't share, so lunch dishes never reach the site's order page. Move them into the main menu (with the right hours) to fix both.
 - [ ] **Storekit, Archway:** give the Spiced Blackberry & Apple French Toast an order code (PLU). Without one, Storekit only lets it be added on its own page, so the site's order page sends customers there for it.
@@ -87,7 +87,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 ## Done
 
 - [x] Three sites: main, Herne Hill, Archway. Every page is prerendered with search data.
-- [x] Content editable through Sanity (set up, waiting for an account).
+- [x] Content editable through Sanity (set up, waiting for an account), photos included: every photo on the sites can be uploaded or swapped, with its caption.
 - [x] Online ordering through Storekit at both restaurants, in the site's own design, with Storekit's dish photos.
 - [x] What's on pages at both restaurants, there only while something is coming up.
 - [x] The demo kept out of search (noindex); indexable automatically on the real domain.

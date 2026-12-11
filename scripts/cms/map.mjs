@@ -2,7 +2,99 @@
 // The seed script uses toDocs; the pull script uses fromDocs. The check
 // script proves the round trip loses nothing.
 
+import { readFileSync } from 'node:fs'
+
 export const SITES = ['herne-hill', 'archway', 'hub']
+
+/* ---- photos ------------------------------------------------------------
+   In the content files a photo is one of the site's own, by name, or one
+   uploaded in Sanity: { upload: its address on Sanity's image service, alt,
+   focus }. In Sanity it's a sitePhoto: { existing } or { upload: image, alt }.
+   Every photo on the sites sits in a named spot (src/shared/photo-spots.json);
+   the content keeps only the spots that differ from the spot's own photo,
+   caption and crop, while Sanity shows every spot with what's in it now. */
+
+export const SPOTS = JSON.parse(readFileSync(new URL('../../src/shared/photo-spots.json', import.meta.url), 'utf8'))
+
+/** the Sanity field holding a site's spots */
+export const spotsField = (site) => `photos_${site.replace(/-/g, '_')}`
+
+/** https://cdn.sanity.io/images/p/d/abc-2000x1500.jpg → image-abc-2000x1500-jpg */
+const assetRef = (url) => {
+  const m = /\/([0-9a-z]+)-(\d+x\d+)\.([a-z]+)(?:\?|$)/i.exec(url)
+  if (!m) throw new Error(`not a Sanity image address: ${url}`)
+  return `image-${m[1]}-${m[2]}-${m[3]}`
+}
+/** image-abc-2000x1500-jpg → https://cdn.sanity.io/images/p/d/abc-2000x1500.jpg */
+const assetUrl = (ref, cdn) => {
+  const m = /^image-([0-9a-z]+)-(\d+x\d+)-([a-z]+)$/i.exec(ref)
+  if (!m) throw new Error(`not a Sanity image: ${ref}`)
+  return `${cdn}${m[1]}-${m[2]}.${m[3]}`
+}
+const pct = (n) => `${Math.round(n * 1000) / 10}%`
+
+/** a content photo → a Sanity sitePhoto */
+function toPhoto(ref) {
+  if (!ref) return undefined
+  if (typeof ref === 'string') return { _type: 'sitePhoto', existing: ref }
+  const [x, y] = (ref.focus ?? '').split(' ').map((v) => parseFloat(v) / 100)
+  return {
+    _type: 'sitePhoto',
+    upload: { _type: 'image', asset: { _type: 'reference', _ref: assetRef(ref.upload) }, ...(ref.focus ? { hotspot: { _type: 'sanity.imageHotspot', x, y, width: 1, height: 1 } } : {}) },
+    alt: ref.alt,
+  }
+}
+/** a Sanity sitePhoto → a content photo (an upload wins over a chosen photo) */
+function fromPhoto(p, cdn) {
+  const ref = p?.upload?.asset?._ref
+  if (ref) {
+    const h = p.upload.hotspot
+    return { upload: assetUrl(ref, cdn), alt: p.alt ?? '', ...(h && typeof h.x === 'number' ? { focus: `${pct(h.x)} ${pct(h.y)}` } : {}) }
+  }
+  return p?.existing || undefined
+}
+
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
+
+/** every sitePhoto in a Sanity document → a content photo */
+function photosIn(v, cdn) {
+  if (Array.isArray(v)) return v.map((x) => photosIn(x, cdn))
+  if (v && typeof v === 'object') {
+    if (v._type === 'sitePhoto') return fromPhoto(v, cdn) ?? null
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, photosIn(x, cdn)]))
+  }
+  return v
+}
+
+/** a site's spots as Sanity shows them: every spot, with the content's changes */
+function toSpots(site, changes = {}) {
+  const out = {}
+  for (const d of SPOTS.filter((x) => x.site === site)) {
+    const c = changes[d.key] ?? {}
+    const photo = c.photo ?? d.photo
+    const caption = c.caption ?? d.caption
+    const position = c.position ?? d.position
+    out[d.key] = { ...(photo ? { photo: toPhoto(photo) } : {}), ...(caption ? { caption } : {}), ...(position ? { position } : {}) }
+  }
+  return out
+}
+/** …and back (photos already turned back into content photos): only what differs from each spot's own */
+function fromSpots(site, doc = {}) {
+  const out = {}
+  for (const d of SPOTS.filter((x) => x.site === site)) {
+    const v = doc[d.key] ?? {}
+    const photo = v.photo
+    const c = {}
+    if (photo && !same(photo, d.photo)) c.photo = photo
+    if ((v.caption ?? '') !== (d.caption ?? '')) c.caption = v.caption ?? ''
+    if (v.position && v.position !== d.position) c.position = v.position
+    if (Object.keys(c).length) out[d.key] = c
+  }
+  return out
+}
+
+/** The address uploaded photos come from: Sanity's image service for a project and dataset. */
+export const cdnFor = (projectId, dataset) => `https://cdn.sanity.io/images/${projectId}/${dataset}/`
 
 const slug = (s) => s.replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'home'
 
@@ -26,12 +118,13 @@ function venueDoc(site, c) {
       ...v.hire,
       food: keyed(v.hire.food, 'foodOption'),
       spaces: keyed(
-        v.hire.spaces.map((s) => ({ ...s, sittings: keyed(s.sittings, 'sitting'), details: keyed(s.details, 'fact', (_d, i) => `d${i}`) })),
+        v.hire.spaces.map((s) => ({ ...s, photo: toPhoto(s.photo), sittings: keyed(s.sittings, 'sitting'), details: keyed(s.details, 'fact', (_d, i) => `d${i}`) })),
         'hireSpace',
       ),
     },
     menuNotes: { serviceNote: c.menus?.serviceNote ?? '', dietKey: c.menus?.dietKey ?? '' },
     ...(c.announcement ? { announcement: { _type: 'announcement', ...c.announcement } } : {}),
+    [spotsField(site)]: toSpots(site, c.photos),
   }
 }
 
@@ -49,6 +142,7 @@ export function toDocs(content) {
         site,
         ...(c.announcement ? { announcement: { _type: 'announcement', ...c.announcement } } : {}),
         ...(c.company ? { company: c.company } : {}),
+        [spotsField(site)]: toSpots(site, c.photos),
       })
     ;(c.menus?.list ?? []).forEach((m, i) => docs.push({ _id: `menu-${site}-${m.id}`, _type: 'menu', site, order: i * 10, ...m, sections: keyed(m.sections.map(section), 'menuSection') }))
     ;(c.feasts ?? []).forEach((f, i) =>
@@ -64,7 +158,7 @@ export function toDocs(content) {
       }),
     )
     c.pages.forEach((p, i) => docs.push({ _id: `page-${site}-${slug(p.path)}`, _type: 'page', site, order: i * 10, ...p }))
-    c.events.forEach(({ id, ...e }) => docs.push({ _id: `event-${site}-${id}`, _type: 'event', site, ...e }))
+    c.events.forEach(({ id, ...e }) => docs.push({ _id: `event-${site}-${id}`, _type: 'event', site, ...e, ...(e.photo ? { photo: toPhoto(e.photo) } : {}) }))
   }
   return docs
 }
@@ -123,9 +217,10 @@ function ordered(o, keys) {
 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0)
 
-/** Sanity documents → { 'herne-hill': content, archway: content, hub: content } */
-export function fromDocs(raw) {
-  const docs = raw.filter((d) => !String(d._id).startsWith('drafts.') && !String(d._id).startsWith('versions.'))
+/** Sanity documents → { 'herne-hill': content, archway: content, hub: content }.
+    `cdn` is where uploaded photos are (cdnFor): their addresses go into the content. */
+export function fromDocs(raw, cdn = '') {
+  const docs = raw.filter((d) => !String(d._id).startsWith('drafts.') && !String(d._id).startsWith('versions.')).map((d) => photosIn(d, cdn))
   const out = {}
   for (const site of SITES) {
     const of = (type) => docs.filter((d) => d._type === type && d.site === site)
@@ -133,7 +228,7 @@ export function fromDocs(raw) {
     const settings = of('settings')[0]
     const c = {}
     if (venue) {
-      const { site: _s, order: _o, menuNotes, announcement: _a, ...v } = tidy(clean(venue))
+      const { site: _s, order: _o, menuNotes, announcement: _a, [spotsField(site)]: _p, ...v } = tidy(clean(venue))
       c.venue = ordered(
         {
           ...v,
@@ -178,6 +273,8 @@ export function fromDocs(raw) {
     c.announcement = ann && ann.text ? ordered(tidy(clean(ann)), ORDER.announcement) : null
     const company = settings?.company && tidy(clean(settings.company))
     if (company && Object.keys(company).length) c.company = ordered(company, ['name', 'number', 'address', 'ico'])
+    const photos = fromSpots(site, clean((venue ?? settings)?.[spotsField(site)] ?? {}))
+    if (Object.keys(photos).length) c.photos = photos
     if (venue || settings || c.pages.length) out[site] = c
   }
   return out

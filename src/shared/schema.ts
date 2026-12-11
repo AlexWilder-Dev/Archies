@@ -2,7 +2,8 @@
 // restaurant belonging to one group, with its hours, address and menus.
 
 import type { Menu } from './menu'
-import { media, src, type PhotoName } from './media'
+import { src } from './media'
+import { photoName, type PhotoRef } from './spots'
 import { ORIGIN, siteUrl, type SiteId } from './sites'
 import { DAY_NAMES, type WeekHours, type Weekday } from './time'
 
@@ -163,7 +164,7 @@ export interface EventInput {
   end?: string
   price?: string
   description: string
-  photo?: string
+  photo?: PhotoRef
   link?: string
   soldOut?: boolean
   repeat?: 'weekly'
@@ -201,7 +202,7 @@ export function eventSchema(site: SiteId, venue: { name: string; street: string;
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     // the event's own photo, or the restaurant's
-    image: [e.photo && e.photo in media ? ORIGIN + src(e.photo as PhotoName, 1440) : image],
+    image: [photoName(e.photo) ? ORIGIN + src(photoName(e.photo)!, 1440) : image],
     location: {
       '@type': 'Restaurant',
       '@id': restaurantId(site),

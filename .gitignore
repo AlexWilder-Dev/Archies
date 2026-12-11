@@ -9,3 +9,7 @@ dist-ssr
 # local settings and keys (Sanity Studio and any others)
 .env
 .env.*
+
+# photos uploaded in the CMS: each build makes their files (scripts/cms/uploads.mjs)
+public/media/up-*
+intake/uploads

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ALT, fillSizes, media, sources, src, srcSet, type PhotoName } from './media'
+import { uploadAlt } from './spots'
 
 interface Props {
   name: PhotoName
@@ -37,7 +38,7 @@ export function Photo({ name, sizes = '(max-width: 760px) 100vw, 50vw', classNam
           sizes={sizes}
           width={m.w}
           height={m.h}
-          alt={alt ?? ALT[name]}
+          alt={alt ?? (ALT as Record<string, string>)[name] ?? uploadAlt(name) ?? ''}
           loading={eager ? 'eager' : 'lazy'}
           // the photo that fills the first screen is fetched before anything else
           {...(priority ? { fetchpriority: 'high' } : {})}

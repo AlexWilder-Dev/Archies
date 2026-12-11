@@ -1,6 +1,7 @@
 import { WhatsOn as WhatsOnView, type WhatsOnConfig } from '../../shared/WhatsOn'
 import { CONTENT } from '../data/content'
 import { site } from '../data/site'
+import { spot } from '../data/spots'
 
 const CONFIG: WhatsOnConfig = {
   events: CONTENT.events,
@@ -10,7 +11,7 @@ const CONFIG: WhatsOnConfig = {
   ground: 'g-chalk',
   endGround: 'g-plaster',
   // the café after dark: for events without a photo of their own
-  photos: ['aw-taco-night-candles', 'aw-window-at-night', 'aw-bartender-shaking', 'aw-spritzes-on-the-bar', 'aw-espresso-martini-yellow'],
+  photos: [1, 2, 3, 4, 5].map((i) => spot(`whatson_${i}`).name!),
   hire: { to: '/private-hire/', title: 'Host your own', text: 'The whole café for a party, or a supper club of your own once we close.', label: 'Private hire' },
   follow: { href: site.instagram, title: 'Hear about the next one', text: 'Dates go up on Instagram first.', label: `Follow ${site.instagramHandle}` },
 }

@@ -18,6 +18,17 @@ import { itemPrice } from '../../shared/menu'
 import { Events } from '../../shared/Events'
 import { CONTENT, VENUE } from '../data/content'
 import { hireMailto, site } from '../data/site'
+import { spot } from '../data/spots'
+
+// the photos filling the first screen (an upright one for phones), from their spots
+const HERO = spot('home_hero')
+const HERO_PHONE = spot('home_hero_phone')
+
+/** a pinned print's photo, caption and crop, from its spot */
+const pin = (key: string, caption?: string) => {
+  const s = spot(key, caption)
+  return { name: s.name!, caption: s.caption, position: s.position }
+}
 
 const VENUE_AREA = VENUE.area
 
@@ -57,7 +68,7 @@ function Hero() {
     <section className="hero aw-hero" aria-labelledby="hero-title">
       <div className="hero__media">
         <motion.div className="hero__layer" initial={{ scale: 1.05 }} animate={{ scale: 1 }} transition={{ duration: 2.6, ease }}>
-          <Photo name="aw-shopfront-green-awning" tall="aw-shopfront-green-awning-tall" shape="none" eager fill position="50% 5%" />
+          <Photo name={HERO.name!} tall={HERO_PHONE.name} shape="none" eager fill position={HERO.position} />
         </motion.div>
       </div>
       <div className="hero__shade" aria-hidden="true" />
@@ -114,53 +125,60 @@ interface Row {
 
 type Board = 'morning' | 'lunch' | 'coffee'
 
+// each board's photo, and its dishes' photos, are editable spots (data/spots.ts)
+const big = (key: string) => {
+  const s = spot(key)
+  return { photo: s.name!, caption: s.caption }
+}
+const row = (key: string) => {
+  const s = spot(key)
+  return s.name ? { photo: s.name, caption: s.caption } : {}
+}
+
 const BOARDS: Record<Board, { tab: string; title: string; note: string; photo: PhotoName; caption: string; menu: string; rows: Row[] }> = {
   morning: {
     tab: 'Morning',
     title: `all day brunch, ${BREAKFAST_SERVED}`,
     note: 'Breakfast buns, breakfast plates, sides and a kids’ menu on the full menu.',
-    photo: 'aw-bar-chalkboards-plants',
-    caption: 'The counter, and the chalkboards',
+    ...big('home_board_morning'),
     menu: '/menu/breakfast/',
     rows: [
-      { id: 'turkish-eggs', name: 'turkish eggs' },
-      { id: 'huevos-rancheros', name: 'huevos rancheros', photo: 'aw-huevos-rancheros', caption: 'Huevos rancheros' },
-      { id: 'avocado-toast', name: 'avocado toast', photo: 'aw-avocado-toast', caption: 'Avocado toast' },
-      { id: 'french-toast', name: 'crumble french toast', photo: 'aw-french-toast-blackberry', caption: 'Blackberry crumble French toast' },
-      { id: 'champions', name: 'breakfast of champions' },
-      { id: 'bloody-mary', name: 'bloody mary', photo: 'aw-brunch-table-bloody-mary', caption: 'A Bloody Mary with brunch' },
+      { id: 'turkish-eggs', name: 'turkish eggs', ...row('home_board_morning_turkish_eggs') },
+      { id: 'huevos-rancheros', name: 'huevos rancheros', ...row('home_board_morning_huevos_rancheros') },
+      { id: 'avocado-toast', name: 'avocado toast', ...row('home_board_morning_avocado_toast') },
+      { id: 'french-toast', name: 'crumble french toast', ...row('home_board_morning_french_toast') },
+      { id: 'champions', name: 'breakfast of champions', ...row('home_board_morning_champions') },
+      { id: 'bloody-mary', name: 'bloody mary', ...row('home_board_morning_bloody_mary') },
     ],
   },
   lunch: {
     tab: 'Lunch',
     title: LUNCH_SERVED,
     note: 'Burritos, salads and sweets on the full lunch menu.',
-    photo: 'aw-burger-yellow-wall',
-    caption: 'Lunch, against the yellow wall',
+    ...big('home_board_lunch'),
     menu: '/menu/lunch/',
     rows: [
-      { id: 'smash-burger', name: 'cheese smash burger', photo: 'aw-burger-yellow-wall', caption: 'Lunch, against the yellow wall' },
-      { id: 'steak-club', name: 'steak club sandwich', photo: 'aw-steak-club-focaccia', caption: 'The steak club, in focaccia' },
-      { id: 'vietnamese-salad', name: 'vietnamese salad', photo: 'aw-salad-crispy-shallots', caption: 'A salad with crispy shallots' },
-      { id: 'halloumi-salad', name: 'hot honey halloumi' },
-      { id: 'cheesecake', name: 'basque cheesecake', photo: 'aw-basque-cheesecake', caption: 'Burnt Basque cheesecake' },
-      { id: 'aperol-spritz', name: 'aperol spritz', photo: 'aw-spritzes-on-the-bar', caption: 'Spritzes on the bar' },
+      { id: 'smash-burger', name: 'cheese smash burger', ...row('home_board_lunch_smash_burger') },
+      { id: 'steak-club', name: 'steak club sandwich', ...row('home_board_lunch_steak_club') },
+      { id: 'vietnamese-salad', name: 'vietnamese salad', ...row('home_board_lunch_vietnamese_salad') },
+      { id: 'halloumi-salad', name: 'hot honey halloumi', ...row('home_board_lunch_halloumi_salad') },
+      { id: 'cheesecake', name: 'basque cheesecake', ...row('home_board_lunch_cheesecake') },
+      { id: 'aperol-spritz', name: 'aperol spritz', ...row('home_board_lunch_aperol_spritz') },
     ],
   },
   coffee: {
     tab: 'Coffee',
     title: 'coffee, tea & juice',
     note: 'Iced coffees, Canton tea, smoothies and juices on the drinks menu.',
-    photo: 'aw-coffee-pastel-de-nata',
-    caption: 'A coffee and a pastel de nata',
+    ...big('home_board_coffee'),
     menu: '/menu/drinks/',
     rows: [
-      { id: 'double-espresso', name: 'double espresso' },
-      { id: 'latte', name: 'latte' },
-      { id: 'cappuccino', name: 'cappuccino' },
-      { id: 'matcha-latte', name: 'matcha latte', photo: 'aw-matcha-latte', caption: 'A matcha latte' },
-      { id: 'chai', name: 'chai | dirty chai' },
-      { id: 'clean-green', name: 'clean green juice', photo: 'aw-green-juice', caption: 'Clean green juice' },
+      { id: 'double-espresso', name: 'double espresso', ...row('home_board_coffee_double_espresso') },
+      { id: 'latte', name: 'latte', ...row('home_board_coffee_latte') },
+      { id: 'cappuccino', name: 'cappuccino', ...row('home_board_coffee_cappuccino') },
+      { id: 'matcha-latte', name: 'matcha latte', ...row('home_board_coffee_matcha_latte') },
+      { id: 'chai', name: 'chai | dirty chai', ...row('home_board_coffee_chai') },
+      { id: 'clean-green', name: 'clean green juice', ...row('home_board_coffee_clean_green') },
     ],
   },
 }
@@ -291,11 +309,11 @@ function Gallery() {
         </div>
 
         <div className="wall__board aw-gallery" ref={wall}>
-          <Pinned wall={wall} className="is-framed" name="aw-dining-room-hanging-plants" caption="The dining room" r={-1.5} x="4%" y="2%" w="58%" ar="3 / 2" z={2} sizes="(max-width: 900px) 90vw, 36vw" />
-          <Pinned wall={wall} className="is-framed" name="aw-pink-drink-green-sill" caption="Cocktails" r={2} x="68%" y="0%" w="28%" z={3} delay={0.08} />
-          <Pinned wall={wall} className="is-framed" name="aw-brunch-spread-table" caption="Brunch for the table" r={-2} x="2%" y="46%" w="30%" z={3} delay={0.16} />
-          <Pinned wall={wall} className="is-framed" name="aw-dog-plants-chalkboard" caption="Dog friendly" r={1.5} x="36%" y="44%" w="36%" ar="4 / 3" position="50% 70%" z={4} delay={0.24} />
-          <Pinned wall={wall} className="is-framed" name="aw-dog-tea-outside" caption="Outside, on Highgate Hill" r={-2.5} x="74%" y="42%" w="24%" z={5} delay={0.3} />
+          <Pinned wall={wall} className="is-framed" {...pin('home_wall_1')} r={-1.5} x="4%" y="2%" w="58%" ar="3 / 2" z={2} sizes="(max-width: 900px) 90vw, 36vw" />
+          <Pinned wall={wall} className="is-framed" {...pin('home_wall_2')} r={2} x="68%" y="0%" w="28%" z={3} delay={0.08} />
+          <Pinned wall={wall} className="is-framed" {...pin('home_wall_3')} r={-2} x="2%" y="46%" w="30%" z={3} delay={0.16} />
+          <Pinned wall={wall} className="is-framed" {...pin('home_wall_4')} r={1.5} x="36%" y="44%" w="36%" ar="4 / 3" z={4} delay={0.24} />
+          <Pinned wall={wall} className="is-framed" {...pin('home_wall_5')} r={-2.5} x="74%" y="42%" w="24%" z={5} delay={0.3} />
         </div>
       </div>
     </section>
@@ -305,9 +323,9 @@ function Gallery() {
 /* ---- supper clubs and private hire, in the arch ---------------------- */
 
 const WINDOWS = [
-  { photo: 'aw-toasting-dinner' as PhotoName, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', scrollTo: 'supper-clubs' },
-  { photo: 'aw-long-table-flowers' as PhotoName, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/', tall: true },
-  { photo: 'aw-spritzes-on-the-bar' as PhotoName, title: 'The cocktail bar', meta: 'A separate bar, a commercial kitchen and a music system', to: '/private-hire/' },
+  { photo: spot('home_arch_clubs').name!, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', scrollTo: 'supper-clubs' },
+  { photo: spot('home_arch_hire').name!, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/', tall: true },
+  { photo: spot('home_arch_bar').name!, title: 'The cocktail bar', meta: 'A separate bar, a commercial kitchen and a music system', to: '/private-hire/' },
 ]
 
 function AfterHours() {
@@ -407,7 +425,7 @@ function FindUs() {
             <p className="label findus__dome">Up the hill from the station</p>
             <HillMap />
           </div>
-          <Pinned name="aw-espresso-martini-yellow" caption="Cocktails, too" r={5} className="findus__pin is-framed" ar="4 / 5" sizes="(max-width: 900px) 40vw, 220px" />
+          <Pinned {...pin('home_findus')} r={5} className="findus__pin is-framed" ar="4 / 5" sizes="(max-width: 900px) 40vw, 220px" />
         </div>
       </div>
     </section>

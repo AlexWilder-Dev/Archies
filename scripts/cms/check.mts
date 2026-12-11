@@ -20,7 +20,9 @@ for (const s of SITES) content[s] = JSON.parse(await readFile(`content/${s}.json
 const canon = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, canon(x)])) : v
 const docs = toDocs(content)
-const back = fromDocs(docs)
+// uploaded photos keep their address on Sanity's image service: read back with the same one
+const firstUpload = JSON.stringify(content).match(/"upload":"([^"]*\/)[^"/]*"/)?.[1] ?? ''
+const back = fromDocs(docs, firstUpload)
 for (const s of SITES) {
   const a = JSON.stringify(canon(content[s]), null, 1).split('\n')
   const b = JSON.stringify(canon(back[s]), null, 1).split('\n')
@@ -38,6 +40,8 @@ if (existsSync('studio/node_modules/@sanity/types')) {
   const named = new Map(schemaTypes.map((t) => [t.name, t]))
   const fieldsOf = (t: Field): Field[] => t.fields ?? (named.get(t.type)?.fields ?? [])
   const check = (value: unknown, def: Field, path: string) => {
+    // an uploaded image's insides (asset, hotspot, crop) are Sanity's own
+    if (def.type === 'image') return
     if (Array.isArray(value)) {
       for (const [i, v] of value.entries()) {
         if (v && typeof v === 'object') {

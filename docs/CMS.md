@@ -13,15 +13,16 @@ For **each restaurant** (Herne Hill and Archway):
 | **Details, hours & private hire** | Name, address, phone, email, social links, gift card link, and the Mailchimp sign-up address for the newsletter box (from Mailchimp's embedded form; without it the box is hidden). Opening hours for each day (with a first-table time, e.g. 10am on Sundays), lunch and dinner times. Booking rules (party size, times between tables). Private hire spaces, capacities, times of day, details, occasions and food choices, and who enquiries go to. The service-charge note and dietary key. |
 | **Menus** | Every menu, section, dish, price, description, dietary mark (v, vg, gf, gf*) and add-on, in order. The home page boards and the dietary filters follow automatically. |
 | **Feasting menus** (Herne Hill) | Both feasting menus and their prices. The private hire enquiry's estimate uses the price per person. |
-| **Events** | Supper clubs, pop-ups and parties, each with an optional photo picked from the restaurant's own. Something on every week (like Taco Tuesday) is one event set to repeat weekly, optionally until a last date; it shows once, as "Every Tuesday", dated its next time. While there's one coming up, the restaurant has a What's on page, linked from the bar and footer, with each event as a poster. They also appear on the restaurant's home page (and Archway's private hire page) and on the main site, and are listed for Google's event search. Each one disappears after its date, and the What's on page goes with the last one. |
+| **Photos** (the *Photos* tab) | Every photo on the site, by page: the photos filling the first screen, the price boards and each dish on them, the pinned prints and their captions, the arches, the menu pages, private hire and What's on. Upload a new photo (with a line saying what it shows, for screen readers, and a focus point for cropping) or pick one already on the site, change the caption, publish, and the site shows it a minute or two later. |
+| **Events** | Supper clubs, pop-ups and parties, each with an optional photo: uploaded, or picked from the restaurant's own. Something on every week (like Taco Tuesday) is one event set to repeat weekly, optionally until a last date; it shows once, as "Every Tuesday", dated its next time. While there's one coming up, the restaurant has a What's on page, linked from the bar and footer, with each event as a poster. They also appear on the restaurant's home page (and Archway's private hire page) and on the main site, and are listed for Google's event search. Each one disappears after its date, and the What's on page goes with the last one. |
 | **Page titles & descriptions** | What Google and link previews show for each page. |
 | **Announcement** (under *Details → More*) | A strip along the top of every page, e.g. Christmas hours, with optional dates to show it from and until. |
 
-For the **main Archie's site**: its announcement, page titles, and the company that runs both restaurants (named on the privacy page).
+For the **main Archie's site**: its announcement, page titles, the company that runs both restaurants (named on the privacy page), and the two restaurants' photos on its front page.
 
 Everything that repeats a fact is worked out from these. Change Herne Hill's closing time and the hours table, the open-now line, the booking times, the evening look, the footer and Google's listing all follow. The same goes for prices and capacities.
 
-Photos and the design stay in the code. To add a new photo, put it in `intake/` and add it to `scripts/process-media.mjs` or `scripts/process-archway-media.mjs`. It can then be picked for a hire space in the Studio.
+The design stays in the code. Uploaded photos never load from Sanity: each build fetches them once and makes them into the site's own files, in the same sizes and formats as the site's other photos, so they're as quick and as sharp, and visitor traffic doesn't count against Sanity's free plan. A photo filling the screen looks best at least 2000 pixels wide.
 
 ## Setting it up
 
@@ -89,8 +90,11 @@ In [sanity.io/manage](https://www.sanity.io/manage), go to **Members → Invite*
 | Command | What it does |
 |---|---|
 | `npm run cms:pull` | Writes `content/*.json` from Sanity (needs `SANITY_PROJECT_ID`; does nothing without it). `npm run build` runs it first. |
-| `npm run cms:seed` | Writes `studio/seed/content.ndjson` from `content/*.json`, for `sanity dataset import`. |
+| `npm run cms:uploads` | Makes each photo uploaded in Sanity into the site's own files (`public/media/up-*`, not kept in git) and lists them in `src/shared/media-uploads.json`. `npm run build` runs it after `cms:pull`. A photo that can't be fetched leaves its spot with the photo it had. |
+| `npm run cms:seed` | Writes `studio/seed/content.ndjson` from `content/*.json`, for `sanity dataset import`, and the Studio's lists of photos and photo spots. |
 | `npm run cms:check` | Proves content → Sanity → content round-trips exactly, every field exists in the Studio's schemas, and values pass the Studio's rules. Runs in CI. |
 | `npm run studio` | Runs the Studio locally. |
 
 The mapping between the content files and Sanity documents is in `scripts/cms/map.mjs`, the schemas are in `studio/schemas/`, and the content types the sites use are in `src/shared/content.ts`.
+
+Every photo on the sites sits in a named spot, listed in `src/shared/photo-spots.json` with the photo, caption and crop it starts with; the pages ask `spot('home_wall_2')` for theirs (`src/shared/spots.ts`). A content file keeps only the spots that differ (`photos` in `content/*.json`), and Sanity shows every spot with what's in it now. To give a new part of a page an editable photo, add a spot there, use it in the page, and run `npm run cms:seed`. Set `SANITY_STUDIO_SITE_URL` to the site's address once it's on its own domain, so the Studio's previews of the site's own photos come from there.

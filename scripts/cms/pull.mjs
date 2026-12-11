@@ -8,7 +8,7 @@
 // SANITY_READ_TOKEN can also be set.
 
 import { readFile, writeFile } from 'node:fs/promises'
-import { SITES, fromDocs, problems } from './map.mjs'
+import { SITES, cdnFor, fromDocs, problems } from './map.mjs'
 
 const projectId = process.env.SANITY_PROJECT_ID
 const dataset = process.env.SANITY_DATASET || 'production'
@@ -44,7 +44,8 @@ if (!res.ok) {
   process.exit(1)
 }
 const { result } = await res.json()
-const content = fromDocs(result)
+// uploaded photos are named by their address on Sanity's image service (SANITY_CDN_URL only for testing)
+const content = fromDocs(result, process.env.SANITY_CDN_URL || cdnFor(projectId, dataset))
 
 // never publish a half-empty site: stop the build and say what's missing
 const issues = SITES.flatMap((s) => problems(s, content[s]))

@@ -113,7 +113,7 @@ export const hireSpace = defineType({
     text('capacity', 'Capacity, in words', 'e.g. Seats up to 20', true),
     text('availability', 'Availability, in words', 'e.g. Tuesday – Sunday, for brunch, lunch or dinner', true),
     text('blurb', 'Description', undefined, true, 3),
-    defineField({ name: 'photo', title: 'Photo', type: 'string', options: { list: PHOTOS }, validation: (r) => r.required() }),
+    defineField({ name: 'photo', title: 'Photo', type: 'sitePhoto', validation: (r) => r.required() }),
     defineField({ name: 'seated', title: 'Seated guests (most)', type: 'number', validation: (r) => r.required().integer().min(1) }),
     defineField({ name: 'standing', title: 'Standing guests (most)', description: 'Leave empty if it’s seated only', type: 'number', validation: (r) => r.integer().min(1) }),
     defineField({

@@ -1,5 +1,7 @@
 import { daysLabel, weekday, type SpaceContent } from '../../shared/content'
 import type { EnquiryConfig, HireMenuOption, HireSpace } from '../../shared/Enquiry'
+import type { PhotoName } from '../../shared/media'
+import { photoName } from '../../shared/spots'
 import { VENUE } from './content'
 import { FEASTS } from './menu'
 
@@ -20,7 +22,8 @@ export const SPACES: Space[] = HIRE.spaces.map((s) => ({
   availability: s.availability,
   blurb: s.blurb,
   details: s.details,
-  photo: s.photo,
+  // a photo that hasn't been made yet shows the room upstairs
+  photo: photoName(s.photo) ?? ('private-dining-room-mural' as PhotoName),
   sittings: s.sittings.map((x) => ({ id: x.id, label: x.label, days: x.days.map(weekday), daysLabel: daysLabel(x.days, true) })),
   limits: { seated: s.seated, ...(s.standing ? { standing: s.standing } : {}) },
 }))

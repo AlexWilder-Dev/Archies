@@ -8,6 +8,7 @@ import { site as hh } from '../herne-hill/data/site'
 import type { PhotoName } from '../shared/media'
 import type { SiteId } from '../shared/sites'
 import type { LondonNow, OpenStatus } from '../shared/time'
+import { spot } from './spots'
 
 export interface Venue {
   site: SiteId
@@ -15,8 +16,6 @@ export interface Venue {
   postcode: string
   name: string
   line: string
-  photo: PhotoName
-  position: string
   window: PhotoName
   address: string
   nearby: string
@@ -35,9 +34,7 @@ export const VENUES: Venue[] = [
     postcode: 'SE24',
     name: 'Archie’s Herne Hill',
     line: 'All-day Latin American dining and cocktails on Railton Road, overlooking Brockwell Park',
-    photo: 'shopfront-railton-road',
-    position: '50% 40%',
-    window: 'arched-room-busy',
+    window: spot('home_herne_hill').name!,
     address: hh.address.oneLine,
     nearby: hh.nearby,
     hours: HH_HOURS,
@@ -52,9 +49,7 @@ export const VENUES: Venue[] = [
     postcode: 'N19',
     name: 'Archie’s Archway',
     line: 'All-day brunch, coffee and cocktails on the corner of Highgate Hill',
-    photo: 'aw-shopfront-green-awning',
-    position: '50% 40%',
-    window: 'aw-dining-room-hanging-plants',
+    window: spot('home_archway').name!,
     address: aw.address.oneLine,
     nearby: aw.nearby,
     hours: AW_HOURS,

@@ -10,8 +10,17 @@ import { Events } from '../../shared/Events'
 import { CONTENT } from '../data/content'
 import { hireMailto, site } from '../data/site'
 import { jumpTo } from '../../shared/a11y'
+import { spot } from '../data/spots'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+/** a pinned print's photo, caption and crop, from its spot (data/spots.ts) */
+const pin = (key: string, caption?: string) => {
+  const s = spot(key, caption)
+  return { name: s.name!, caption: s.caption, position: s.position }
+}
+const ROOM_PHOTO = spot('hire_room')
+const CLUBS_PHOTO = spot('hire_clubs')
 
 export function PrivateHire() {
   // the supper club photo is shown whole for anyone who has asked for less motion
@@ -51,10 +60,10 @@ export function PrivateHire() {
           </motion.div>
 
           <div className="hire-hero__wall aw-gallery" ref={wall}>
-            <Pinned eager wall={wall} className="is-framed" name="aw-spritz-pour" caption="A round of spritzes" r={-1.5} x="2%" y="4%" w="60%" ar="3 / 2" z={2} sizes="(max-width: 900px) 80vw, 34vw" />
-            <Pinned wall={wall} className="is-framed" name="aw-long-table-flowers" caption="Set for a party" r={2.5} x="66%" y="0%" w="31%" z={3} delay={0.08} />
-            <Pinned wall={wall} className="is-framed" name="aw-bartender-shaking" caption="The cocktail bar" r={-2} x="6%" y="56%" w="26%" z={4} delay={0.16} />
-            <Pinned wall={wall} className="is-framed" name="aw-toasting-dinner" caption="Raising a glass" r={1.5} x="40%" y="58%" w="50%" ar="3 / 2" z={5} delay={0.24} />
+            <Pinned eager wall={wall} className="is-framed" {...pin('hire_wall_1')} r={-1.5} x="2%" y="4%" w="60%" ar="3 / 2" z={2} sizes="(max-width: 900px) 80vw, 34vw" />
+            <Pinned wall={wall} className="is-framed" {...pin('hire_wall_2')} r={2.5} x="66%" y="0%" w="31%" z={3} delay={0.08} />
+            <Pinned wall={wall} className="is-framed" {...pin('hire_wall_3')} r={-2} x="6%" y="56%" w="26%" z={4} delay={0.16} />
+            <Pinned wall={wall} className="is-framed" {...pin('hire_wall_4')} r={1.5} x="40%" y="58%" w="50%" ar="3 / 2" z={5} delay={0.24} />
           </div>
         </div>
       </section>
@@ -67,7 +76,7 @@ export function PrivateHire() {
             The whole restaurant
           </h2>
           <div className="aw-room__window arch">
-            <Photo name="aw-dining-room-hanging-plants" shape="none" sizes="(max-width: 900px) 90vw, 560px" />
+            <Photo name={ROOM_PHOTO.name!} position={ROOM_PHOTO.position} shape="none" sizes="(max-width: 900px) 90vw, 560px" />
           </div>
           <dl className="space__specs aw-room__specs">
             {[['Guests', `Up to ${SEATS}`] as [string, string], ...FACTS].map(([k, v]) => (
@@ -110,7 +119,7 @@ export function PrivateHire() {
             </div>
           </div>
           <motion.figure className="aw-clubs__photo arch" initial={{ clipPath: `inset(${still ? 0 : 12}% 0% 0% 0% round 999px 999px 0 0)` }} whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)' }} viewport={{ once: true }} transition={{ duration: 1.2, ease }}>
-            <Photo name="aw-taco-night-candles" shape="none" sizes="(max-width: 900px) 90vw, 40vw" />
+            <Photo name={CLUBS_PHOTO.name!} position={CLUBS_PHOTO.position} shape="none" sizes="(max-width: 900px) 90vw, 40vw" />
           </motion.figure>
         </div>
       </section>

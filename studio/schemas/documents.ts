@@ -1,5 +1,6 @@
 // The documents editors work with.
 import { defineArrayMember, defineField, defineType } from '@sanity/types'
+import { spotsFor } from './photos'
 import { DAYS, PHOTOS, key, order, site, strings, text, time } from './fields'
 
 const groups = [
@@ -8,6 +9,7 @@ const groups = [
   { name: 'booking', title: 'Booking' },
   { name: 'hire', title: 'Private hire' },
   { name: 'more', title: 'More' },
+  { name: 'photos', title: 'Photos' },
 ]
 
 export const venue = defineType({
@@ -140,6 +142,8 @@ export const venue = defineType({
       fields: [text('name', 'Name'), defineField({ name: 'day', title: 'Day', type: 'string', options: { list: DAYS } }), text('hours', 'Hours', 'e.g. 10am–4pm')],
     }),
     { ...strings('doings', 'Things people come in for', 'Optional, e.g. Drink coffee, Read a book'), group: 'more' },
+    spotsFor('herne-hill', 'photos_herne_hill', { group: 'photos', hidden: true }),
+    spotsFor('archway', 'photos_archway', { group: 'photos', hidden: true }),
   ],
   preview: { select: { title: 'name', subtitle: 'nearby' } },
 })
@@ -217,9 +221,8 @@ export const event = defineType({
     defineField({
       name: 'photo',
       title: 'Photo',
-      type: 'string',
-      description: 'Optional. One of the restaurant’s photos, for the event’s poster on the What’s on page. Without one, the page picks a photo of the room.',
-      options: { list: PHOTOS },
+      type: 'sitePhoto',
+      description: 'Optional. The event’s poster on the What’s on page: upload one, or pick one of the restaurant’s. Without one, the page picks a photo of the room.',
     }),
     defineField({ name: 'link', title: 'Booking link', type: 'url', description: 'Optional' }),
     text('linkText', 'Link text', 'Optional, e.g. Book tickets'),
@@ -271,6 +274,7 @@ export const settings = defineType({
         defineField({ name: 'ico', title: 'ICO registration number', description: 'Optional, e.g. ZA123456', type: 'string' }),
       ],
     }),
+    spotsFor('hub', 'photos_hub'),
   ],
   preview: { prepare: () => ({ title: 'Main site settings' }) },
 })

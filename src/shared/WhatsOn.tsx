@@ -3,7 +3,8 @@ import { Link, Navigate } from 'react-router-dom'
 import { useLive, useNow } from './clock'
 import { BUILD_DAY, numberWord, type EventContent } from './content'
 import { eventDate, useUpcoming } from './Events'
-import { media, type PhotoName } from './media'
+import type { PhotoName } from './media'
+import { photoName } from './spots'
 import { Photo } from './Photo'
 import { addDays, parseKey, DAY_NAMES } from './time'
 import './styles/whatson.css'
@@ -51,7 +52,7 @@ export function WhatsOn({ c }: { c: WhatsOnConfig }) {
   const now = useNow()
   const today = useLive() ? now.key : BUILD_DAY
   if (!list.length) return <Navigate to="/" replace />
-  const ownPhoto = (e: EventContent) => (e.photo && e.photo in media ? (e.photo as PhotoName) : undefined)
+  const ownPhoto = (e: EventContent) => photoName(e.photo)
   // the stand-in photos, leaving out any an event has chosen for itself
   const chosen = new Set(list.map(ownPhoto))
   const spares = c.photos.filter((p) => !chosen.has(p))

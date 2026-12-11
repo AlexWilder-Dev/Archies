@@ -1,6 +1,8 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useLive } from '../../shared/clock'
 import { MenuView, type Pin } from '../../shared/MenuView'
+import { hasSpot } from '../../shared/spots'
+import { spot } from '../data/spots'
 import { FEAST_PRICES } from '../data/facts'
 import { SERVICE } from '../data/hours'
 import { DIET_LINE, FEASTS, MENUS, SERVICE_NOTE } from '../data/menu'
@@ -10,36 +12,14 @@ import { useMode } from '../lib/mode'
 const SERVED: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.feasts ? `${m.served} · ${FEAST_PRICES}` : m.served]))
 
 /* prints pinned either side of the menu on wide screens */
-const PINS: Record<string, [Pin, Pin]> = {
-  brunch: [
-    { name: 'eggs-green-red-salsa', caption: 'Eggs, green and red salsa' },
-    { name: 'brunch-eggs-bloody-mary', caption: 'Eggs in the pan, and a Bloody Mary' },
-  ],
-  lunch: [
-    { name: 'choclitos-corn-ribs', caption: 'Choclitos, fried corn ribs' },
-    { name: 'tacos-pickled-onion', caption: 'Tacos, with pickled onion' },
-  ],
-  dinner: [
-    { name: 'steak-over-flames', caption: 'From the grill' },
-    { name: 'banquette-candlelight', caption: 'After dark' },
-  ],
-  feasting: [
-    { name: 'sharing-plates-spread', caption: 'For the middle of the table' },
-    { name: 'party-table-dahlias', caption: 'Set for a party' },
-  ],
-  drinks: [
-    { name: 'cocktail-tajin-pineapple', caption: 'From the bar' },
-    { name: 'banquette-candlelight', caption: 'After dark' },
-  ],
-  dessert: [
-    { name: 'arched-roof-dining-room', caption: 'Downstairs, under the arched roof' },
-    { name: 'banquette-candlelight', caption: 'After dark' },
-  ],
-  kids: [
-    { name: 'fascia-awning', caption: '319–321 Railton Rd' },
-    { name: 'eggs-green-red-salsa', caption: 'Morning' },
-  ],
+// the prints pinned either side of each menu are editable photo spots (data/spots.ts)
+const pinOf = (key: string): Pin => {
+  const p = spot(key)
+  return { name: p.name!, caption: p.caption }
 }
+const PINS: Record<string, [Pin, Pin]> = Object.fromEntries(
+  MENUS.filter((m) => hasSpot('herne-hill', `menu_${m.id}_left`)).map((m) => [m.id, [pinOf(`menu_${m.id}_left`), pinOf(`menu_${m.id}_right`)]]),
+)
 
 export function Menu() {
   const { tab } = useParams()

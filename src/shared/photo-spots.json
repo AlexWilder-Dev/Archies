@@ -1,0 +1,754 @@
+[
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_morning",
+  "label": "Morning photo, filling the first screen",
+  "photo": "brunch-table-burger-huevos",
+  "position": "50% 62%"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_evening",
+  "label": "Evening photo, filling the first screen",
+  "photo": "steak-over-flames",
+  "position": "50% 40%"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day",
+  "label": "Brunch board: the big photo",
+  "photo": "eggs-green-red-salsa",
+  "caption": "Eggs in green and red salsa, black beans, crumbled cheese"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day_huevos_rancheros",
+  "label": "Brunch board: Huevos rancheros, shown when pointed at",
+  "photo": "eggs-green-red-salsa",
+  "caption": "Eggs in green and red salsa, black beans, crumbled cheese"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day_breakfast_burrito",
+  "label": "Brunch board: Breakfast burrito, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day_avocado_toast",
+  "label": "Brunch board: Avocado toast, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day_breakfast_bun",
+  "label": "Brunch board: Archie’s breakfast bun, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day_bloody_mary",
+  "label": "Brunch board: Bloody Maria, shown when pointed at",
+  "photo": "brunch-eggs-bloody-mary",
+  "caption": "Eggs in the pan, and a Bloody Maria"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_day_flat_white",
+  "label": "Brunch board: Flat white, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening",
+  "label": "Evening board: the big photo",
+  "photo": "cocktail-tajin-pineapple",
+  "caption": "From the bar"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening_choclitos",
+  "label": "Evening board: Choclitos, shown when pointed at",
+  "photo": "choclitos-corn-ribs",
+  "caption": "Choclitos: fried corn ribs, Tajín, lime"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening_pork_belly_tacos",
+  "label": "Evening board: Pork belly tacos, shown when pointed at",
+  "photo": "tacos-pickled-onion",
+  "caption": "Tacos, from the lunch and dinner menu"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening_tuna_ceviche",
+  "label": "Evening board: Tuna ceviche, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening_pollo_a_la_brasa",
+  "label": "Evening board: Pollo a la brasa, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening_grilled_picanha",
+  "label": "Evening board: Picanha, shown when pointed at",
+  "photo": "steak-over-flames",
+  "caption": "From the grill"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_board_evening_picante",
+  "label": "Evening board: Picante, shown when pointed at",
+  "photo": "cocktail-tajin-pineapple",
+  "caption": "From the bar"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_wall_1",
+  "label": "The room: pinned photo 1",
+  "photo": "private-dining-room-mural",
+  "caption": "Upstairs, the private dining room"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_wall_2",
+  "label": "The room: pinned photo 2",
+  "photo": "banquette-candlelight",
+  "caption": "The banquette, after dark"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_wall_3",
+  "label": "The room: pinned photo 3",
+  "photo": "choclitos-corn-ribs",
+  "caption": "Choclitos, fried corn ribs"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_wall_4",
+  "label": "The room: pinned photo 4",
+  "photo": "arched-roof-dining-room",
+  "caption": "Downstairs, under the arched roof"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_wall_5",
+  "label": "The room: pinned photo 5",
+  "photo": "fascia-awning",
+  "caption": "",
+  "position": "50% 40%"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_arch_feasting",
+  "label": "Arches: Feasting menus",
+  "photo": "sharing-plates-spread"
+ },
+ {
+  "site": "herne-hill",
+  "page": "home",
+  "key": "home_findus",
+  "label": "Find us: the pinned photo",
+  "photo": "shopfront-railton-road",
+  "caption": "On the corner, at dusk"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_brunch_left",
+  "label": "Brunch menu: photo on the left",
+  "photo": "eggs-green-red-salsa",
+  "caption": "Eggs, green and red salsa"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_brunch_right",
+  "label": "Brunch menu: photo on the right",
+  "photo": "brunch-eggs-bloody-mary",
+  "caption": "Eggs in the pan, and a Bloody Mary"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_lunch_left",
+  "label": "Lunch menu: photo on the left",
+  "photo": "choclitos-corn-ribs",
+  "caption": "Choclitos, fried corn ribs"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_lunch_right",
+  "label": "Lunch menu: photo on the right",
+  "photo": "tacos-pickled-onion",
+  "caption": "Tacos, with pickled onion"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_dinner_left",
+  "label": "Dinner menu: photo on the left",
+  "photo": "steak-over-flames",
+  "caption": "From the grill"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_dinner_right",
+  "label": "Dinner menu: photo on the right",
+  "photo": "banquette-candlelight",
+  "caption": "After dark"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_feasting_left",
+  "label": "Feasting menu: photo on the left",
+  "photo": "sharing-plates-spread",
+  "caption": "For the middle of the table"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_feasting_right",
+  "label": "Feasting menu: photo on the right",
+  "photo": "party-table-dahlias",
+  "caption": "Set for a party"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_drinks_left",
+  "label": "Drinks menu: photo on the left",
+  "photo": "cocktail-tajin-pineapple",
+  "caption": "From the bar"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_drinks_right",
+  "label": "Drinks menu: photo on the right",
+  "photo": "banquette-candlelight",
+  "caption": "After dark"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_dessert_left",
+  "label": "Dessert menu: photo on the left",
+  "photo": "arched-roof-dining-room",
+  "caption": "Downstairs, under the arched roof"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_dessert_right",
+  "label": "Dessert menu: photo on the right",
+  "photo": "banquette-candlelight",
+  "caption": "After dark"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_kids_left",
+  "label": "Kids menu: photo on the left",
+  "photo": "fascia-awning",
+  "caption": "319–321 Railton Rd"
+ },
+ {
+  "site": "herne-hill",
+  "page": "menus",
+  "key": "menu_kids_right",
+  "label": "Kids menu: photo on the right",
+  "photo": "eggs-green-red-salsa",
+  "caption": "Morning"
+ },
+ {
+  "site": "herne-hill",
+  "page": "hire",
+  "key": "hire_wall_1",
+  "label": "Pinned photo 1",
+  "photo": "party-table-dahlias",
+  "caption": "Set for a party"
+ },
+ {
+  "site": "herne-hill",
+  "page": "hire",
+  "key": "hire_wall_2",
+  "label": "Pinned photo 2 (empty caption: “Upstairs, up to …” with the seats)",
+  "photo": "private-dining-room-mural",
+  "caption": null
+ },
+ {
+  "site": "herne-hill",
+  "page": "hire",
+  "key": "hire_wall_3",
+  "label": "Pinned photo 3",
+  "photo": "arched-roof-dining-room",
+  "caption": "Downstairs, under the arched roof"
+ },
+ {
+  "site": "herne-hill",
+  "page": "hire",
+  "key": "hire_wall_4",
+  "label": "Pinned photo 4 (empty caption: “Feasting,” with the prices)",
+  "photo": "feast-spread-overhead",
+  "caption": null
+ },
+ {
+  "site": "herne-hill",
+  "page": "whatson",
+  "key": "whatson_1",
+  "label": "Stand-in photo 1, for an event without a photo of its own",
+  "photo": "banquette-candlelight"
+ },
+ {
+  "site": "herne-hill",
+  "page": "whatson",
+  "key": "whatson_2",
+  "label": "Stand-in photo 2, for an event without a photo of its own",
+  "photo": "cocktail-tajin-pineapple"
+ },
+ {
+  "site": "herne-hill",
+  "page": "whatson",
+  "key": "whatson_3",
+  "label": "Stand-in photo 3, for an event without a photo of its own",
+  "photo": "party-table-dahlias"
+ },
+ {
+  "site": "herne-hill",
+  "page": "whatson",
+  "key": "whatson_4",
+  "label": "Stand-in photo 4, for an event without a photo of its own",
+  "photo": "sharing-plates-spread"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_hero",
+  "label": "Photo filling the first screen",
+  "photo": "aw-shopfront-green-awning",
+  "position": "50% 5%"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_hero_phone",
+  "label": "The same, on phones held upright (an upright version; leave empty to crop the one above)",
+  "photo": "aw-shopfront-green-awning-tall"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning",
+  "label": "Morning board: the big photo",
+  "photo": "aw-bar-chalkboards-plants",
+  "caption": "The counter, and the chalkboards"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning_turkish_eggs",
+  "label": "Morning board: Turkish eggs, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning_huevos_rancheros",
+  "label": "Morning board: Huevos rancheros, shown when pointed at",
+  "photo": "aw-huevos-rancheros",
+  "caption": "Huevos rancheros"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning_avocado_toast",
+  "label": "Morning board: Avocado toast, shown when pointed at",
+  "photo": "aw-avocado-toast",
+  "caption": "Avocado toast"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning_french_toast",
+  "label": "Morning board: Crumble French toast, shown when pointed at",
+  "photo": "aw-french-toast-blackberry",
+  "caption": "Blackberry crumble French toast"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning_champions",
+  "label": "Morning board: Breakfast of champions, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_morning_bloody_mary",
+  "label": "Morning board: Bloody Mary, shown when pointed at",
+  "photo": "aw-brunch-table-bloody-mary",
+  "caption": "A Bloody Mary with brunch"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch",
+  "label": "Lunch board: the big photo",
+  "photo": "aw-burger-yellow-wall",
+  "caption": "Lunch, against the yellow wall"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch_smash_burger",
+  "label": "Lunch board: Cheese smash burger, shown when pointed at",
+  "photo": "aw-burger-yellow-wall",
+  "caption": "Lunch, against the yellow wall"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch_steak_club",
+  "label": "Lunch board: Steak club sandwich, shown when pointed at",
+  "photo": "aw-steak-club-focaccia",
+  "caption": "The steak club, in focaccia"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch_vietnamese_salad",
+  "label": "Lunch board: Vietnamese salad, shown when pointed at",
+  "photo": "aw-salad-crispy-shallots",
+  "caption": "A salad with crispy shallots"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch_halloumi_salad",
+  "label": "Lunch board: Hot honey halloumi, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch_cheesecake",
+  "label": "Lunch board: Basque cheesecake, shown when pointed at",
+  "photo": "aw-basque-cheesecake",
+  "caption": "Burnt Basque cheesecake"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_lunch_aperol_spritz",
+  "label": "Lunch board: Aperol spritz, shown when pointed at",
+  "photo": "aw-spritzes-on-the-bar",
+  "caption": "Spritzes on the bar"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee",
+  "label": "Coffee board: the big photo",
+  "photo": "aw-coffee-pastel-de-nata",
+  "caption": "A coffee and a pastel de nata"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee_double_espresso",
+  "label": "Coffee board: Double espresso, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee_latte",
+  "label": "Coffee board: Latte, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee_cappuccino",
+  "label": "Coffee board: Cappuccino, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee_matcha_latte",
+  "label": "Coffee board: Matcha latte, shown when pointed at",
+  "photo": "aw-matcha-latte",
+  "caption": "A matcha latte"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee_chai",
+  "label": "Coffee board: Chai, shown when pointed at",
+  "photo": null,
+  "caption": ""
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_board_coffee_clean_green",
+  "label": "Coffee board: Clean green juice, shown when pointed at",
+  "photo": "aw-green-juice",
+  "caption": "Clean green juice"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_wall_1",
+  "label": "The gallery wall: photo 1",
+  "photo": "aw-dining-room-hanging-plants",
+  "caption": "The dining room"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_wall_2",
+  "label": "The gallery wall: photo 2",
+  "photo": "aw-pink-drink-green-sill",
+  "caption": "Cocktails"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_wall_3",
+  "label": "The gallery wall: photo 3",
+  "photo": "aw-brunch-spread-table",
+  "caption": "Brunch for the table"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_wall_4",
+  "label": "The gallery wall: photo 4",
+  "photo": "aw-dog-plants-chalkboard",
+  "caption": "Dog friendly",
+  "position": "50% 70%"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_wall_5",
+  "label": "The gallery wall: photo 5",
+  "photo": "aw-dog-tea-outside",
+  "caption": "Outside, on Highgate Hill"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_arch_clubs",
+  "label": "Arches: Supper clubs",
+  "photo": "aw-toasting-dinner"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_arch_hire",
+  "label": "Arches: Private hire",
+  "photo": "aw-long-table-flowers"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_arch_bar",
+  "label": "Arches: The cocktail bar",
+  "photo": "aw-spritzes-on-the-bar"
+ },
+ {
+  "site": "archway",
+  "page": "home",
+  "key": "home_findus",
+  "label": "Find us: the pinned photo",
+  "photo": "aw-espresso-martini-yellow",
+  "caption": "Cocktails, too"
+ },
+ {
+  "site": "archway",
+  "page": "menus",
+  "key": "menu_breakfast_left",
+  "label": "Breakfast menu: photo on the left",
+  "photo": "aw-huevos-rancheros",
+  "caption": "Huevos rancheros"
+ },
+ {
+  "site": "archway",
+  "page": "menus",
+  "key": "menu_breakfast_right",
+  "label": "Breakfast menu: photo on the right",
+  "photo": "aw-french-toast-blackberry",
+  "caption": "Crumble French toast"
+ },
+ {
+  "site": "archway",
+  "page": "menus",
+  "key": "menu_lunch_left",
+  "label": "Lunch menu: photo on the left",
+  "photo": "aw-burger-yellow-wall",
+  "caption": "Lunch"
+ },
+ {
+  "site": "archway",
+  "page": "menus",
+  "key": "menu_lunch_right",
+  "label": "Lunch menu: photo on the right",
+  "photo": "aw-steak-club-focaccia",
+  "caption": "The steak club"
+ },
+ {
+  "site": "archway",
+  "page": "menus",
+  "key": "menu_drinks_left",
+  "label": "Drinks menu: photo on the left",
+  "photo": "aw-spritzes-on-the-bar",
+  "caption": "Spritzes on the bar"
+ },
+ {
+  "site": "archway",
+  "page": "menus",
+  "key": "menu_drinks_right",
+  "label": "Drinks menu: photo on the right",
+  "photo": "aw-matcha-latte",
+  "caption": "A matcha latte"
+ },
+ {
+  "site": "archway",
+  "page": "hire",
+  "key": "hire_wall_1",
+  "label": "Pinned photo 1",
+  "photo": "aw-spritz-pour",
+  "caption": "A round of spritzes"
+ },
+ {
+  "site": "archway",
+  "page": "hire",
+  "key": "hire_wall_2",
+  "label": "Pinned photo 2",
+  "photo": "aw-long-table-flowers",
+  "caption": "Set for a party"
+ },
+ {
+  "site": "archway",
+  "page": "hire",
+  "key": "hire_wall_3",
+  "label": "Pinned photo 3",
+  "photo": "aw-bartender-shaking",
+  "caption": "The cocktail bar"
+ },
+ {
+  "site": "archway",
+  "page": "hire",
+  "key": "hire_wall_4",
+  "label": "Pinned photo 4",
+  "photo": "aw-toasting-dinner",
+  "caption": "Raising a glass"
+ },
+ {
+  "site": "archway",
+  "page": "hire",
+  "key": "hire_room",
+  "label": "The whole restaurant: its photo",
+  "photo": "aw-dining-room-hanging-plants"
+ },
+ {
+  "site": "archway",
+  "page": "hire",
+  "key": "hire_clubs",
+  "label": "Supper clubs: the photo in the arch",
+  "photo": "aw-taco-night-candles"
+ },
+ {
+  "site": "archway",
+  "page": "whatson",
+  "key": "whatson_1",
+  "label": "Stand-in photo 1, for an event without a photo of its own",
+  "photo": "aw-taco-night-candles"
+ },
+ {
+  "site": "archway",
+  "page": "whatson",
+  "key": "whatson_2",
+  "label": "Stand-in photo 2, for an event without a photo of its own",
+  "photo": "aw-window-at-night"
+ },
+ {
+  "site": "archway",
+  "page": "whatson",
+  "key": "whatson_3",
+  "label": "Stand-in photo 3, for an event without a photo of its own",
+  "photo": "aw-bartender-shaking"
+ },
+ {
+  "site": "archway",
+  "page": "whatson",
+  "key": "whatson_4",
+  "label": "Stand-in photo 4, for an event without a photo of its own",
+  "photo": "aw-spritzes-on-the-bar"
+ },
+ {
+  "site": "archway",
+  "page": "whatson",
+  "key": "whatson_5",
+  "label": "Stand-in photo 5, for an event without a photo of its own",
+  "photo": "aw-espresso-martini-yellow"
+ },
+ {
+  "site": "hub",
+  "page": "home",
+  "key": "home_herne_hill",
+  "label": "Herne Hill’s photo, in its arch",
+  "photo": "arched-room-busy"
+ },
+ {
+  "site": "hub",
+  "page": "home",
+  "key": "home_archway",
+  "label": "Archway’s photo, in its arch",
+  "photo": "aw-dining-room-hanging-plants"
+ }
+]

@@ -10,6 +10,7 @@ import { FEAST_FROM, FEAST_PRICES, LARGE, SMALL, seats } from '../data/facts'
 import { numberWord } from '../../shared/content'
 import { FeastCard } from '../../shared/MenuView'
 import { jumpTo, useFlicker } from '../../shared/a11y'
+import { spot } from '../data/spots'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -21,6 +22,12 @@ const specs = (s: (typeof SPACES)[number]): [string, string][] => [
   ['Guests', cap(seats(s))],
   ...s.details.slice(1).map((d): [string, string] => [d.label, d.value]),
 ]
+
+/** a pinned print's photo, caption and crop, from its spot (data/spots.ts) */
+const pin = (key: string, caption?: string) => {
+  const s = spot(key, caption)
+  return { name: s.name!, caption: s.caption, position: s.position }
+}
 
 export function PrivateHire() {
   const [preset, setPreset] = useState<{ id: SpaceId; n: number } | null>(null)
@@ -71,10 +78,10 @@ export function PrivateHire() {
           </motion.div>
 
           <div className="hire-hero__wall" ref={wall}>
-            <Pinned eager wall={wall} name="party-table-dahlias" caption="Set for a party" r={-3} x="2%" y="5%" w="50%" ar="6 / 5" z={2} sizes="(max-width: 900px) 70vw, 30vw" />
-            <Pinned wall={wall} name="private-dining-room-mural" caption={`Upstairs, up to ${SMALL.limits.seated}`} r={5} x="57%" y="0%" w="36%" z={3} delay={0.08} />
-            <Pinned wall={wall} name="arched-roof-dining-room" caption="Downstairs, under the arched roof" r={-2} x="9%" y="58%" w="35%" ar="4 / 3.4" z={4} delay={0.16} />
-            <Pinned wall={wall} name="feast-spread-overhead" caption={`Feasting, ${FEAST_PRICES}`} r={4} x="51%" y="56%" w="42%" ar="4 / 3" z={5} delay={0.24} />
+            <Pinned eager wall={wall} {...pin('hire_wall_1')} r={-3} x="2%" y="5%" w="50%" ar="6 / 5" z={2} sizes="(max-width: 900px) 70vw, 30vw" />
+            <Pinned wall={wall} {...pin('hire_wall_2', `Upstairs, up to ${SMALL.limits.seated}`)} r={5} x="57%" y="0%" w="36%" z={3} delay={0.08} />
+            <Pinned wall={wall} {...pin('hire_wall_3')} r={-2} x="9%" y="58%" w="35%" ar="4 / 3.4" z={4} delay={0.16} />
+            <Pinned wall={wall} {...pin('hire_wall_4', `Feasting, ${FEAST_PRICES}`)} r={4} x="51%" y="56%" w="42%" ar="4 / 3" z={5} delay={0.24} />
           </div>
         </div>
       </section>

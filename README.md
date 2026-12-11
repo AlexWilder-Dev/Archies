@@ -85,7 +85,7 @@ Tap the big ARCHIE'S sign at the top of the main page five times within a second
 
 Every fact on the sites (menus, prices, opening hours, contact details, private hire spaces and capacities, events, announcements, page titles) lives in `content/*.json`, and everything that repeats a fact is worked out from it.
 
-The sites are set up for **Sanity** as their CMS: a ready-made Studio is in `studio/`, the current content can be imported with one command, the build pulls published content from Sanity when a project is connected, and publishing triggers a rebuild. Until a project is connected, the sites build from `content/*.json` as they are. Set-up takes about twenty minutes: see [`docs/CMS.md`](docs/CMS.md).
+The sites are set up for **Sanity** as their CMS, photos included (every photo on the sites can be uploaded or swapped, with its caption): a ready-made Studio is in `studio/`, the current content can be imported with one command, the build pulls published content from Sanity when a project is connected, and publishing triggers a rebuild. Until a project is connected, the sites build from `content/*.json` as they are. Set-up takes about twenty minutes: see [`docs/CMS.md`](docs/CMS.md).
 
 ## Where things live
 

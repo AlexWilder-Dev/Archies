@@ -1,4 +1,6 @@
 import manifest from './media-manifest.json'
+// photos uploaded in the CMS, made by the build (scripts/cms/uploads.mjs)
+import uploads from './media-uploads.json'
 
 export type PhotoName = keyof typeof manifest
 
@@ -66,7 +68,7 @@ export const ALT: Record<PhotoName, string> = {
 }
 
 /** `xl`: the photo also comes 1920 and 2400px wide, for one that fills a big, sharp screen */
-export const media = manifest as Record<PhotoName, { w: number; h: number; tone: string; xl?: boolean }>
+export const media = { ...manifest, ...uploads } as Record<PhotoName, { w: number; h: number; tone: string; xl?: boolean }>
 
 const BASE: string = (import.meta.env ?? {}).BASE_URL || '/Archies/'
 

@@ -4,7 +4,7 @@
 
 import type { FeastMenu, Menu } from './menu'
 import type { PageMeta } from './page'
-import type { PhotoName } from './media'
+import type { PhotoRef, SpotValue } from './spots'
 import { addDays, parseKey, t, type DayHours, type Weekday, type WeekHours } from './time'
 
 export type DayName = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
@@ -44,7 +44,7 @@ export interface SpaceContent {
   capacity: string
   availability: string
   blurb: string
-  photo: PhotoName
+  photo: PhotoRef
   seated: number
   standing?: number
   sittings: { id: string; label: string; days: DayName[] }[]
@@ -70,8 +70,8 @@ export interface EventContent {
   end?: string
   price?: string
   description: string
-  /** one of the site's photographs (media-manifest.json); the What's on page has its own otherwise */
-  photo?: string
+  /** one of the site's photographs, or one uploaded in the CMS; the What's on page has its own otherwise */
+  photo?: PhotoRef
   link?: string
   linkText?: string
   soldOut?: boolean
@@ -123,6 +123,8 @@ export interface SiteContent {
   announcement?: Announcement | null
   /** the main site only: the company that runs both restaurants, for the privacy page */
   company?: { name?: string; number?: string; address?: string; ico?: string }
+  /** photos (and captions) put in the site's photo spots, where they differ from the spot's own (photo-spots.json) */
+  photos?: Record<string, SpotValue>
 }
 
 /* ---- helpers the sites use to turn content into working values ----- */
