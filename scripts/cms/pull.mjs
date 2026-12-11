@@ -54,11 +54,20 @@ if (issues.length) {
   process.exit(1)
 }
 
+/** `next` with its keys in the order `prev` has them (Sanity returns its own order), so a pull only shows real changes */
+function like(next, prev) {
+  if (Array.isArray(next)) return next.map((x, i) => like(x, Array.isArray(prev) ? prev[i] : undefined))
+  if (!next || typeof next !== 'object') return next
+  const keys = prev && typeof prev === 'object' && !Array.isArray(prev) ? Object.keys(prev).filter((k) => k in next) : []
+  for (const k of Object.keys(next)) if (!keys.includes(k)) keys.push(k)
+  return Object.fromEntries(keys.map((k) => [k, like(next[k], prev?.[k])]))
+}
+
 let changed = 0
 for (const s of SITES) {
   const file = `content/${s}.json`
-  const next = JSON.stringify(content[s], null, 2) + '\n'
   const before = await readFile(file, 'utf8').catch(() => '')
+  const next = JSON.stringify(like(content[s], before ? JSON.parse(before) : undefined), null, 2) + '\n'
   if (before !== next) {
     await writeFile(file, next)
     changed++

@@ -35,14 +35,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Pulls the published content from Sanity first when SANITY_PROJECT_ID is
-      # set (Settings → Secrets and variables → Actions); otherwise builds from
-      # content/*.json. If Sanity's content is incomplete the build stops and
+      # Pulls the published content from Sanity first (the Archie's project,
+      # unless a SANITY_PROJECT_ID variable says otherwise), then makes any
+      # uploaded photos. If Sanity's content is incomplete the build stops and
       # the live sites stay as they were.
       - run: npm run build
         env:
-          SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
-          SANITY_DATASET: ${{ vars.SANITY_DATASET }}
+          SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID || '8hjai48g' }}
+          SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
           SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
       - run: npm run cms:check
       - uses: actions/upload-pages-artifact@v3

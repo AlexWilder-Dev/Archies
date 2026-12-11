@@ -26,6 +26,8 @@ The design stays in the code. Uploaded photos never load from Sanity: each build
 
 ## Setting it up
 
+**Already done.** The project is **Archie's** (ID `8hjai48g`, dataset `production`, public). The current content is in it, the Studio is at https://archies.sanity.studio, and the builds read from it (`.github/workflows/deploy.yml` and `netlify.toml` name the project). Still to do: invite the team (step 5), and connect publishing to rebuilds (step 4) once the sites are on their host. The steps below are for setting it up again from scratch.
+
 You'll need: a Sanity account (free), and admin access to this GitHub repository.
 
 ### 1. Create the Sanity project
@@ -48,11 +50,11 @@ npm run deploy       # puts the Studio online at https://archies.sanity.studio
 
 ### 3. Tell the build where the content is
 
-In GitHub, go to the repository's **Settings → Secrets and variables → Actions → Variables** and add:
+The build uses project `8hjai48g` unless told otherwise. For a different project, go to the repository's **Settings → Secrets and variables → Actions → Variables** in GitHub and add:
 
 | Name | Value |
 |---|---|
-| `SANITY_PROJECT_ID` | your project ID |
+| `SANITY_PROJECT_ID` | the project ID |
 | `SANITY_DATASET` | `production` |
 
 If you chose a **private** dataset, also create a read token in Sanity (**API → Tokens**, Viewer) and add it under **Secrets** as `SANITY_READ_TOKEN`.

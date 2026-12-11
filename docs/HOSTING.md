@@ -16,8 +16,8 @@ Without `SITE_INDEX=true` every page says `noindex`, which is what previews and 
 The build refuses to run on Vercel or Netlify without `SITE_URL`, so a page can't go out
 pointing search engines at the demo.
 
-For Sanity, also set `SANITY_PROJECT_ID`, `SANITY_DATASET` and, if the dataset is private,
-`SANITY_READ_TOKEN` (see [CMS.md](CMS.md)).
+For Sanity, the build needs `SANITY_PROJECT_ID` (`8hjai48g`) and `SANITY_DATASET` (`production`).
+`netlify.toml` sets both; on Vercel add them for all environments (see [CMS.md](CMS.md)).
 
 ## Order of the move
 

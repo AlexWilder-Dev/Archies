@@ -11,4 +11,4 @@ npm run import   # load the sites' current content into Sanity
 npm run deploy   # https://archies.sanity.studio
 ```
 
-The project ID comes from `SANITY_STUDIO_PROJECT_ID` (put it in `studio/.env`).
+The project is `8hjai48g`. To use another, set `SANITY_STUDIO_PROJECT_ID` in `studio/.env`.

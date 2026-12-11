@@ -4,8 +4,8 @@ import { structureTool } from 'sanity/structure'
 import { SINGLETONS, schemaTypes } from './schemas'
 import { structure } from './structure'
 
-// Set these once the Sanity project exists (see docs/CMS.md)
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'replace-me'
+// Archie's Sanity project (see docs/CMS.md)
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || '8hjai48g'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 
 const SITES = { 'herne-hill': 'Herne Hill', archway: 'Archway', hub: 'Main site' } as const

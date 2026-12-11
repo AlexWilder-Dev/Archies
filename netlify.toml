@@ -8,6 +8,9 @@
 [build.environment]
   NODE_VERSION = "22"
   SITE_URL = "https://archieslondon.co.uk/"
+  # the content comes from Archie's Sanity project (docs/CMS.md)
+  SANITY_PROJECT_ID = "8hjai48g"
+  SANITY_DATASET = "production"
 
 # only the live site is listed in search; previews of changes stay out
 [context.production.environment]
