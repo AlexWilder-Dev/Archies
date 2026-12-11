@@ -3,7 +3,7 @@ import type { Mode } from '../lib/mode'
 
 /** The home page photograph and line for each time of day. */
 export const HERO: Record<Mode, { photo: PhotoName; position: string; line: string }> = {
-  day: { photo: 'brunch-eggs-bloody-mary', position: '50% 58%', line: 'Brunch, lunch and coffee, every day' },
+  day: { photo: 'sharing-plates-spread', position: '50% 50%', line: 'Brunch, lunch and coffee, every day' },
   evening: { photo: 'steak-over-flames', position: '50% 40%', line: 'Dinner from the grill, cocktails at the bar' },
 }
 

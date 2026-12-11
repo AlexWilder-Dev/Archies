@@ -25,14 +25,14 @@ const FASCIA = '#3B4229' // shopfront paintwork, darkened for contrast
 // source file → descriptive name, and options (see lib/photos.mjs)
 const photos = [
   ['p01.jpg', 'shopfront-railton-road'],
-  // the two that fill the first screen, morning and evening
   ['p02.jpg', 'brunch-eggs-bloody-mary', { xl: true }],
   ['p03.jpg', 'banquette-candlelight'],
   ['p04.jpg', 'fried-calamari-charred-lemon'],
   ['p05-enlarged.jpg', 'cocktail-tajin-pineapple', { xl: true }],
   ['p06.jpg', 'choclitos-corn-ribs'],
   ['p07.jpg', 'tacos-pickled-onion'],
-  ['p08.jpg', 'sharing-plates-spread'],
+  // the two that fill the first screen, by day and in the evening
+  ['p08-enlarged.jpg', 'sharing-plates-spread', { xl: true }],
   ['p09-enlarged.jpg', 'steak-over-flames', { xl: true }],
   ['p10.jpg', 'eggs-green-red-salsa'],
   // crop to the flowers and glassware; the printed menu card carries guests' names
@@ -41,11 +41,12 @@ const photos = [
   ['hire3.jpg', 'arched-roof-dining-room'],
   ['ot.jpg', 'fascia-awning'],
 ]
-// The restaurant's largest files of the steak and the Picante cocktail (1280px
-// wide, from their Herne Hill photography folder: IG_GRID 070 and Picante)
-// are too small to stay sharp across a big screen, so p09-enlarged and
-// p05-enlarged are those files enlarged 2×. If full-size originals come, put
-// them in as p09.jpg and p05.jpg and point these at them.
+// The restaurant's largest files of the sharing plates, the steak and the Picante
+// cocktail (1280px wide; the last two from their Herne Hill photography folder,
+// IG_GRID 070 and Picante) are too small to stay sharp across a big screen, so
+// p08-enlarged, p09-enlarged and p05-enlarged are those files enlarged 2×. If
+// full-size originals come, put them in as p08.jpg, p09.jpg and p05.jpg and point
+// these at them.
 
 const MANIFEST = 'src/shared/media-manifest.json'
 // keep the other sites' photos already in the shared manifest

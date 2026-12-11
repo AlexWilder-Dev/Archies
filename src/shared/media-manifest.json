@@ -37,9 +37,10 @@
     "tone": "rgb(56,56,40)"
   },
   "sharing-plates-spread": {
-    "w": 1280,
-    "h": 960,
-    "tone": "rgb(104,88,56)"
+    "w": 2560,
+    "h": 1920,
+    "tone": "rgb(232,232,232)",
+    "xl": true
   },
   "steak-over-flames": {
     "w": 2560,

@@ -292,7 +292,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 const WINDOWS = [
   { photo: SMALL.photo, title: SMALL.name.replace(/^The /, ''), meta: `${cap(seats(SMALL))} · ${hireDays(SMALL.id)}`, to: '/private-hire/', scrollTo: SMALL.id },
-  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
+  { photo: 'party-table-dahlias' as PhotoName, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
   { photo: LARGE.photo, title: 'The whole building', meta: `${cap(seats(LARGE))}, with DJ and sound system`, to: '/private-hire/', scrollTo: LARGE.id },
 ]
 
