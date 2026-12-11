@@ -31,6 +31,7 @@ export const site = {
   giftCards: VENUE.links.giftCards,
   orders: VENUE.links.orders ?? '',
   newsletter: VENUE.links.newsletter,
+  bookings: VENUE.links.bookings,
   maps: VENUE.links.maps,
   // their own words, from the home page
   doings: VENUE.doings ?? [],

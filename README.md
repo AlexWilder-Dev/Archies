@@ -8,7 +8,7 @@ Speculative demo sites for **Archie's**, two neighbourhood restaurants in London
 | **Archie's Herne Hill** | `/Archies/herne-hill/` | All-day Latin American restaurant and cocktail bar, 319–321 Railton Road, SE24. |
 | **Archie's Archway** | `/Archies/archway/` | All-day brunch, coffee and cocktails, and an event space, 36 Highgate Hill, N19. |
 
-These are front-end demos: full visual design and interactions, with the content ready to be edited in Sanity (see below). The booking, private-hire enquiry and newsletter forms only show their success states. Online ordering at both restaurants is real: see [Ordering for pickup](#ordering-for-pickup).
+These are front-end demos: full visual design and interactions, with the content ready to be edited in Sanity (see below). Booking is real: each restaurant's Book a table page shows its SevenRooms booking page, so bookings go straight into SevenRooms (`src/shared/BookEmbed.tsx`; our own booking form, `src/shared/BookView.tsx`, is kept for when SevenRooms' API is connected). The newsletter signs people up to their Mailchimp list, and online ordering at both restaurants is real: see [Ordering for pickup](#ordering-for-pickup). The private-hire enquiry form only shows its success state, with the email to send.
 
 ## One group, three sites, one domain
 

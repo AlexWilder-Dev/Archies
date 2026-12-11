@@ -90,7 +90,7 @@ export interface VenueContent {
   nearby: string
   phone?: string
   email: string
-  links: { instagram: string; instagramHandle: string; facebook: string; giftCards: string; maps: string; orders?: string; newsletter?: string }
+  links: { instagram: string; instagramHandle: string; facebook: string; giftCards: string; maps: string; orders?: string; newsletter?: string; bookings?: string }
   hours: {
     days: OpeningDay[]
     note?: string

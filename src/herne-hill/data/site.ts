@@ -26,6 +26,7 @@ export const site = {
   facebook: VENUE.links.facebook,
   giftCards: VENUE.links.giftCards,
   newsletter: VENUE.links.newsletter,
+  bookings: VENUE.links.bookings,
   orders: VENUE.links.orders ?? '',
   maps: VENUE.links.maps,
   press: VENUE.press!,

@@ -49,6 +49,12 @@ export const venue = defineType({
           description: 'Optional. In Mailchimp: Audience, Signup forms, Embedded form; copy the address in the form’s action, ending …list-manage.com/subscribe/post?u=…&id=…. Without it, the sign-up box is hidden.',
           type: 'url',
         }),
+        defineField({
+          name: 'bookings',
+          title: 'Booking page (SevenRooms)',
+          description: 'Optional. The restaurant’s SevenRooms booking page, e.g. https://www.sevenrooms.com/explore/archieshernehill/reservations/create/search/. The Book a table page shows it.',
+          type: 'url',
+        }),
       ],
     }),
 

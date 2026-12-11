@@ -17,7 +17,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **Herne Hill:** confirm it's only the old website going and the restaurant is staying.
 - [ ] **To decide: keep the old Herne Hill address?** Keep paying for archieshernehill.co.uk (about £15 a year) so it forwards to the new Herne Hill page. Google already knows the old address, so Herne Hill keeps its place in search instead of starting again. Wix can still be cancelled either way.
 - [ ] **SevenRooms:** ask the account manager for API access for both venues. They issue a client ID and secret for the venue group. Ask what it costs and how long it takes.
-- [ ] **SevenRooms:** does Herne Hill have its own SevenRooms venue? Its current site takes bookings through Wix's own "book online" page. If it has one, get its booking page link.
+- [ ] **SevenRooms look:** the booking form on each Book a table page is SevenRooms' own, so its colours, logo and header picture are set in SevenRooms. Archway's still shows an older "Café, Bar & Bistro" header picture: worth updating there.
 - [ ] **Domain:** who holds the login for archieslondon.co.uk (where it was bought, and the DNS settings)?
 - [ ] **Domain:** where is archieslondon.co.uk's email hosted (Google Workspace, Microsoft 365, the web host)? hello@ and josh@ must keep working through the switch.
 - [ ] **Newsletter:** confirm the Mailchimp list the current site uses is the one for both restaurants (the new site assumes so), and whether they want signups tagged by restaurant. Tags need their embed code from Mailchimp.
@@ -45,10 +45,8 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
   - `/contact/` → the main site's contact details
   - `/iframe-test/` → `/`
   - (`/careers/` already matches.)
-- [ ] **Booking:** waiting on SevenRooms.
-  - With API access: live tables and times in the site's own design, through a small server function that keeps the SevenRooms credentials off the page.
-  - Without: the site's booking page hands guests to SevenRooms' own page, carrying over date, time and party size where SevenRooms accepts them.
-  - Either way, the "This is a demo" note goes.
+- [x] **Booking:** each Book a table page shows that restaurant's SevenRooms booking page (`links.bookings` in its content), so bookings are real and go straight into SevenRooms.
+  - [ ] With API access later: live tables and times in the site's own design (`src/shared/BookView.tsx`), through a small server function that keeps the SevenRooms credentials off the page.
 - [ ] **Hire enquiry form:** each enquiry is emailed to Josh through Netlify's form handling, with spam filtering. The email link stays as a backup. Herne Hill and Archway each have the form.
 - [x] **Newsletter:** the sign-up box on every footer adds people to the Mailchimp list the current site uses (the address is `links.newsletter` in each restaurant's content). It's live on the demo too, so a test signup there lands in their real list.
 - [x] **Privacy policy page:** `/privacy/` on the main site, linked from every footer and from the newsletter box. It covers the newsletter, bookings, orders, gift cards and emails, and says the site sets no cookies or trackers. Keep it in step if that changes (for example, adding analytics).

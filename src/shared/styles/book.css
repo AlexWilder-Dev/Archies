@@ -360,6 +360,41 @@
   color: var(--soft);
 }
 
+/* SevenRooms' booking page, shown inside ours */
+.book-embed {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.55);
+}
+.book-embed__frame {
+  display: block;
+  width: 100%;
+  height: clamp(760px, 88vh, 1040px);
+  border: 0;
+}
+.book-embed__note {
+  margin: 14px 0 0;
+  color: var(--soft);
+}
+.ticket .findus__rows--hours {
+  width: 100%;
+  margin: 6px 0 0;
+  text-align: left;
+}
+.ticket > .small {
+  margin: 16px 0 12px;
+  color: var(--soft);
+}
+@media (max-width: 700px) {
+  .book-embed {
+    border-radius: 16px;
+  }
+  .book-embed__frame {
+    height: 1080px;
+  }
+}
+
 /* confirmation */
 .confirm {
   padding-top: 28px;
