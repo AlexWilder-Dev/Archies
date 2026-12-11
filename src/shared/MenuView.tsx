@@ -271,13 +271,16 @@ function price(i: MenuItem) {
   return (i.prices ?? []).filter((p) => p.price).map((p) => (p.label ? `${p.label} – ${p.price}` : p.price)).join(' | ')
 }
 
-/* Whole sections go to whichever column is shorter, so no section splits. */
+/* Whole sections go to whichever column is shorter, so no section splits; a section
+   without a heading of its own (bottled beers after draught) stays under the one before. */
 function balance(sections: MenuSection[]) {
   const cols: { s: MenuSection; i: number }[][] = [[], []]
   const h = [0, 0]
+  let last = 0
   sections.forEach((s, i) => {
     const w = 3 + s.items.reduce((n, it) => n + (it.desc ? 2 : 1) + (it.extras ? 0.6 : 0), 0)
-    const c = h[0] <= h[1] ? 0 : 1
+    const c = !s.title && i > 0 ? last : h[0] <= h[1] ? 0 : 1
+    last = c
     cols[c].push({ s, i })
     h[c] += w
   })

@@ -260,12 +260,14 @@
 }
 .menu-arch--drinks .msec__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 16px;
   margin-bottom: 12px;
 }
 .menu-arch--drinks .msec__title {
-  flex: 1;
+  /* never squeezed: a long introduction goes underneath instead */
+  flex: 1 0 auto;
   font-family: var(--font-text);
   font-size: 19px;
   letter-spacing: 0;
