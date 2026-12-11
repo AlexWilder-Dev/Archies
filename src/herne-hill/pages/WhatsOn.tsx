@@ -10,7 +10,7 @@ const CONFIG: Omit<WhatsOnConfig, 'ground'> = {
   endGround: 'g-wall',
   // the room by candlelight, a drink, a party table: for events without a photo of their own
   photos: ['banquette-candlelight', 'cocktail-tajin-pineapple', 'party-table-dahlias', 'sharing-plates-spread'],
-  hire: { to: '/private-hire/', title: 'A party of your own', text: 'Birthdays, weddings and work dos, in the mural room upstairs or across the whole building.', label: 'Private hire' },
+  hire: { to: '/private-hire/', title: 'A party of your own', text: 'Birthdays, weddings and work dos, in the private dining room upstairs or across the whole building.', label: 'Private hire' },
   follow: { href: site.instagram, title: 'Hear about the next one', text: 'New dates go up on Instagram.', label: `Follow ${site.instagramHandle}` },
 }
 

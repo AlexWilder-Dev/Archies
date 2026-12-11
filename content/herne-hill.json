@@ -187,7 +187,7 @@
           "where": "The whole building",
           "capacity": "35 seated · 100 standing",
           "availability": "Day hire Tuesday – Friday · evening hire Tuesday – Sunday",
-          "blurb": "Both floors, all yours: the open kitchen and bar under the arched roof, the mural room upstairs, the DJ setup and sound system, and the snug breakout bar.",
+          "blurb": "Both floors, all yours: the open kitchen and bar under the arched roof, the private dining room upstairs, the DJ setup and sound system, and the snug breakout bar.",
           "photo": "arched-roof-dining-room",
           "seated": 35,
           "standing": 100,
@@ -1930,7 +1930,7 @@
       "repeat": "weekly",
       "price": "All tacos £2.50",
       "description": "Every taco on the menu is £2.50, every Tuesday.",
-      "photo": "tacos-pickled-onion"
+      "photo": "fish-tacos-lime"
     }
   ],
   "announcement": null

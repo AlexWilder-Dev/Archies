@@ -230,7 +230,7 @@ function Wall() {
           <h2 id="wall-title" className="display d-l">
             All-day Latin American dining and cocktails
           </h2>
-          <p className="lede">Two floors on Railton Road: the open kitchen and bar under the arched roof downstairs, and the mural room upstairs, looking over Brockwell Park.</p>
+          <p className="lede">Two floors on Railton Road: the open kitchen and bar under the arched roof downstairs, and the private dining room upstairs, looking over Brockwell Park.</p>
           <p className="wall__walkin">
             <strong>Walk-ins welcome</strong> in the lounge and at the outside tables. Booking is recommended at weekends. Dogs and families welcome.
           </p>
@@ -245,7 +245,7 @@ function Wall() {
         </div>
 
         <div className="wall__board" ref={wall}>
-          <Pinned wall={wall} name="private-dining-room-mural" caption="Upstairs, the mural room" r={-4} x="14%" y="0%" w="37%" z={2} />
+          <Pinned wall={wall} name="private-dining-room-mural" caption="Upstairs, the private dining room" r={-4} x="14%" y="0%" w="37%" z={2} />
           <Pinned wall={wall} name="banquette-candlelight" caption="The banquette, after dark" r={4} x="55%" y="3%" w="30%" z={3} delay={0.08} />
           <Pinned wall={wall} name="choclitos-corn-ribs" caption="Choclitos, fried corn ribs" r={-6} x="73%" y="49%" w="26%" z={5} ar="1 / 1.05" delay={0.16} />
           <Pinned wall={wall} name="arched-roof-dining-room" caption="Downstairs, under the arched roof" r={2.5} x="37%" y="55%" w="33%" z={4} ar="4 / 4" delay={0.24} />
@@ -292,7 +292,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 const WINDOWS = [
   { photo: SMALL.photo, title: SMALL.name.replace(/^The /, ''), meta: `${cap(seats(SMALL))} · ${hireDays(SMALL.id)}`, to: '/private-hire/', scrollTo: SMALL.id },
-  { photo: 'party-table-dahlias' as PhotoName, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
+  { photo: 'sharing-plates-spread' as PhotoName, title: 'Feasting menus', meta: `${FEAST_PRICES}, for private hire`, to: '/menu/feasting/', tall: true },
   { photo: LARGE.photo, title: 'The whole building', meta: `${cap(seats(LARGE))}, with DJ and sound system`, to: '/private-hire/', scrollTo: LARGE.id },
 ]
 

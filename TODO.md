@@ -28,6 +28,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **Storekit, Herne Hill:** set the brunch section's hours in Storekit. It's marked "always open", so brunch can be ordered in the evening. The order page greys out any section outside its Storekit hours, from the next build.
 - [ ] **Storekit, Archway:** the lunch section is called "LUNCH (FROM 12pm)" but its hours are 8am–3:15pm; and it's in a second Storekit menu that Storekit's ordering connection doesn't share, so lunch dishes never reach the site's order page. Move them into the main menu (with the right hours) to fix both.
 - [ ] **Storekit, Archway:** give the Spiced Blackberry & Apple French Toast an order code (PLU). Without one, Storekit only lets it be added on its own page, so the site's order page sends customers there for it.
+- [ ] **Storekit, Herne Hill:** add pickup times in Storekit (the restaurant is looking at this, 11 December). Once Storekit offers them, the order page asks for a day and time as Archway's does.
 - [ ] **Content sign-off:** someone at Archie's checks hours, menus and prices, hire details, email addresses and photos against how things really are now.
 
 ## 2. Building (Dev)

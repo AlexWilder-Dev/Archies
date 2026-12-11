@@ -62,6 +62,12 @@ const photos = [
   ['drive-matcha-latte.jpg', 'aw-matcha-latte'],
   ['drive-green-juice.jpg', 'aw-green-juice'],
   ['drive-ig-grid-21.jpg', 'aw-brunch-spread-table'],
+  // from the restaurant's email of 11 December 2026: the dog, and the private hire prints
+  ['email-2-dog-plants.jpg', 'aw-dog-plants-chalkboard'],
+  ['email-5-spritz-pour.jpg', 'aw-spritz-pour'],
+  // cropped to the table: the menu card at the front names another company's event
+  ['email-6-long-table.jpg', 'aw-long-table-flowers', { crop: { left: 0, top: 0, width: 960, height: 1000 } }],
+  ['email-7-toasting.jpg', 'aw-toasting-dinner'],
 ]
 
 const manifest = JSON.parse(await readFile(MANIFEST, 'utf8'))

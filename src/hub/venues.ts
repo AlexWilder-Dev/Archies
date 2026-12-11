@@ -37,7 +37,7 @@ export const VENUES: Venue[] = [
     line: 'All-day Latin American dining and cocktails on Railton Road, overlooking Brockwell Park',
     photo: 'shopfront-railton-road',
     position: '50% 40%',
-    window: 'arched-roof-dining-room',
+    window: 'arched-room-busy',
     address: hh.address.oneLine,
     nearby: hh.nearby,
     hours: HH_HOURS,

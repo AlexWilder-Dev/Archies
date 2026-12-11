@@ -272,7 +272,7 @@ function Gallery() {
           <h2 id="wall-title" className="display d-l">
             All-day brunch, coffee and cocktails
           </h2>
-          <p className="lede">A neighbourhood restaurant with yellow columns outside and, inside, hanging plants, a gallery wall and a cocktail bar.</p>
+          <p className="lede">Your friendly neighbourhood café and local hangout for all-day brunch, speciality coffee and good company.</p>
           <ul className="aw-doings">
             {site.doings.map((d, i) => (
               <motion.li key={d} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease }}>
@@ -292,9 +292,9 @@ function Gallery() {
 
         <div className="wall__board aw-gallery" ref={wall}>
           <Pinned wall={wall} className="is-framed" name="aw-dining-room-hanging-plants" caption="The dining room" r={-1.5} x="4%" y="2%" w="58%" ar="3 / 2" z={2} sizes="(max-width: 900px) 90vw, 36vw" />
-          <Pinned wall={wall} className="is-framed" name="aw-pink-drink-green-sill" caption="By the window" r={2} x="68%" y="0%" w="28%" z={3} delay={0.08} />
+          <Pinned wall={wall} className="is-framed" name="aw-pink-drink-green-sill" caption="Cocktails" r={2} x="68%" y="0%" w="28%" z={3} delay={0.08} />
           <Pinned wall={wall} className="is-framed" name="aw-brunch-spread-table" caption="Brunch for the table" r={-2} x="2%" y="46%" w="30%" z={3} delay={0.16} />
-          <Pinned wall={wall} className="is-framed" name="aw-dog-on-the-sofa" caption="On the sofa" r={1.5} x="36%" y="44%" w="36%" ar="4 / 3" z={4} delay={0.24} />
+          <Pinned wall={wall} className="is-framed" name="aw-dog-plants-chalkboard" caption="Dog friendly" r={1.5} x="36%" y="44%" w="36%" ar="4 / 3" position="50% 70%" z={4} delay={0.24} />
           <Pinned wall={wall} className="is-framed" name="aw-dog-tea-outside" caption="Outside, on Highgate Hill" r={-2.5} x="74%" y="42%" w="24%" z={5} delay={0.3} />
         </div>
       </div>
@@ -305,8 +305,8 @@ function Gallery() {
 /* ---- supper clubs and private hire, in the arch ---------------------- */
 
 const WINDOWS = [
-  { photo: 'aw-taco-night-candles' as PhotoName, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', scrollTo: 'supper-clubs' },
-  { photo: 'aw-window-at-night' as PhotoName, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/', tall: true },
+  { photo: 'aw-toasting-dinner' as PhotoName, title: 'Supper clubs', meta: 'Levantine feasts, an Italian trattoria, MariArchie’s Latin American nights', to: '/private-hire/', scrollTo: 'supper-clubs' },
+  { photo: 'aw-long-table-flowers' as PhotoName, title: 'Private hire', meta: `The whole restaurant, ${ROOM.availability}: ${SEATS}`, to: '/private-hire/', tall: true },
   { photo: 'aw-spritzes-on-the-bar' as PhotoName, title: 'The cocktail bar', meta: 'A separate bar, a commercial kitchen and a music system', to: '/private-hire/' },
 ]
 

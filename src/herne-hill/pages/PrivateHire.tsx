@@ -40,7 +40,7 @@ export function PrivateHire() {
             <h1 id="hire-title" className="display d-xl">
               Parties at Archie’s
             </h1>
-            <p className="lede">Birthdays, weddings and work dos, in the mural room upstairs or across the whole building, with set feasting menus from {FEAST_FROM}.</p>
+            <p className="lede">Birthdays, weddings and work dos, in the private dining room upstairs or across the whole building, with set feasting menus from {FEAST_FROM}.</p>
             <dl className="hire-facts">
               <div>
                 <dt>{SMALL.name.replace(/^The /, '')}</dt>
@@ -74,7 +74,7 @@ export function PrivateHire() {
             <Pinned eager wall={wall} name="party-table-dahlias" caption="Set for a party" r={-3} x="2%" y="5%" w="50%" ar="6 / 5" z={2} sizes="(max-width: 900px) 70vw, 30vw" />
             <Pinned wall={wall} name="private-dining-room-mural" caption={`Upstairs, up to ${SMALL.limits.seated}`} r={5} x="57%" y="0%" w="36%" z={3} delay={0.08} />
             <Pinned wall={wall} name="arched-roof-dining-room" caption="Downstairs, under the arched roof" r={-2} x="9%" y="58%" w="35%" ar="4 / 3.4" z={4} delay={0.16} />
-            <Pinned wall={wall} name="sharing-plates-spread" caption={`Feasting, ${FEAST_PRICES}`} r={4} x="51%" y="56%" w="42%" ar="4 / 3" z={5} delay={0.24} />
+            <Pinned wall={wall} name="feast-spread-overhead" caption={`Feasting, ${FEAST_PRICES}`} r={4} x="51%" y="56%" w="42%" ar="4 / 3" z={5} delay={0.24} />
           </div>
         </div>
       </section>

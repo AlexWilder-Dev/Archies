@@ -278,7 +278,7 @@ export function capacityText(seated: number, standing?: number) {
 export function usualStatus(v: VenueContent) {
   const open = v.hours.days.filter((d) => !d.closed)
   const earliest = open.map((d) => d.open).sort()[0] ?? '09:00'
-  // when the other days open later: "from 8:30am, 9am at weekends"
+  // when the other days open later: "from 8am, 9am at weekends"
   const later = open.filter((d) => d.open !== earliest)
   const laterTimes = [...new Set(later.map((d) => d.open))]
   const weekend = later.length === 2 && later.every((d) => d.day === 'saturday' || d.day === 'sunday')

@@ -26,27 +26,27 @@
       "days": [
         {
           "day": "monday",
-          "open": "08:30",
+          "open": "08:00",
           "close": "16:00"
         },
         {
           "day": "tuesday",
-          "open": "08:30",
+          "open": "08:00",
           "close": "16:00"
         },
         {
           "day": "wednesday",
-          "open": "08:30",
+          "open": "08:00",
           "close": "16:00"
         },
         {
           "day": "thursday",
-          "open": "08:30",
+          "open": "08:00",
           "close": "16:00"
         },
         {
           "day": "friday",
-          "open": "08:30",
+          "open": "08:00",
           "close": "16:00"
         },
         {
@@ -970,7 +970,7 @@
     {
       "path": "/",
       "title": "Archie’s Archway · All-day brunch, coffee and cocktails",
-      "description": "A neighbourhood restaurant and event space at 36 Highgate Hill, a few minutes from Archway station. All-day brunch, coffee and cocktails, seven days a week."
+      "description": "Your friendly neighbourhood café and local hangout for all-day brunch, speciality coffee and good company, at 36 Highgate Hill, N19."
     },
     {
       "path": "/menu/",
@@ -1005,7 +1005,7 @@
     {
       "path": "/book/",
       "title": "Book a table · Archie's Archway",
-      "description": "Book breakfast, brunch or lunch at Archie’s Archway, 36 Highgate Hill. Open from 8:30am on weekdays and 9am at weekends."
+      "description": "Book breakfast, brunch or lunch at Archie’s Archway, 36 Highgate Hill. Open from 8am on weekdays and 9am at weekends."
     },
     {
       "path": "/order/",

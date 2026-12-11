@@ -25,14 +25,14 @@ const FASCIA = '#3B4229' // shopfront paintwork, darkened for contrast
 // source file → descriptive name, and options (see lib/photos.mjs)
 const photos = [
   ['p01.jpg', 'shopfront-railton-road'],
+  // the two that fill the first screen, morning and evening
   ['p02.jpg', 'brunch-eggs-bloody-mary', { xl: true }],
   ['p03.jpg', 'banquette-candlelight'],
   ['p04.jpg', 'fried-calamari-charred-lemon'],
   ['p05-enlarged.jpg', 'cocktail-tajin-pineapple', { xl: true }],
   ['p06.jpg', 'choclitos-corn-ribs'],
   ['p07.jpg', 'tacos-pickled-onion'],
-  // the two that fill the first screen, by day and in the evening
-  ['p08-enlarged.jpg', 'sharing-plates-spread', { xl: true }],
+  ['p08.jpg', 'sharing-plates-spread'],
   ['p09-enlarged.jpg', 'steak-over-flames', { xl: true }],
   ['p10.jpg', 'eggs-green-red-salsa'],
   // crop to the flowers and glassware; the printed menu card carries guests' names
@@ -40,13 +40,18 @@ const photos = [
   ['hire2.jpg', 'private-dining-room-mural'],
   ['hire3.jpg', 'arched-roof-dining-room'],
   ['ot.jpg', 'fascia-awning'],
+  // from the restaurant's email of 11 December 2026
+  ['email-1-arched-room-busy.png', 'arched-room-busy'],
+  // the morning photo that fills the first screen; their file is 960px wide, enlarged 2×
+  ['email-3-brunch-table-enlarged.jpg', 'brunch-table-burger-huevos', { xl: true }],
+  ['email-4-fish-tacos.jpg', 'fish-tacos-lime'],
+  ['email-8-feast-spread.jpg', 'feast-spread-overhead'],
 ]
-// The restaurant's largest files of the sharing plates, the steak and the Picante
-// cocktail (1280px wide; the last two from their Herne Hill photography folder,
-// IG_GRID 070 and Picante) are too small to stay sharp across a big screen, so
-// p08-enlarged, p09-enlarged and p05-enlarged are those files enlarged 2×. If
-// full-size originals come, put them in as p08.jpg, p09.jpg and p05.jpg and point
-// these at them.
+// The restaurant's largest files of the steak and the Picante cocktail (1280px
+// wide, from their Herne Hill photography folder: IG_GRID 070 and Picante)
+// are too small to stay sharp across a big screen, so p09-enlarged and
+// p05-enlarged are those files enlarged 2×. If full-size originals come, put
+// them in as p09.jpg and p05.jpg and point these at them.
 
 const MANIFEST = 'src/shared/media-manifest.json'
 // keep the other sites' photos already in the shared manifest

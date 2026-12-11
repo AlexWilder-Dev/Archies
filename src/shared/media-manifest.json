@@ -37,10 +37,9 @@
     "tone": "rgb(56,56,40)"
   },
   "sharing-plates-spread": {
-    "w": 2560,
-    "h": 1920,
-    "tone": "rgb(232,232,232)",
-    "xl": true
+    "w": 1280,
+    "h": 960,
+    "tone": "rgb(104,88,56)"
   },
   "steak-over-flames": {
     "w": 2560,
@@ -264,5 +263,46 @@
     "h": 3840,
     "tone": "rgb(24,24,8)",
     "xl": true
+  },
+  "aw-dog-plants-chalkboard": {
+    "w": 960,
+    "h": 962,
+    "tone": "rgb(56,56,40)"
+  },
+  "aw-spritz-pour": {
+    "w": 1280,
+    "h": 853,
+    "tone": "rgb(24,24,8)"
+  },
+  "aw-long-table-flowers": {
+    "w": 960,
+    "h": 1000,
+    "tone": "rgb(104,88,56)"
+  },
+  "aw-toasting-dinner": {
+    "w": 1179,
+    "h": 799,
+    "tone": "rgb(24,8,8)"
+  },
+  "arched-room-busy": {
+    "w": 1280,
+    "h": 720,
+    "tone": "rgb(152,40,8)"
+  },
+  "brunch-table-burger-huevos": {
+    "w": 1920,
+    "h": 2400,
+    "tone": "rgb(248,232,104)",
+    "xl": true
+  },
+  "fish-tacos-lime": {
+    "w": 960,
+    "h": 1200,
+    "tone": "rgb(184,168,104)"
+  },
+  "feast-spread-overhead": {
+    "w": 960,
+    "h": 1200,
+    "tone": "rgb(56,40,8)"
   }
 }

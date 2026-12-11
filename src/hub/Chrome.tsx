@@ -15,7 +15,8 @@ export function Header() {
     <SiteHeader
       brand={<Logo className="top__logo" />}
       brandLabel="Archie’s"
-      nav={[{ to: '/', label: 'Private hire', hint: 'Three rooms, two neighbourhoods', scrollTo: 'hire' }]}
+      // private hire lives on each restaurant's own Private hire page
+      nav={[]}
       cross={[
         { href: sitePath('herne-hill'), label: 'Herne Hill', hint: 'Latin American dining and cocktails, SE24' },
         { href: sitePath('archway'), label: 'Archway', hint: 'All-day brunch, coffee and cocktails, N19' },
@@ -153,9 +154,10 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <Link to="/" state={{ scrollTo: 'hire' }}>
-                  Private hire
-                </Link>
+                <a href={sitePath('herne-hill', 'private-hire/')}>Private hire in Herne Hill</a>
+              </li>
+              <li>
+                <a href={sitePath('archway', 'private-hire/')}>Private hire in Archway</a>
               </li>
               <li>
                 <Link to="/careers/">Careers</Link>

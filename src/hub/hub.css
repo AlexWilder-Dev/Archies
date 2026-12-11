@@ -216,57 +216,6 @@
   gap: 12px 22px;
 }
 
-/* ---- which one ----------------------------------------------------- */
-.choose {
-  padding-block: clamp(80px, 9vw, 140px);
-}
-.choose__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(40px, 6vw, 100px);
-  align-items: start;
-}
-.choose__head {
-  position: sticky;
-  top: calc(var(--top-shown) + 40px);
-  transition: top 420ms var(--ease);
-}
-.choose__head .display {
-  margin-bottom: 22px;
-}
-.choose__rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-}
-.choose__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 8px 28px;
-  padding: 20px 0 18px;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-.choose__what {
-  font-size: clamp(20px, 1.9vw, 28px);
-  letter-spacing: 0.05em;
-  line-height: 1.25;
-  transition: color 300ms var(--ease);
-}
-.choose__where {
-  white-space: nowrap;
-}
-.choose__row--herne-hill .choose__where,
-.choose__row--herne-hill:hover .choose__what {
-  color: var(--orange);
-}
-.choose__row--archway .choose__where,
-.choose__row--archway:hover .choose__what {
-  color: var(--aw-leaf);
-}
-
 /* ---- the two restaurants ------------------------------------------ */
 .venues {
   padding-block: clamp(80px, 9vw, 140px);
@@ -373,69 +322,6 @@
   padding-top: clamp(64px, 7vw, 112px);
 }
 
-/* ---- parties, pinned to the plaster ------------------------------- */
-.parties {
-  overflow: hidden;
-  padding-block: clamp(80px, 9vw, 140px);
-  scroll-margin-top: 0;
-}
-.parties__head {
-  max-width: 640px;
-  margin-bottom: clamp(40px, 5vw, 64px);
-}
-.parties__head .display {
-  margin-bottom: 22px;
-}
-.parties__wall {
-  position: relative;
-  aspect-ratio: 1 / 0.42;
-  margin-bottom: clamp(48px, 5vw, 72px);
-}
-.parties__wall .pin {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--w);
-}
-.parties__rows {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 clamp(20px, 3vw, 44px);
-  list-style: none;
-  margin: 0 0 32px;
-  padding: 0;
-}
-.parties__row {
-  display: grid;
-  gap: 4px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line-2);
-  text-decoration: none;
-}
-.parties__title {
-  font-family: var(--font-sign);
-  font-weight: 300;
-  font-size: clamp(20px, 1.8vw, 26px);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: color 250ms;
-}
-.parties__row:hover .parties__title {
-  color: #b8530e;
-}
-.parties__meta {
-  color: var(--soft);
-}
-.parties__contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 36px;
-  font-size: 17px;
-}
-.parties__contacts p {
-  margin: 0;
-}
-
 /* phones: a bar at the bottom with both restaurants */
 .hub-bar .mobile-bar__item {
   background: var(--orange);
@@ -449,39 +335,9 @@
   grid-template-columns: 1fr 1fr !important;
   background: var(--night) !important;
 }
-@media (max-width: 1000px) {
-  .choose__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .choose__head {
-    position: static;
-  }
-}
 @media (max-width: 900px) {
   .venues__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .parties__rows {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 700px) {
-  .parties__wall {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 14px;
-    aspect-ratio: auto;
-  }
-  .parties__wall .pin {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-  }
-  .parties__wall .pin:nth-of-type(3) {
-    grid-column: 1 / -1;
-    width: 78%;
-    justify-self: center;
   }
 }
 @media (max-width: 1100px) {

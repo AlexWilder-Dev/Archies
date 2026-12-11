@@ -15,8 +15,8 @@ export const SERVICE = {
 export const HOURS_ROWS = hoursRows(VENUE)
 export const HOURS_NOTE = VENUE.hours.note
 
-/** "8:30am" on weekdays, for copy */
-export const WEEKDAY_OPEN = fmtClock(VENUE.hours.days.find((d) => d.day === 'monday')?.open ?? '08:30')
+/** "8am" on weekdays, for copy */
+export const WEEKDAY_OPEN = fmtClock(VENUE.hours.days.find((d) => d.day === 'monday')?.open ?? '08:00')
 
 /** the kitchen closes an hour before the doors (the hours' note says so) */
 const KITCHEN_EARLY = 60
