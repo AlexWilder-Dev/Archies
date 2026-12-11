@@ -228,9 +228,9 @@ function Wall() {
         <div className="wall__text">
           <p className="label">{site.address.line1} · Herne Hill</p>
           <h2 id="wall-title" className="display d-l">
-            Artwork, neon, plants and Latin American food, all day
+            All-day Latin American dining and cocktails
           </h2>
-          <p className="lede">Two floors on the corner of Railton Road: the open kitchen and bar under the arched roof downstairs, and the mural room upstairs, looking over Brockwell Park.</p>
+          <p className="lede">Two floors on Railton Road: the open kitchen and bar under the arched roof downstairs, and the mural room upstairs, looking over Brockwell Park.</p>
           <p className="wall__walkin">
             <strong>Walk-ins welcome</strong> in the lounge and at the outside tables. Booking is recommended at weekends. Dogs and families welcome.
           </p>
