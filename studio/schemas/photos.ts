@@ -1,5 +1,5 @@
-// Photos: the photo field used everywhere (upload one, or pick one already on
-// the site), and every photo spot on each site with its caption, by page.
+// Photos: the photo field used everywhere (pick one of the site's photos, or
+// upload one), and a Photos document per site with every spot on it, by page.
 import { defineField, defineType } from '@sanity/types'
 import { PHOTOS } from './fields'
 import { PhotoInput } from './PhotoInput'
@@ -9,7 +9,8 @@ export const sitePhoto = defineType({
   name: 'sitePhoto',
   title: 'Photo',
   type: 'object',
-  description: 'Upload a photo, or pick one already on the site. An upload is used when there is one.',
+  description: 'Pick one of the site’s photos, or upload a new one. An upload is used when there is one.',
+  options: { collapsible: false },
   components: { input: PhotoInput },
   fields: [
     defineField({
@@ -27,7 +28,8 @@ export const sitePhoto = defineType({
       hidden: ({ parent }) => !(parent as { upload?: { asset?: unknown } } | undefined)?.upload?.asset,
       validation: (r) => r.custom((v, ctx) => ((ctx.parent as { upload?: { asset?: unknown } } | undefined)?.upload?.asset && !v ? 'Say what the photo shows' : true)),
     }),
-    defineField({ name: 'existing', title: 'Or one already on the site', type: 'string', options: { list: PHOTOS } }),
+    // chosen from the pictures PhotoInput shows
+    defineField({ name: 'existing', title: 'One of the site’s photos', type: 'string', options: { list: PHOTOS }, hidden: true }),
   ],
 })
 
@@ -35,28 +37,27 @@ type Spot = { site: string; key: string; page: string; label: string; caption?: 
 
 const PAGES: Record<string, string> = { home: 'Home page', menus: 'Menu pages', hire: 'Private hire page', whatson: 'What’s on page' }
 
-/** a site's photo spots, as one field with a section per page */
-export function spotsFor(site: string, name: string, options: { group?: string; hidden?: boolean } = {}) {
+/** the document types holding each site's photo spots, and their ids */
+export const PHOTO_DOCS = { 'herne-hill': 'photosHerneHill', archway: 'photosArchway', hub: 'photosHub' } as const
+
+/** one site's photos: every spot on it, with a tab per page */
+function photosDoc(site: keyof typeof PHOTO_DOCS, title: string) {
   const mine = (spots as Spot[]).filter((s) => s.site === site)
-  return defineField({
-    name,
+  const pages = Object.entries(PAGES).filter(([page]) => mine.some((s) => s.page === page))
+  return defineType({
+    name: PHOTO_DOCS[site],
     title: 'Photos',
-    description: 'Every photo on the site, by page. Change one, publish, and the site shows it a minute or two later.',
-    type: 'object',
-    ...(options.group ? { group: options.group } : {}),
-    // the restaurants share one kind of document: each shows only its own spots
-    ...(options.hidden ? { hidden: ({ document }: { document?: Record<string, unknown> }) => document?.site !== site } : {}),
-    fieldsets: Object.entries(PAGES)
-      .filter(([page]) => mine.some((s) => s.page === page))
-      .map(([page, title]) => ({ name: page, title, options: { collapsible: true, collapsed: true } })),
+    type: 'document',
+    ...(pages.length > 1 ? { groups: pages.map(([name, t], i) => ({ name, title: t, ...(i === 0 ? { default: true } : {}) })) } : {}),
     fields: mine.map((s) =>
       defineField({
         name: s.key,
         title: s.label,
         type: 'object',
-        fieldset: s.page,
+        ...(pages.length > 1 ? { group: s.page } : {}),
+        options: { collapsible: false },
         fields: [
-          defineField({ name: 'photo', title: 'Photo', type: 'sitePhoto' }),
+          defineField({ name: 'photo', title: 'Photo', type: 'sitePhoto', options: { collapsible: false } }),
           ...('caption' in s ? [defineField({ name: 'caption', title: 'Caption', type: 'string', description: s.caption === null ? 'Leave empty for the usual one' : 'Optional' })] : []),
           defineField({
             name: 'position',
@@ -67,5 +68,10 @@ export function spotsFor(site: string, name: string, options: { group?: string; 
         ],
       }),
     ),
+    preview: { prepare: () => ({ title: `Photos · ${title}` }) },
   })
 }
+
+export const photosHerneHill = photosDoc('herne-hill', 'Herne Hill')
+export const photosArchway = photosDoc('archway', 'Archway')
+export const photosHub = photosDoc('hub', 'Main site')

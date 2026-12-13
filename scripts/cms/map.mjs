@@ -16,8 +16,8 @@ export const SITES = ['herne-hill', 'archway', 'hub']
 
 export const SPOTS = JSON.parse(readFileSync(new URL('../../src/shared/photo-spots.json', import.meta.url), 'utf8'))
 
-/** the Sanity field holding a site's spots */
-export const spotsField = (site) => `photos_${site.replace(/-/g, '_')}`
+/** the Sanity document type holding a site's spots (its id is photos-<site>) */
+export const PHOTO_DOCS = { 'herne-hill': 'photosHerneHill', archway: 'photosArchway', hub: 'photosHub' }
 
 /** https://cdn.sanity.io/images/p/d/abc-2000x1500.jpg → image-abc-2000x1500-jpg */
 const assetRef = (url) => {
@@ -124,7 +124,6 @@ function venueDoc(site, c) {
     },
     menuNotes: { serviceNote: c.menus?.serviceNote ?? '', dietKey: c.menus?.dietKey ?? '' },
     ...(c.announcement ? { announcement: { _type: 'announcement', ...c.announcement } } : {}),
-    [spotsField(site)]: toSpots(site, c.photos),
   }
 }
 
@@ -142,8 +141,8 @@ export function toDocs(content) {
         site,
         ...(c.announcement ? { announcement: { _type: 'announcement', ...c.announcement } } : {}),
         ...(c.company ? { company: c.company } : {}),
-        [spotsField(site)]: toSpots(site, c.photos),
       })
+    docs.push({ _id: `photos-${site}`, _type: PHOTO_DOCS[site], ...toSpots(site, c.photos) })
     ;(c.menus?.list ?? []).forEach((m, i) => docs.push({ _id: `menu-${site}-${m.id}`, _type: 'menu', site, order: i * 10, ...m, sections: keyed(m.sections.map(section), 'menuSection') }))
     ;(c.feasts ?? []).forEach((f, i) =>
       docs.push({
@@ -228,7 +227,7 @@ export function fromDocs(raw, cdn = '') {
     const settings = of('settings')[0]
     const c = {}
     if (venue) {
-      const { site: _s, order: _o, menuNotes, announcement: _a, [spotsField(site)]: _p, ...v } = tidy(clean(venue))
+      const { site: _s, order: _o, menuNotes, announcement: _a, ...v } = tidy(clean(venue))
       c.venue = ordered(
         {
           ...v,
@@ -273,7 +272,8 @@ export function fromDocs(raw, cdn = '') {
     c.announcement = ann && ann.text ? ordered(tidy(clean(ann)), ORDER.announcement) : null
     const company = settings?.company && tidy(clean(settings.company))
     if (company && Object.keys(company).length) c.company = ordered(company, ['name', 'number', 'address', 'ico'])
-    const photos = fromSpots(site, clean((venue ?? settings)?.[spotsField(site)] ?? {}))
+    const photoDoc = docs.find((d) => d._type === PHOTO_DOCS[site])
+    const photos = photoDoc ? fromSpots(site, clean(photoDoc)) : {}
     if (Object.keys(photos).length) c.photos = photos
     if (venue || settings || c.pages.length) out[site] = c
   }

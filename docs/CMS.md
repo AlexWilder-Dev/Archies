@@ -69,7 +69,7 @@ So that pressing *Publish* updates the sites by itself:
 2. In Sanity, go to **API → Webhooks → Create webhook**:
    - **URL:** `https://api.github.com/repos/AlexWilder-Dev/Archies/dispatches`
    - **Dataset:** production. **Trigger on:** create, update, delete.
-   - **Filter:** `_type in ["venue", "settings", "menu", "feastMenu", "event", "page"]`
+   - **Filter:** `_type in ["venue", "settings", "menu", "feastMenu", "event", "page", "photosHerneHill", "photosArchway", "photosHub"]`
    - **Projection:** `{"event_type": "sanity-publish"}`
    - **HTTP method:** POST
    - **HTTP headers:** `Authorization: Bearer <the GitHub token>` and `Accept: application/vnd.github+json`
@@ -99,4 +99,4 @@ In [sanity.io/manage](https://www.sanity.io/manage), go to **Members → Invite*
 
 The mapping between the content files and Sanity documents is in `scripts/cms/map.mjs`, the schemas are in `studio/schemas/`, and the content types the sites use are in `src/shared/content.ts`.
 
-Every photo on the sites sits in a named spot, listed in `src/shared/photo-spots.json` with the photo, caption and crop it starts with; the pages ask `spot('home_wall_2')` for theirs (`src/shared/spots.ts`). A content file keeps only the spots that differ (`photos` in `content/*.json`), and Sanity shows every spot with what's in it now. To give a new part of a page an editable photo, add a spot there, use it in the page, and run `npm run cms:seed`. Set `SANITY_STUDIO_SITE_URL` to the site's address once it's on its own domain, so the Studio's previews of the site's own photos come from there.
+Every photo on the sites sits in a named spot, listed in `src/shared/photo-spots.json` with the photo, caption and crop it starts with; the pages ask `spot('home_wall_2')` for theirs (`src/shared/spots.ts`). A content file keeps only the spots that differ (`photos` in `content/*.json`), and in the Studio each site's **Photos** page shows every spot with the picture in it now, a tab per page of the site. To give a new part of a page an editable photo, add a spot there, use it in the page, and run `npm run cms:seed`. Set `SANITY_STUDIO_SITE_URL` to the site's address once it's on its own domain, so the Studio's previews of the site's own photos come from there.

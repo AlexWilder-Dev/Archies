@@ -16,6 +16,10 @@ const list = (S: StructureBuilder, title: string, type: string, site: Site, orde
         .initialValueTemplates([S.initialValueTemplateItem(`${type}-${site}`)]),
     )
 
+/** a site's Photos document: every photo on it, by page */
+const photos = (S: StructureBuilder, site: Site, type: string) =>
+  S.listItem().title('Photos').schemaType(type).child(S.document().schemaType(type).documentId(`photos-${site}`).title('Photos'))
+
 const venue = (S: StructureBuilder, title: string, site: 'herne-hill' | 'archway', feasts: boolean) =>
   S.listItem()
     .title(title)
@@ -25,6 +29,7 @@ const venue = (S: StructureBuilder, title: string, site: 'herne-hill' | 'archway
         .title(title)
         .items([
           S.listItem().title('Details, hours & private hire').schemaType('venue').child(S.document().schemaType('venue').documentId(`venue-${site}`).title(title)),
+          photos(S, site, site === 'archway' ? 'photosArchway' : 'photosHerneHill'),
           list(S, 'Menus', 'menu', site, 'order'),
           ...(feasts ? [list(S, 'Feasting menus', 'feastMenu', site, 'order')] : []),
           list(S, 'Events', 'event', site, 'date'),
@@ -47,6 +52,7 @@ export const structure: StructureResolver = (S) =>
             .title('Archie’s (main site)')
             .items([
               S.listItem().title('Announcement').schemaType('settings').child(S.document().schemaType('settings').documentId('settings-hub').title('Main site settings')),
+              photos(S, 'hub', 'photosHub'),
               list(S, 'Page titles & descriptions', 'page', 'hub', 'order'),
             ]),
         ),

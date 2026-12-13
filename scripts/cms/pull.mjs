@@ -8,7 +8,7 @@
 // SANITY_READ_TOKEN can also be set.
 
 import { readFile, writeFile } from 'node:fs/promises'
-import { SITES, cdnFor, fromDocs, problems } from './map.mjs'
+import { PHOTO_DOCS, SITES, cdnFor, fromDocs, problems } from './map.mjs'
 
 const projectId = process.env.SANITY_PROJECT_ID
 const dataset = process.env.SANITY_DATASET || 'production'
@@ -20,7 +20,8 @@ if (!projectId) {
   process.exit(0)
 }
 
-const query = '*[_type in ["venue", "settings", "menu", "feastMenu", "event", "page"]]'
+const types = ['venue', 'settings', 'menu', 'feastMenu', 'event', 'page', ...Object.values(PHOTO_DOCS)]
+const query = `*[_type in ${JSON.stringify(types)}]`
 const host = token ? 'api.sanity.io' : 'apicdn.sanity.io'
 // SANITY_API_URL is only for testing against a stand-in server
 const base = process.env.SANITY_API_URL || `https://${projectId}.${host}`
@@ -49,6 +50,8 @@ const content = fromDocs(result, process.env.SANITY_CDN_URL || cdnFor(projectId,
 
 // never publish a half-empty site: stop the build and say what's missing
 const issues = SITES.flatMap((s) => problems(s, content[s]))
+// without its Photos document a site would quietly go back to its original photos and captions
+for (const s of SITES) if (!result.some((d) => d._id === `photos-${s}`)) issues.push(`${s}: the Photos document is missing`)
 if (issues.length) {
   console.error('The content in Sanity is not complete, so the sites were not rebuilt:\n  ' + issues.join('\n  '))
   process.exit(1)
