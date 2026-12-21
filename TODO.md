@@ -7,22 +7,17 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 ## Decided
 
 - archieslondon.co.uk is overwritten with the new site: main site at `/`, Herne Hill at `/herne-hill/`, Archway at `/archway/`.
-- The old Herne Hill site (Wix, archieshernehill.co.uk) is taken down. The new Herne Hill pages stay.
+- The old Herne Hill site (Wix) is taken down. The archieshernehill.co.uk address is kept (about £15 a year) and forwards to the new Herne Hill pages, so Herne Hill keeps its place in Google and old links keep working.
 - Hosting: Netlify, most likely, pointed at the current domain.
-- Booking stays with SevenRooms. It connects through their API if access is granted, and links to SevenRooms' own booking page if not.
+- Booking stays with SevenRooms, through its own booking form on each Book a table page.
 - Hire enquiries go by email to Josh. Neither current site has a form; both just say "email Josh".
 
 ## 1. From Archie's (You)
 
-- [ ] **Privacy page:** neither current site has one, so this is new. It needs the company's legal name, registered address and ICO registration number (if it has one). They go in the Studio under Archie's (main site) → Announcement → Company, and the page names the company once they're in. Archie's then read the page and approve it.
-- [ ] **Herne Hill:** confirm it's only the old website closing, not the restaurant.
-- [ ] **To decide: keep archieshernehill.co.uk?** About £15 a year, so it forwards to the new Herne Hill page and Herne Hill keeps its place in Google. Wix can be cancelled either way.
+- [ ] **Privacy page:** the page is written (archieslondon.co.uk/privacy/); it only needs the name of the company that runs the restaurants, plus its registered address and ICO registration number if it has them. They go in the Studio under Archie's (main site) → Announcement → Company, and the page names the company once they're in.
 - [ ] **Storekit, Herne Hill, brunch hours:** the brunch section is marked "always open", so brunch can be ordered in the evening. Set its hours; the order page greys out any section outside its Storekit hours from the next build.
-- [ ] **Storekit, Herne Hill, pickup times:** add them in Storekit (the restaurant was looking at this on 11 December). Once Storekit offers them, the order page asks for a day and time as Archway's does.
 - [ ] **Storekit, Archway, lunch:** the lunch section is called "LUNCH (FROM 12pm)" but its hours are 8am–3:15pm, and it's in a second Storekit menu that the ordering connection doesn't share, so lunch dishes never reach the site's order page. Move them into the main menu with the right hours.
 - [ ] **Storekit, Archway, French toast:** give the Spiced Blackberry & Apple French Toast an order code (PLU). Without one, the order page has to send customers to Storekit's own page for it.
-- [ ] **SevenRooms, Archway:** the booking form still shows the old "Café, Bar & Bistro" header picture. Change it in SevenRooms.
-- [ ] **Archway cheesecake photo:** the chalkboard's cheesecake photo is the wrong cake. Upload the right one in the Studio (Archie’s Archway → Photos → Home page → Lunch board: Basque cheesecake).
 - [ ] **Sanity handover:** invite whoever at Archie's will edit menus, hours, events and photos, and make one of them administrator. Then Dev deletes the "Setup" API token.
 
 ### For going live
@@ -30,6 +25,7 @@ Everything between the demo and the live site at archieslondon.co.uk. Tick items
 - [ ] **Domain:** who holds the login for archieslondon.co.uk (where it was bought, and the DNS settings)?
 - [ ] **Domain:** where is archieslondon.co.uk's email hosted (Google Workspace, Microsoft 365, the web host)? hello@ and josh@ must keep working through the switch.
 - [ ] **Netlify:** create the account and connect this GitHub repository.
+- [ ] **archieshernehill.co.uk:** before Wix is cancelled, move the domain away from Wix (to wherever archieslondon.co.uk is registered) and point it at the new host, which already has the redirects from the old Herne Hill pages to the new ones.
 - [ ] **Sanity at go-live:** point the publish webhook at the host's build hook (docs/HOSTING.md), so publishing updates the site within minutes, and set `SANITY_STUDIO_SITE_URL` to the real domain so the Studio's photo previews come from there.
 
 ## 2. Building (Dev)

@@ -3,9 +3,10 @@ import { site as hh } from '../herne-hill/data/site'
 import { CONTENT } from './content'
 
 // What the sites actually do with people's information: no cookies or
-// trackers; the newsletter is Mailchimp, bookings SevenRooms, orders
-// Storekit, gift cards Square. Keep this in step with the sites.
-const UPDATED = '10 December 2026'
+// trackers; the newsletter is Mailchimp, bookings SevenRooms (its form sits in
+// the Book a table pages), orders Storekit, gift cards Square. Keep this in step
+// with the sites.
+const UPDATED = '21 December 2026'
 
 function Out({ href, children }: { href: string; children: string }) {
   return (
@@ -53,7 +54,7 @@ export function Privacy() {
           </p>
 
           <h2>Visiting the website</h2>
-          <p>You can use the whole site without telling us anything. It has no advertising or analytics trackers and sets no cookies.</p>
+          <p>You can use the whole site without telling us anything. It has no advertising or analytics trackers, and the site itself sets no cookies.</p>
           <p>
             A few things are kept in your own browser so the site works as you’d expect, and they’re never sent to us: your basket on the order pages, so it’s still there if you come back; whether you switched Herne Hill’s pages between
             the daytime and evening look; and whether you closed a notice at the top of the page. The last two are forgotten when you close the tab.
@@ -69,8 +70,9 @@ export function Privacy() {
 
           <h2>Booking a table</h2>
           <p>
-            Bookings are made through SevenRooms, which runs our reservations. Your name, contact details, the size of your party and anything you tell us, such as allergies or an occasion, go to SevenRooms and to the
-            restaurant, so we can hold your table, contact you about it and look after you on the day. SevenRooms’ <Out href="https://sevenrooms.com/privacy-policy/">privacy policy</Out> covers how it handles them.
+            Bookings are made through SevenRooms, which runs our reservations; the booking form on our Book a table pages is SevenRooms’ own, and it may use cookies of its own to work. Your name, contact details, the
+            size of your party and anything you tell us, such as allergies or an occasion, go to SevenRooms and to the restaurant, so we can hold your table, contact you about it and look after you on the day.
+            SevenRooms’ <Out href="https://sevenrooms.com/privacy-policy/">privacy policy</Out> covers how it handles them.
           </p>
 
           <h2>Ordering online</h2>
